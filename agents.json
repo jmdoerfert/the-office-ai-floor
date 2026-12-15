@@ -2,13 +2,13 @@
   "schema": "the-office-v2",
   "studio": "The Office",
   "branch": "Dunder Mifflin \u2014 Scranton Branch",
-  "revision": 609,
-  "updated_at": "2026-12-15T13:57:56+00:00",
+  "revision": 659,
+  "updated_at": "2026-12-15T14:11:46+00:00",
   "boss_state": {
     "action": "typing",
     "quote": "My mind is going a mile an hour right now!",
     "event_label": "Working \u00b7 VS Code",
-    "updated_at": "2026-12-15T13:57:56+00:00"
+    "updated_at": "2026-12-15T14:11:46+00:00"
   },
   "live_events": [
     {
@@ -2065,7 +2065,7 @@
     }
   ],
   "pc_activity": {
-    "idle_seconds": 0.0,
+    "idle_seconds": 0.1,
     "app": "VS Code",
     "mode": "working"
   }
