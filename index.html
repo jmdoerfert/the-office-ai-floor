@@ -505,6 +505,7 @@
     .tt-badge.st-DONE { color: var(--done); background: var(--done-bg); border-color: var(--done); }
     .tt-badge.st-IDLE { color: var(--idle); background: var(--idle-bg); border-color: var(--idle); }
     .tt-badge.st-LOGS { color: #1d3557; background: #dbeafe; border-color: #1d3557; }
+    .tt-badge.st-DECOR { color: #0f766e; background: #ccfbf1; border-color: #0f766e; }
 
     .tt-task {
       color: #1e293b;
@@ -514,6 +515,16 @@
       padding: 4px 6px;
       margin-bottom: 4px;
       word-break: break-word;
+    }
+
+    .tt-prop {
+      font-size: 10px;
+      color: #4b382a;
+      margin-bottom: 4px;
+    }
+
+    .tt-prop strong {
+      color: var(--ink);
     }
 
     .tt-hint {
@@ -777,7 +788,7 @@
 
       <div class="wire-strip">
         <div class="wire-head">
-          <span>Live Hook Wire <span id="syncState" style="font-weight:700;color:#5d4f42;">· 1.5s</span></span>
+          <span>Live Hook Wire <span id="syncState" style="font-weight:700;color:#5d4f42;">· 0.5s</span></span>
           <button type="button" class="logs-hint-btn" id="openLogsHintBtn" title="Click Reception TV or here for full activity logs">Click Reception TV for full logs</button>
         </div>
         <ul class="wire-list" id="wireList">
@@ -836,11 +847,31 @@
       const NARROW_H = 742;
       const NARROW_BREAKPOINT = 600;
 
-      const POLL_MS = 1500;
+      const POLL_MS = 500;
       const CYCLE_ORDER = {
         WORKING: "DONE",
         DONE: "IDLE",
         IDLE: "WORKING"
+      };
+
+      const DESK_ITEM_LABELS = {
+        dundie: "\"World's Best Boss\" mug & gold Dundie trophy",
+        teapot: "Green Secret Santa teapot",
+        jello: "Stapler in Jell-O",
+        palette: "Artist's paint palette & brush",
+        pita: "Burnt cheese pita",
+        banjo: "Mini banjo",
+        vhs: "Horror movie VHS tape",
+        yarn: "Yarn ball & knitting needles",
+        pretzel: "Soft pretzel with salt",
+        cat: "Small desk cat",
+        chili: "Pot of famous chili",
+        calculator: "Accounting calculator",
+        rock: "Rock with yellow Post-it note",
+        mungbeans: "Jar of sprouting mung beans",
+        flask: "Silver hip flask",
+        synth: "Mini keyboard synth",
+        magazine: "Pink celebrity gossip magazine"
       };
 
       const COWORKER_QUOTES = {
@@ -854,7 +885,7 @@
         "agt-angela": { WORKING: "Strict 16-bit palette audit!", DONE: "Even Bandit approves!", IDLE: "Angela's looking at cat photos." },
         "agt-oscar": { WORKING: "Oscar's in 'Actually...' mode.", DONE: "Smartest guy in Scranton!", IDLE: "Oscar's on a coffee break." },
         "agt-andy": { WORKING: "Rit-dit-dit-do-doo QA!", DONE: "Cornell would be proud!", IDLE: "Andy's humming acapella." },
-        "agt-erin": { WORKING: "Erin's checking every pixel!", DONE: "Gold star for Erin!", IDLE: "Erin's taking a breather." },
+        "agt-gabe": { WORKING: "Gabe's auditing Sabre QA!", DONE: "Gabe finished! Shut up about the sun!", IDLE: "Gabe's watching horror movies..." },
         "agt-phyllis": { WORKING: "Phyllis is on QA duty!", DONE: "Bob Vance would be proud!", IDLE: "Phyllis is knitting peacefully." },
         "agt-creed": { WORKING: "Quabity Assuance live!", DONE: "Creed shipped a mystery!", IDLE: "Creed's sprouting mung beans." },
         "agt-meredith": { WORKING: "Meredith's running ops!", DONE: "Outback gift card earned!", IDLE: "Meredith's playing solitaire." },
@@ -949,7 +980,6 @@
         statusFilter: "ALL",
         paused: false,
         inFlightIds: new Set(),
-        flashUntil: new Map(),
         hoveredHit: null,
         pointerClientX: 0,
         pointerClientY: 0,
@@ -1381,7 +1411,52 @@
         px(x, y + 21, 31, 2, "rgba(62, 50, 38, 0.25)");
       }
 
-      function drawReceptionCounter(x, y) {
+      function drawDecorativeErinAtReception(rx, ry, tick) {
+        // Decorative receptionist Erin Hannon behind Reception desk (no hooks, no status cycling)
+        const cx = rx + 42;
+        const bob = Math.floor(tick / 28) % 2;
+        const isBlink = tick % 56 === 0 || tick % 56 === 1;
+        const isWave = Math.floor(tick / 24) % 5 === 0;
+        const headY = ry - 15 + bob;
+
+        // Reception chair backrest
+        px(cx - 6, ry - 13, 12, 13, "#475569");
+        px(cx - 5, ry - 12, 10, 11, "#64748b");
+
+        // Erin's cheerful teal cardigan & shoulders
+        px(cx - 6, ry - 6, 12, 8, "#14b8a6");
+        px(cx - 2, ry - 6, 4, 2, "#f9d6be");
+        px(cx - 7, ry - 4, 2, 5, "#14b8a6");
+        if (isWave) {
+          const waveY = Math.floor(tick / 6) % 2;
+          px(cx + 5, ry - 9 - waveY, 2, 6, "#14b8a6");
+          px(cx + 5, ry - 11 - waveY, 2, 2, "#f9d6be");
+        } else {
+          px(cx + 5, ry - 4, 2, 5, "#14b8a6");
+        }
+
+        // Erin's head + reddish-brown bob with bangs
+        px(cx - 5, headY, 10, 10, "#f9d6be");
+        drawHair("bob", "#a34828", cx, headY);
+
+        // Warm smiling expression with gentle blink
+        if (isBlink) {
+          px(cx - 3, headY + 4, 2, 1, "#1f1916");
+          px(cx + 1, headY + 4, 2, 1, "#1f1916");
+        } else {
+          px(cx - 3, headY + 4, 1, 2, "#1f1916");
+          px(cx + 2, headY + 4, 1, 2, "#1f1916");
+        }
+        px(cx - 2, headY + 6, 1, 1, "#9a4b32");
+        px(cx - 1, headY + 7, 2, 1, "#9a4b32");
+        px(cx + 1, headY + 6, 1, 1, "#9a4b32");
+      }
+
+      function drawReceptionCounter(x, y, tick) {
+        drawDecorativeErinAtReception(x, y, tick);
+        // Read-only decorative hover region for Erin (clicking does nothing, cursor stays default)
+        state.hitBoxes.push({ kind: "decor-erin", x: x, y: y - 16, w: 74, h: 52 });
+
         px(x, y + 2, 76, 24, "rgba(62, 50, 38, 0.2)");
         px(x, y, 74, 23, "#5c3d24");
         px(x + 1, y + 1, 72, 8, "#bd8955");
@@ -1389,12 +1464,29 @@
         px(x + 1, y + 9, 72, 13, "#8f6137");
         px(x + 4, y + 11, 66, 9, "#7d532d");
         drawPixelText("RECEPTION", x + 37, y + 12, "#f8efe0", "center");
-        // Phone, candy dish, tiny blue flower vase
-        px(x + 8, y + 2, 7, 4, "#374151");
-        px(x + 22, y + 2, 7, 4, "#f472b6");
-        px(x + 23, y + 1, 5, 2, "#fde047");
-        px(x + 59, y - 2, 5, 5, "#60a5fa");
-        px(x + 60, y - 5, 3, 3, "#f9a8d4");
+
+        // Reception phone on left
+        px(x + 7, y + 2, 8, 4, "#374151");
+        px(x + 8, y + 1, 6, 2, "#1f2937");
+
+        // Prominent Reception candy bowl filled with colorful pixel candies (right side of desk)
+        px(x + 53, y + 3, 12, 4, "#e2e8f0");
+        px(x + 54, y + 4, 10, 3, "#cbd5e1");
+        px(x + 55, y + 6, 8, 1, "#94a3b8");
+        px(x + 54, y + 1, 2, 2, "#ef4444"); // red candy
+        px(x + 56, y, 2, 3, "#facc15");     // yellow candy
+        px(x + 58, y + 1, 2, 2, "#ec4899"); // pink candy
+        px(x + 60, y, 2, 3, "#38bdf8");     // blue candy
+        px(x + 62, y + 1, 2, 2, "#22c55e"); // green candy
+
+        // Crisp 5x7 ERIN nameplate stand directly below Reception desk (matches staff nameplates)
+        const erinW = pixelTextWidth("ERIN") + 10;
+        const erinX = Math.floor(x + 37 - erinW / 2);
+        const erinY = y + 24;
+        px(erinX, erinY, erinW, 11, "rgba(250, 245, 234, 0.96)");
+        px(erinX, erinY, erinW, 1, "rgba(122, 92, 66, 0.55)");
+        px(erinX, erinY + 10, erinW, 1, "rgba(122, 92, 66, 0.8)");
+        drawPixelText("ERIN", erinX + Math.floor(erinW / 2), erinY + 2, "#241c17", "center");
       }
 
       /* ---------------- INTERACTIVE RECEPTION TV / LOG TERMINAL ---------------- */
@@ -1403,10 +1495,6 @@
         const h = 42;
         const isHover = state.hoveredHit && state.hoveredHit.kind === "logs-tv";
         state.hitBoxes.push({ kind: "logs-tv", x: x - 2, y: y - 2, w: w + 4, h: h + 4 });
-
-        // Soft animated screen glow cast onto carpet / counter
-        const glowAlpha = isHover ? 0.34 : 0.16 + 0.08 * Math.sin(tick * 0.18);
-        px(x - 3, y - 2, w + 6, h + 2, `rgba(56, 189, 248, ${glowAlpha.toFixed(2)})`);
 
         if (isHover) {
           px(x - 2, y - 2, w + 4, 1, "#b45309");
@@ -1610,50 +1698,215 @@
         }
       }
 
-      function drawDeskProp(prop, x, y) {
+      function drawDeskProp(prop, x, y, tick) {
+        // Drawn crisply on the right side of each desk (approx 14x12 showcase area anchored at x,y)
         switch (prop) {
+          case "teapot":
+            // Jim: Green Secret Santa teapot
+            px(x + 4, y + 3, 7, 6, "#15803d");
+            px(x + 5, y + 2, 5, 1, "#22c55e");
+            px(x + 7, y + 1, 2, 1, "#dcfce7"); // lid knob
+            px(x + 5, y + 4, 2, 3, "#4ade80"); // highlight
+            px(x + 2, y + 5, 2, 2, "#15803d"); // curved spout
+            px(x + 1, y + 4, 2, 1, "#22c55e");
+            px(x + 11, y + 4, 2, 4, "#166534"); // handle
+            px(x + 11, y + 5, 1, 2, "#bd8752"); // handle cutout
+            break;
+
           case "jello":
-            px(x, y, 4, 4, "#a3e635");
-            px(x + 1, y + 2, 2, 1, "#1e293b");
-            px(x, y, 4, 1, "#d9f99d");
+            // Dwight: Stapler suspended inside translucent yellow/amber Jell-O mold
+            px(x + 1, y + 8, 12, 2, "#f8fafc"); // plate
+            px(x + 2, y + 3, 10, 5, "rgba(250, 204, 21, 0.85)");
+            px(x + 3, y + 2, 8, 1, "#fde047"); // dome top
+            px(x + 4, y + 3, 2, 2, "#fef9c3"); // glossy sheen
+            // Dark stapler suspended inside Jell-O!
+            px(x + 4, y + 5, 6, 2, "#1e293b");
+            px(x + 5, y + 4, 4, 1, "#475569");
+            px(x + 8, y + 5, 1, 1, "#94a3b8");
             break;
-          case "beet":
-            px(x + 1, y - 1, 2, 2, "#16a34a");
-            px(x, y + 1, 4, 3, "#9f1239");
+
+          case "palette":
+            // Pam: Artist's wooden paint palette with colorful dabs & tiny brush
+            px(x + 2, y + 3, 10, 6, "#92400e");
+            px(x + 3, y + 2, 8, 7, "#b45309");
+            px(x + 3, y + 6, 2, 2, "#bd8752"); // thumb hole
+            px(x + 4, y + 3, 2, 2, "#ef4444"); // red paint
+            px(x + 7, y + 3, 2, 2, "#3b82f6"); // blue paint
+            px(x + 9, y + 5, 2, 2, "#facc15"); // yellow paint
+            px(x + 6, y + 6, 2, 2, "#22c55e"); // green paint
+            // Tiny paintbrush resting across corner
+            px(x + 10, y + 1, 1, 6, "#78350f");
+            px(x + 11, y, 1, 2, "#f472b6");
             break;
-          case "sketch":
-            px(x - 1, y + 1, 5, 3, "#ffffff");
-            px(x, y + 2, 2, 1, "#38bdf8");
+
+          case "pita": {
+            // Ryan: Burnt cheese pita on a small plate with rising smoke wisp
+            px(x + 1, y + 7, 12, 3, "#f1f5f9"); // small white plate
+            px(x + 2, y + 8, 10, 1, "#cbd5e1");
+            px(x + 3, y + 5, 8, 3, "#1c1917"); // charred pita
+            px(x + 4, y + 4, 6, 2, "#44403c");
+            px(x + 5, y + 6, 3, 1, "#facc15"); // melted cheese edge
+            // Animated wisp of smoke
+            const s = Math.floor(tick / 10) % 3;
+            px(x + 6, y + 2 - s, 1, 2, "#94a3b8");
+            px(x + 7, y + 1 - ((s + 1) % 3), 1, 2, "#cbd5e1");
             break;
+          }
+
+          case "banjo":
+            // Andy: Mini banjo leaning on the right side of his desk
+            px(x + 8, y - 4, 2, 8, "#78350f"); // tall banjo neck
+            px(x + 7, y - 5, 4, 2, "#92400e"); // headstock
+            px(x + 6, y - 4, 1, 1, "#e2e8f0"); // tuning peg
+            px(x + 11, y - 4, 1, 1, "#e2e8f0");
+            px(x + 4, y + 3, 8, 7, "#b45309"); // banjo rim
+            px(x + 5, y + 4, 6, 5, "#fef3c7"); // cream drumhead
+            px(x + 7, y + 6, 2, 1, "#451a03"); // bridge
+            px(x + 8, y + 1, 1, 5, "#cbd5e1"); // strings glint
+            break;
+
+          case "vhs":
+            // Gabe: Black horror movie VHS tape with red label
+            px(x + 2, y + 3, 11, 7, "#0f172a"); // black cassette body
+            px(x + 3, y + 4, 9, 5, "#1e293b");
+            px(x + 3, y + 4, 9, 2, "#dc2626"); // bold red horror label
+            px(x + 4, y + 4, 5, 1, "#fca5a5"); // title line
+            px(x + 4, y + 7, 2, 1, "#e2e8f0"); // left reel window
+            px(x + 9, y + 7, 2, 1, "#e2e8f0"); // right reel window
+            break;
+
+          case "yarn":
+            // Phyllis: Purple/pink yarn ball with two crossed knitting needles
+            px(x + 1, y + 1, 2, 2, "#e2e8f0"); // needle 1 tip
+            px(x + 2, y + 2, 1, 1, "#94a3b8");
+            px(x + 11, y + 1, 2, 2, "#e2e8f0"); // needle 2 tip
+            px(x + 10, y + 2, 1, 1, "#94a3b8");
+            px(x + 3, y + 3, 8, 7, "#a855f7"); // yarn ball
+            px(x + 4, y + 2, 6, 8, "#c084fc");
+            px(x + 4, y + 4, 6, 1, "#ec4899"); // pink yarn strand
+            px(x + 5, y + 6, 5, 1, "#7e22ce");
+            px(x + 4, y + 8, 6, 1, "#f472b6");
+            // Crossed needles sticking out bottom corners
+            px(x + 2, y + 9, 2, 1, "#94a3b8");
+            px(x + 10, y + 9, 2, 1, "#94a3b8");
+            break;
+
           case "pretzel":
-            px(x, y + 1, 4, 3, "#b45309");
-            px(x + 1, y + 2, 2, 1, "#fde68a");
+            // Stanley: Golden-brown soft pretzel with white salt dots
+            px(x + 3, y + 2, 8, 7, "#b45309");
+            px(x + 4, y + 3, 6, 5, "#d97706");
+            px(x + 5, y + 4, 1, 2, "#bd8752"); // left pretzel hole
+            px(x + 8, y + 4, 1, 2, "#bd8752"); // right pretzel hole
+            px(x + 6, y + 6, 2, 2, "#92400e"); // twisted knot
+            // Crisp white salt dots
+            px(x + 4, y + 3, 1, 1, "#ffffff");
+            px(x + 7, y + 3, 1, 1, "#ffffff");
+            px(x + 9, y + 6, 1, 1, "#ffffff");
+            px(x + 5, y + 7, 1, 1, "#ffffff");
             break;
+
           case "cat":
-            px(x, y - 1, 1, 1, "#ffffff");
-            px(x + 2, y - 1, 1, 1, "#ffffff");
-            px(x, y, 3, 4, "#f1f5f9");
+            // Angela: Small pixel-art cat sitting on the right corner of her desk
+            px(x + 4, y + 1, 1, 2, "#f8fafc"); // left ear
+            px(x + 8, y + 1, 1, 2, "#f8fafc"); // right ear
+            px(x + 4, y + 2, 5, 4, "#f8fafc"); // cat head
+            px(x + 5, y + 3, 1, 1, "#1e293b"); // left eye
+            px(x + 7, y + 3, 1, 1, "#1e293b"); // right eye
+            px(x + 6, y + 4, 1, 1, "#f472b6"); // pink nose
+            px(x + 4, y + 6, 6, 4, "#e2e8f0"); // sitting body
+            px(x + 5, y + 6, 4, 3, "#f8fafc");
+            px(x + 10, y + 5, 2, 4, "#cbd5e1"); // curled tail
+            px(x + 11, y + 4, 1, 2, "#f8fafc");
             break;
+
           case "chili":
-            px(x - 1, y, 5, 4, "#334155");
-            px(x, y - 1, 3, 2, "#ea580c");
+            // Kevin: Silver/dark pot of bubbling red-orange chili
+            px(x + 2, y + 4, 10, 6, "#475569"); // metallic pot
+            px(x + 3, y + 5, 8, 4, "#64748b");
+            px(x + 4, y + 5, 2, 4, "#94a3b8"); // silver gleam
+            px(x + 1, y + 5, 1, 2, "#334155"); // left handle
+            px(x + 12, y + 5, 1, 2, "#334155"); // right handle
+            px(x + 3, y + 2, 8, 3, "#dc2626"); // rich chili
+            px(x + 4, y + 2, 6, 2, "#ea580c");
+            px(x + 5, y + 2, 1, 1, "#facc15"); // chili speck
+            px(x + 8, y + 3, 1, 1, "#fde047");
             break;
+
+          case "calculator":
+            // Oscar: Grey accounting calculator with tiny green LCD screen
+            px(x + 3, y + 1, 8, 9, "#475569");
+            px(x + 4, y + 2, 6, 7, "#94a3b8");
+            px(x + 5, y + 2, 4, 2, "#22c55e"); // tiny green LCD screen
+            px(x + 6, y + 2, 2, 1, "#86efac");
+            // Tiny calculator buttons
+            px(x + 5, y + 5, 1, 1, "#1e293b");
+            px(x + 7, y + 5, 1, 1, "#1e293b");
+            px(x + 9, y + 5, 1, 1, "#dc2626");
+            px(x + 5, y + 7, 1, 1, "#1e293b");
+            px(x + 7, y + 7, 1, 1, "#1e293b");
+            px(x + 9, y + 7, 1, 1, "#1e293b");
+            break;
+
+          case "rock":
+            // Toby: Grey rock with a tiny yellow Post-it note stuck to it
+            px(x + 2, y + 4, 10, 6, "#4b5563");
+            px(x + 3, y + 3, 8, 6, "#6b7280");
+            px(x + 4, y + 2, 5, 3, "#9ca3af");
+            // Tiny bright yellow Post-it note stuck on front!
+            px(x + 6, y + 5, 4, 4, "#fde047");
+            px(x + 7, y + 6, 2, 1, "#854d0e");
+            px(x + 7, y + 8, 2, 1, "#ca8a04");
+            break;
+
+          case "mungbeans":
+            // Creed: Clear glass jar filled with green sprouting mung beans
+            px(x + 4, y + 2, 6, 1, "#64748b"); // jar rim
+            px(x + 3, y + 3, 8, 7, "#bae6fd"); // clear glass jar
+            px(x + 4, y + 4, 6, 5, "#e0f2fe");
+            // Green sprouting mung beans inside & peeking out
+            px(x + 4, y + 6, 6, 3, "#15803d");
+            px(x + 5, y + 5, 4, 2, "#22c55e");
+            px(x + 5, y + 1, 1, 2, "#4ade80"); // sprout 1
+            px(x + 8, y, 1, 3, "#22c55e");     // sprout 2
+            px(x + 9, y + 1, 1, 1, "#86efac");
+            px(x + 4, y + 4, 1, 4, "#ffffff"); // glass shine
+            break;
+
+          case "flask":
+            // Meredith: Shiny silver hip flask
+            px(x + 6, y + 1, 2, 2, "#64748b"); // screw cap
+            px(x + 4, y + 3, 6, 7, "#94a3b8"); // metallic body
+            px(x + 5, y + 3, 4, 6, "#cbd5e1");
+            px(x + 5, y + 4, 1, 4, "#ffffff"); // specular highlight
+            px(x + 8, y + 4, 1, 5, "#64748b"); // shadow edge
+            break;
+
           case "synth":
-            px(x - 1, y + 2, 5, 2, "#1f2937");
-            px(x, y + 2, 1, 1, "#ffffff");
-            px(x + 2, y + 2, 1, 1, "#ffffff");
+            // Darryl: Mini black-and-white keyboard/synth
+            px(x + 1, y + 4, 12, 6, "#0f172a"); // synth casing
+            px(x + 2, y + 5, 2, 1, "#ef4444");  // red synth LED
+            px(x + 5, y + 5, 2, 1, "#22c55e");  // green synth LED
+            // White & black piano keys
+            px(x + 2, y + 7, 10, 2, "#f8fafc");
+            px(x + 3, y + 7, 1, 1, "#0f172a");
+            px(x + 5, y + 7, 1, 1, "#0f172a");
+            px(x + 8, y + 7, 1, 1, "#0f172a");
+            px(x + 10, y + 7, 1, 1, "#0f172a");
             break;
-          case "phone":
-            px(x + 1, y, 2, 4, "#ec4899");
-            px(x + 1, y + 1, 2, 2, "#fbcfe8");
+
+          case "magazine":
+            // Kelly: Bright pink celebrity gossip magazine
+            px(x + 3, y + 2, 9, 8, "#f8fafc");  // page edge
+            px(x + 2, y + 2, 9, 8, "#db2777");  // hot-pink cover
+            px(x + 3, y + 3, 7, 6, "#ec4899");
+            px(x + 3, y + 3, 7, 1, "#ffffff");  // masthead title
+            px(x + 4, y + 5, 4, 3, "#fbcfe8");  // glossy cover photo
+            px(x + 9, y + 5, 1, 3, "#fde047");  // gossip callout
             break;
-          case "note":
-            px(x, y + 1, 4, 3, "#facc15");
-            px(x + 1, y + 2, 2, 1, "#92400e");
-            break;
+
           default:
-            px(x, y + 2, 3, 2, "#b45309");
-            px(x, y, 3, 2, "#22c55e");
+            px(x + 4, y + 6, 4, 3, "#b45309");
+            px(x + 4, y + 4, 4, 2, "#22c55e");
         }
       }
 
@@ -1699,7 +1952,6 @@
         const mode = state.bossAction || "manage";
         const matches = agentMatchesFilters(michael, room);
         const isHover = state.hoveredHit && state.hoveredHit.kind === "agent" && state.hoveredHit.agent.id === michael.id;
-        const isFlashing = (state.flashUntil.get(michael.id) || 0) > Date.now();
 
         const hx = centerX - 48;
         const hy = topY;
@@ -1710,8 +1962,8 @@
         ctx.save();
         if (!matches) ctx.globalAlpha = 0.35;
 
-        if (isHover || isFlashing) {
-          px(hx + 1, hy + 1, hw - 2, hh - 2, isFlashing ? "rgba(56, 189, 248, 0.25)" : "rgba(251, 191, 36, 0.22)");
+        if (isHover) {
+          px(hx + 1, hy + 1, hw - 2, hh - 2, "rgba(251, 191, 36, 0.2)");
           px(hx + 1, hy + 1, 6, 1, "#b45309");
           px(hx + 1, hy + 1, 1, 6, "#b45309");
           px(hx + hw - 7, hy + 1, 6, 1, "#b45309");
@@ -1824,16 +2076,15 @@
         const status = agent.status || "IDLE";
         const matches = agentMatchesFilters(agent, room);
         const isHover = state.hoveredHit && state.hoveredHit.kind === "agent" && state.hoveredHit.agent.id === agent.id;
-        const isFlashing = (state.flashUntil.get(agent.id) || 0) > Date.now();
 
         state.hitBoxes.push({ kind: "agent", agent, room, x: bx, y: by, w: 78, h: 52 });
 
         ctx.save();
         if (!matches) ctx.globalAlpha = 0.24;
 
-        if (isHover || isFlashing) {
-          px(bx + 2, by + 1, 74, 50, isFlashing ? "rgba(56, 189, 248, 0.24)" : "rgba(255, 248, 214, 0.36)");
-          const bc = isFlashing ? "#0284c7" : "#b45309";
+        if (isHover) {
+          px(bx + 2, by + 1, 74, 50, "rgba(255, 248, 214, 0.34)");
+          const bc = "#b45309";
           px(bx + 2, by + 1, 6, 1, bc);
           px(bx + 2, by + 1, 1, 6, bc);
           px(bx + 70, by + 1, 6, 1, bc);
@@ -1845,8 +2096,9 @@
         }
 
         const cx = bx + 40;
+        const isTall = Boolean(av.tall);
         const bob = status === "WORKING" ? (Math.floor(tick / 16) % 2) : 0;
-        const headY = by + 6 + bob;
+        const headY = by + (isTall ? 4 : 6) + bob;
 
         px(bx + 10, by + 32, 58, 3, "rgba(55, 45, 34, 0.28)");
 
@@ -1854,16 +2106,28 @@
         px(cx - 7, by + 7, 14, 13, "#475569");
         px(cx - 6, by + 8, 12, 11, "#64748b");
 
-        // Torso & tie
-        px(cx - 6, by + 15, 12, 8, av.shirt || "#3b82f6");
-        px(cx - 2, by + 15, 4, 2, av.skin || "#f5c29b");
-        if (av.tie && av.tie !== "none") {
-          px(cx - 1, by + 17, 2, 5, av.tie);
-          px(cx - 2, by + 16, 1, 2, "#f8fafc");
-          px(cx + 1, by + 16, 1, 2, "#f8fafc");
+        // Torso & tie (tall/lanky silhouette for Gabe Lewis)
+        if (isTall) {
+          px(cx - 5, by + 14, 10, 9, av.shirt || "#c7c0b0");
+          px(cx - 2, by + 13, 4, 3, av.skin || "#f7dcc8");
+          if (av.tie && av.tie !== "none") {
+            px(cx - 1, by + 16, 2, 6, av.tie);
+            px(cx - 2, by + 15, 1, 2, "#f8fafc");
+            px(cx + 1, by + 15, 1, 2, "#f8fafc");
+          }
+          px(cx - 6, by + 16, 2, 6, av.shirt || "#c7c0b0");
+          px(cx + 4, by + 16, 2, 6, av.shirt || "#c7c0b0");
+        } else {
+          px(cx - 6, by + 15, 12, 8, av.shirt || "#3b82f6");
+          px(cx - 2, by + 15, 4, 2, av.skin || "#f5c29b");
+          if (av.tie && av.tie !== "none") {
+            px(cx - 1, by + 17, 2, 5, av.tie);
+            px(cx - 2, by + 16, 1, 2, "#f8fafc");
+            px(cx + 1, by + 16, 1, 2, "#f8fafc");
+          }
+          px(cx - 7, by + 17, 2, 5, av.shirt || "#3b82f6");
+          px(cx + 5, by + 17, 2, 5, av.shirt || "#3b82f6");
         }
-        px(cx - 7, by + 17, 2, 5, av.shirt || "#3b82f6");
-        px(cx + 5, by + 17, 2, 5, av.shirt || "#3b82f6");
 
         // Head
         px(cx - 5, headY, 10, 10, av.skin || "#f5c29b");
@@ -1881,17 +2145,14 @@
         drawRetroMonitor(bx + 12, by + 11, status, tick);
 
         // Keyboard + typing hands
-        px(bx + 32, by + 24, 14, 3, "#64748b");
-        px(bx + 33, by + 25, 12, 1, "#e2e8f0");
+        px(bx + 31, by + 24, 14, 3, "#64748b");
+        px(bx + 32, by + 25, 12, 1, "#e2e8f0");
         const tStep = status === "WORKING" ? (Math.floor(tick / 4) % 2) : 0;
-        px(bx + 33, by + 22 + tStep, 3, 2, av.skin || "#f5c29b");
-        px(bx + 42, by + 22 + (1 - tStep), 3, 2, av.skin || "#f5c29b");
+        px(bx + 32, by + 22 + tStep, 3, 2, av.skin || "#f5c29b");
+        px(bx + 41, by + 22 + (1 - tStep), 3, 2, av.skin || "#f5c29b");
 
-        // Mug + prop
-        px(bx + 52, by + 20, 4, 4, av.mug || "#f97316");
-        px(bx + 56, by + 21, 1, 2, av.mug || "#f97316");
-        if (Math.floor(tick / 14) % 2 === 0) px(bx + 53, by + 17, 1, 2, "#f8fafc");
-        drawDeskProp(av.deskProp, bx + 59, by + 20);
+        // Character's custom 16-bit signature desk prop (right side of desk, opposite monitor)
+        drawDeskProp(av.deskProp, bx + 51, by + 16, tick);
 
         drawStatusBubble(bx + 55, by + 2, status, tick);
 
@@ -2035,8 +2296,8 @@
         drawPottedPlant(314, 48, false);
         drawPottedPlant(332, 92, true);
 
-        // Reception Desk + Interactive Logs TV + Visitor Chair
-        drawReceptionCounter(152, 88);
+        // Reception Desk (with decorative Erin) + Interactive Logs TV + Visitor Chair
+        drawReceptionCounter(152, 88, tick);
         drawReceptionLogsTV(238, 76, tick);
 
         // Visitor waiting chair & small brochure table
@@ -2138,7 +2399,7 @@
         drawCopier(50, 136, tick);
         drawPaperBoxes(88, 136);
 
-        drawReceptionCounter(12, 173);
+        drawReceptionCounter(12, 173, tick);
         drawReceptionLogsTV(124, 152, tick);
 
         // 4 Stacked Department Desk Islands down ONE continuous carpeted hallway
@@ -2207,7 +2468,7 @@
         if (!a && !b) return true;
         if (!a || !b) return false;
         if (a.kind !== b.kind) return false;
-        if (a.kind === "logs-tv") return true;
+        if (a.kind === "logs-tv" || a.kind === "decor-erin") return true;
         return a.agent && b.agent && a.agent.id === b.agent.id;
       }
 
@@ -2218,9 +2479,20 @@
           return;
         }
 
-        canvas.style.cursor = "pointer";
-
-        if (hit.kind === "logs-tv") {
+        if (hit.kind === "decor-erin") {
+          // Decorative receptionist: read-only tooltip, non-clickable default cursor
+          canvas.style.cursor = "default";
+          els.tooltip.innerHTML = `
+            <div class="tt-head">
+              <span class="tt-name">Erin Hannon</span>
+              <span class="tt-badge st-DECOR">RECEPTION</span>
+            </div>
+            <div class="tt-role">Front Desk · Decorative Receptionist</div>
+            <div class="tt-prop">Desk item: <strong>Reception candy bowl</strong></div>
+            <div class="tt-hint">Greeting visitors at Dunder Mifflin Scranton</div>
+          `;
+        } else if (hit.kind === "logs-tv") {
+          canvas.style.cursor = "pointer";
           const count = state.liveEvents.length;
           els.tooltip.innerHTML = `
             <div class="tt-head">
@@ -2231,8 +2503,11 @@
             <div class="tt-hint">Full timestamped history &amp; character filter</div>
           `;
         } else {
+          canvas.style.cursor = "pointer";
           const { agent, room } = hit;
           const nextStatus = CYCLE_ORDER[agent.status] || "WORKING";
+          const av = agent.avatar || {};
+          const deskItem = av.deskItem || DESK_ITEM_LABELS[av.deskProp] || "";
           els.tooltip.innerHTML = `
             <div class="tt-head">
               <span class="tt-name">${escapeHtml(agent.name)}</span>
@@ -2240,6 +2515,7 @@
             </div>
             <div class="tt-role">${escapeHtml(room.name)} · ${escapeHtml(agent.role)}</div>
             <div class="tt-task">${escapeHtml(agent.task || "Standing by")}</div>
+            ${deskItem ? `<div class="tt-prop">Desk item: <strong>${escapeHtml(deskItem)}</strong></div>` : ""}
             <div class="tt-hint">Click desk to override &rarr; ${nextStatus}</div>
           `;
         }
@@ -2259,7 +2535,7 @@
         els.tooltip.style.top = `${top}px`;
       }
 
-      /* ---------------- 1.5s AUTO-POLLING & MANUAL OVERRIDE ---------------- */
+      /* ---------------- 500ms AUTO-POLLING & MANUAL OVERRIDE ---------------- */
       function snapshotAgents(rooms) {
         const map = new Map();
         for (const r of rooms || []) {
@@ -2284,10 +2560,8 @@
 
           let anyChanged = false;
           if (isPoll && prevSnap.size > 0) {
-            const until = Date.now() + 900;
             for (const [id, sig] of nextSnap.entries()) {
               if (prevSnap.get(id) !== sig) {
-                state.flashUntil.set(id, until);
                 anyChanged = true;
               }
             }
@@ -2306,7 +2580,7 @@
             }
           }
 
-          els.syncState.textContent = "· 1.5s";
+          els.syncState.textContent = "· 0.5s";
           updateCountersAndBars();
           renderScene();
 
@@ -2330,7 +2604,6 @@
 
         agent.status = nextStatus;
         state.inFlightIds.add(agentId);
-        state.flashUntil.set(agentId, Date.now() + 700);
 
         if (agent.isPlayer) {
           const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "coffee" : "typing";
@@ -2395,7 +2668,7 @@
         els.pauseIcon.innerHTML = state.paused ? "&#9654;" : "&#10074;&#10074;";
         els.pauseLabel.textContent = state.paused ? "Resume" : "Pause";
         els.livePillText.textContent = state.paused ? "PAUSED" : "LIVE";
-        els.syncState.textContent = state.paused ? "· PAUSED" : "· 1.5s";
+        els.syncState.textContent = state.paused ? "· PAUSED" : "· 0.5s";
 
         if (state.paused) {
           state.bossAction = "meeting";

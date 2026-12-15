@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import threading
+import time
 from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -18,13 +19,64 @@ PORT = int(os.environ.get("STUDIO_FLOOR_PORT", "8000"))
 
 SCHEMA_VERSION = "the-office-v2"
 VALID_STATUSES = ("WORKING", "IDLE", "DONE")
+MAX_LIVE_EVENTS = 150
+
+MIN_WORKING_SECONDS = float(os.environ.get("THE_OFFICE_MIN_WORKING_SEC", "4.0"))
+DONE_TO_IDLE_SECONDS = float(os.environ.get("THE_OFFICE_DONE_TO_IDLE_SEC", "20.0"))
+
 DATA_LOCK = threading.Lock()
 ACTIVE_TOOL_CALLS: dict[str, str] = {}
 DEPT_ROTATION: dict[str, int] = {}
+LIFECYCLE_STATE: dict[str, dict] = {}
+STOP_EVENT = threading.Event()
 
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+SIGNATURE_DESK_PROPS: dict[str, tuple[str, str]] = {
+    "agt-michael": ("dundie", "\"World's Best Boss\" mug & gold Dundie trophy"),
+    "agt-jim": ("teapot", "Green Secret Santa teapot"),
+    "agt-dwight": ("jello", "Stapler in Jell-O"),
+    "agt-pam": ("palette", "Artist's paint palette & brush"),
+    "agt-ryan": ("pita", "Burnt cheese pita"),
+    "agt-andy": ("banjo", "Mini banjo"),
+    "agt-gabe": ("vhs", "Horror movie VHS tape"),
+    "agt-phyllis": ("yarn", "Yarn ball & knitting needles"),
+    "agt-stanley": ("pretzel", "Soft pretzel with salt"),
+    "agt-angela": ("cat", "Small desk cat"),
+    "agt-kevin": ("chili", "Pot of famous chili"),
+    "agt-oscar": ("calculator", "Accounting calculator"),
+    "agt-toby": ("rock", "Rock with yellow Post-it note"),
+    "agt-creed": ("mungbeans", "Jar of sprouting mung beans"),
+    "agt-meredith": ("flask", "Silver hip flask"),
+    "agt-darryl": ("synth", "Mini keyboard synth"),
+    "agt-kelly": ("magazine", "Pink celebrity gossip magazine"),
+}
+
+
+def build_gabe_agent() -> dict:
+    return {
+        "id": "agt-gabe",
+        "name": "Gabe Lewis",
+        "role": "QA Coordinator · Sabre",
+        "task": "Standing by for browser & QA checks",
+        "status": "IDLE",
+        "avatar": {
+            "skin": "#f7dcc8",
+            "hair": "#231f20",
+            "hairStyle": "slick",
+            "shirt": "#c7c0b0",
+            "tie": "#4b5563",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#334155",
+            "deskProp": "vhs",
+            "deskItem": "Horror movie VHS tape",
+            "tall": True,
+        },
+    }
 
 
 def build_default_data() -> dict:
@@ -44,6 +96,12 @@ def build_default_data() -> dict:
             {
                 "time": utc_now_iso(),
                 "speaker": "Michael",
+                "character": "Michael Scott",
+                "agent_id": "agt-michael",
+                "department": "Manager",
+                "status": "IDLE",
+                "tool": "startup",
+                "event": "Startup",
                 "text": "Dunder Mifflin Scranton online — awaiting Antigravity hooks.",
             }
         ],
@@ -62,7 +120,7 @@ def build_default_data() -> dict:
                         "name": "Michael Scott",
                         "role": "Regional Manager",
                         "task": "Synced to Antigravity & your actions",
-                        "status": "WORKING",
+                        "status": "IDLE",
                         "isPlayer": True,
                         "avatar": {
                             "skin": "#f2c19c",
@@ -90,8 +148,8 @@ def build_default_data() -> dict:
                         "id": "agt-jim",
                         "name": "Jim Halpert",
                         "role": "Sales Rep",
-                        "task": "Closing Blue Cross paper renewal",
-                        "status": "WORKING",
+                        "task": "Standing by for backend code edits",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#f5c6a5",
                             "hair": "#5c3a21",
@@ -101,15 +159,16 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#e2e8f0",
-                            "deskProp": "jello",
+                            "deskProp": "teapot",
+                            "deskItem": "Green Secret Santa teapot",
                         },
                     },
                     {
                         "id": "agt-dwight",
                         "name": "Dwight Schrute",
                         "role": "Asst. (to the) RM",
-                        "task": "Auditing beet yields & top sales",
-                        "status": "WORKING",
+                        "task": "Ready for high-priority Python edits",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#f4c7a1",
                             "hair": "#6b4423",
@@ -119,15 +178,16 @@ def build_default_data() -> dict:
                             "accessory": "glasses",
                             "facialHair": "none",
                             "mug": "#991b1b",
-                            "deskProp": "beet",
+                            "deskProp": "jello",
+                            "deskItem": "Stapler in Jell-O",
                         },
                     },
                     {
                         "id": "agt-pam",
                         "name": "Pam Beesly",
-                        "role": "Sales & Reception",
-                        "task": "Delivered client quote & sketch",
-                        "status": "DONE",
+                        "role": "Sales Rep",
+                        "task": "Standing by to read project files",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#fae0cc",
                             "hair": "#b4653c",
@@ -137,7 +197,8 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#38bdf8",
-                            "deskProp": "sketch",
+                            "deskProp": "palette",
+                            "deskItem": "Artist's paint palette & brush",
                         },
                     },
                     {
@@ -155,7 +216,8 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "stubble",
                             "mug": "#0f172a",
-                            "deskProp": "note",
+                            "deskProp": "pita",
+                            "deskItem": "Burnt cheese pita",
                         },
                     },
                 ],
@@ -172,8 +234,8 @@ def build_default_data() -> dict:
                         "id": "agt-andy",
                         "name": "Andy Bernard",
                         "role": "QA Lead · Cornell",
-                        "task": "Running acapella regression suite",
-                        "status": "WORKING",
+                        "task": "Standing by for test runs",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#f4c5a3",
                             "hair": "#8c5a2b",
@@ -183,33 +245,17 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#dc2626",
-                            "deskProp": "note",
+                            "deskProp": "banjo",
+                            "deskItem": "Mini banjo",
                         },
                     },
-                    {
-                        "id": "agt-erin",
-                        "name": "Erin Hannon",
-                        "role": "QA Coordinator",
-                        "task": "Verified browser checks cleanly",
-                        "status": "DONE",
-                        "avatar": {
-                            "skin": "#f9d6be",
-                            "hair": "#a34828",
-                            "hairStyle": "bob",
-                            "shirt": "#14b8a6",
-                            "tie": "none",
-                            "accessory": "none",
-                            "facialHair": "none",
-                            "mug": "#fb7185",
-                            "deskProp": "plant",
-                        },
-                    },
+                    build_gabe_agent(),
                     {
                         "id": "agt-phyllis",
                         "name": "Phyllis Vance",
                         "role": "QA Specialist",
-                        "task": "Checking Vance Refrigeration logs",
-                        "status": "WORKING",
+                        "task": "Ready for endpoint & lint checks",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#f3c7aa",
                             "hair": "#7c4a32",
@@ -219,7 +265,8 @@ def build_default_data() -> dict:
                             "accessory": "glasses",
                             "facialHair": "none",
                             "mug": "#e879f9",
-                            "deskProp": "plant",
+                            "deskProp": "yarn",
+                            "deskItem": "Yarn ball & knitting needles",
                         },
                     },
                     {
@@ -254,8 +301,8 @@ def build_default_data() -> dict:
                         "id": "agt-angela",
                         "name": "Angela Martin",
                         "role": "Sprite Auditor",
-                        "task": "Enforcing strict 16x16 palette",
-                        "status": "WORKING",
+                        "task": "Standing by for CSS & SVG polish",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#fbe1cd",
                             "hair": "#eab308",
@@ -272,8 +319,8 @@ def build_default_data() -> dict:
                         "id": "agt-kevin",
                         "name": "Kevin Malone",
                         "role": "Chiptune & Chili",
-                        "task": "Simmered chili & exported BGM",
-                        "status": "DONE",
+                        "task": "Simmering chili & JS bundles",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#f1be9c",
                             "hair": "#44403c",
@@ -290,18 +337,19 @@ def build_default_data() -> dict:
                         "id": "agt-oscar",
                         "name": "Oscar Martinez",
                         "role": "Shader Architect",
-                        "task": "Actually, tuned the CSS grid",
-                        "status": "DONE",
+                        "task": "Ready to refine HTML & Canvas UI",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#c98f65",
                             "hair": "#18181b",
                             "hairStyle": "short",
                             "shirt": "#3b82f6",
                             "tie": "#1e293b",
-                            "accessory": "glasses",
+                            "accessory": "none",
                             "facialHair": "none",
                             "mug": "#38bdf8",
-                            "deskProp": "note",
+                            "deskProp": "calculator",
+                            "deskItem": "Accounting calculator",
                         },
                     },
                     {
@@ -319,7 +367,8 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#a8a29e",
-                            "deskProp": "note",
+                            "deskProp": "rock",
+                            "deskItem": "Rock with yellow Post-it note",
                         },
                     },
                 ],
@@ -336,8 +385,8 @@ def build_default_data() -> dict:
                         "id": "agt-creed",
                         "name": "Creed Bratton",
                         "role": "Quabity Release",
-                        "task": "Deploying mystery build cleanly",
-                        "status": "WORKING",
+                        "task": "Standing by for subagent ops",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#e8bf9e",
                             "hair": "#cbd5e1",
@@ -347,14 +396,15 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#84cc16",
-                            "deskProp": "plant",
+                            "deskProp": "mungbeans",
+                            "deskItem": "Jar of sprouting mung beans",
                         },
                     },
                     {
                         "id": "agt-meredith",
                         "name": "Meredith Palmer",
                         "role": "Supplier Ops",
-                        "task": "Secured CI runner discount",
+                        "task": "Standing by for planning & ops",
                         "status": "IDLE",
                         "avatar": {
                             "skin": "#f5cbb0",
@@ -365,15 +415,16 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#f97316",
-                            "deskProp": "note",
+                            "deskProp": "flask",
+                            "deskItem": "Silver hip flask",
                         },
                     },
                     {
                         "id": "agt-darryl",
                         "name": "Darryl Philbin",
                         "role": "Warehouse Foreman",
-                        "task": "Shipped v1.0 pallet & release",
-                        "status": "DONE",
+                        "task": "Ready for git & release builds",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#6f4124",
                             "hair": "#111827",
@@ -384,14 +435,15 @@ def build_default_data() -> dict:
                             "facialHair": "goatee",
                             "mug": "#34d399",
                             "deskProp": "synth",
+                            "deskItem": "Mini keyboard synth",
                         },
                     },
                     {
                         "id": "agt-kelly",
                         "name": "Kelly Kapoor",
                         "role": "Release Comms",
-                        "task": "Writing dramatic patch notes",
-                        "status": "WORKING",
+                        "task": "Standing by for messages & web search",
+                        "status": "IDLE",
                         "avatar": {
                             "skin": "#b87a52",
                             "hair": "#111827",
@@ -401,7 +453,8 @@ def build_default_data() -> dict:
                             "accessory": "none",
                             "facialHair": "none",
                             "mug": "#f472b6",
-                            "deskProp": "phone",
+                            "deskProp": "magazine",
+                            "deskItem": "Pink celebrity gossip magazine",
                         },
                     },
                 ],
@@ -418,6 +471,63 @@ def save_data_locked(data: dict) -> None:
     os.replace(tmp_path, DATA_FILE)
 
 
+def migrate_data_locked(data: dict) -> bool:
+    """Migrate existing agents.json in-place without deleting history."""
+    changed = False
+    gabe_template = build_gabe_agent()
+
+    for room in data.get("rooms", []):
+        agents = room.get("agents", [])
+        if room.get("id") == "room-02":
+            has_gabe = False
+            for idx, ag in enumerate(agents):
+                if ag.get("id") == "agt-erin" or ag.get("name") == "Erin Hannon":
+                    agents[idx] = gabe_template
+                    has_gabe = True
+                    changed = True
+                elif ag.get("id") == "agt-gabe":
+                    has_gabe = True
+                    av = ag.setdefault("avatar", {})
+                    if not av.get("tall"):
+                        av["tall"] = True
+                        changed = True
+            if not has_gabe and len(agents) < 4:
+                agents.append(gabe_template)
+                changed = True
+        else:
+            # Ensure Erin is not kept as an active agent in any other room
+            filtered = [
+                ag for ag in agents if ag.get("id") != "agt-erin" and ag.get("name") != "Erin Hannon"
+            ]
+            if len(filtered) != len(agents):
+                room["agents"] = filtered
+                changed = True
+
+        for ag in room.get("agents", []):
+            aid = ag.get("id", "")
+            av = ag.setdefault("avatar", {})
+            if aid == "agt-oscar" or ag.get("name") == "Oscar Martinez":
+                if av.get("accessory") != "none":
+                    av["accessory"] = "none"
+                    changed = True
+            if aid == "agt-pam" and ag.get("role") == "Sales & Reception":
+                ag["role"] = "Sales Rep"
+                changed = True
+            if aid in SIGNATURE_DESK_PROPS:
+                prop_key, prop_label = SIGNATURE_DESK_PROPS[aid]
+                if av.get("deskProp") != prop_key:
+                    av["deskProp"] = prop_key
+                    changed = True
+                if av.get("deskItem") != prop_label:
+                    av["deskItem"] = prop_label
+                    changed = True
+
+    if changed:
+        bump_revision(data)
+        save_data_locked(data)
+    return changed
+
+
 def load_data_locked() -> dict:
     if not DATA_FILE.exists():
         data = build_default_data()
@@ -432,6 +542,7 @@ def load_data_locked() -> dict:
             or not isinstance(data.get("rooms"), list)
         ):
             raise ValueError("Outdated or invalid agents.json schema")
+        migrate_data_locked(data)
         return data
     except (json.JSONDecodeError, ValueError, OSError):
         data = build_default_data()
@@ -439,12 +550,101 @@ def load_data_locked() -> dict:
         return data
 
 
+def get_lifecycle_entry(agent_id: str) -> dict:
+    entry = LIFECYCLE_STATE.get(agent_id)
+    if entry is None:
+        entry = {
+            "active_calls": set(),
+            "working_since": None,
+            "pending_done": False,
+            "done_since": None,
+            "manual_override": False,
+        }
+        LIFECYCLE_STATE[agent_id] = entry
+    return entry
+
+
+def settle_startup_statuses_locked() -> None:
+    """On startup, migrate agents.json and ensure non-active agents start on IDLE."""
+    data = load_data_locked()
+    now_mono = time.monotonic()
+    changed = False
+
+    for room in data.get("rooms", []):
+        for ag in room.get("agents", []):
+            aid = ag.get("id", "")
+            st = get_lifecycle_entry(aid)
+            status = ag.get("status", "IDLE")
+            if status in ("WORKING", "DONE"):
+                # Reset stale non-active agents to IDLE so nobody stays stuck on DONE across restarts
+                ag["status"] = "IDLE"
+                st["active_calls"].clear()
+                st["working_since"] = None
+                st["pending_done"] = False
+                st["done_since"] = None
+                st["manual_override"] = False
+                changed = True
+            else:
+                st["done_since"] = None
+                st["working_since"] = None
+                st["pending_done"] = False
+                st["manual_override"] = False
+
+    if changed:
+        bump_revision(data)
+        save_data_locked(data)
+
+
+def tick_lifecycle_locked(data: dict) -> bool:
+    """Advance automatic WORKING->DONE (after 4s min) and DONE->IDLE (after 20s)."""
+    now_mono = time.monotonic()
+    changed = False
+
+    for room in data.get("rooms", []):
+        for ag in room.get("agents", []):
+            aid = ag.get("id", "")
+            st = LIFECYCLE_STATE.get(aid)
+            if not st or st.get("manual_override"):
+                continue
+
+            status = ag.get("status")
+            if status == "WORKING" and st.get("pending_done") and not st.get("active_calls"):
+                working_since = st.get("working_since")
+                if working_since is None or (now_mono - working_since) >= MIN_WORKING_SECONDS:
+                    ag["status"] = "DONE"
+                    st["pending_done"] = False
+                    st["working_since"] = None
+                    st["done_since"] = now_mono
+                    changed = True
+            elif status == "DONE":
+                done_since = st.get("done_since")
+                if done_since is not None and (now_mono - done_since) >= DONE_TO_IDLE_SECONDS:
+                    ag["status"] = "IDLE"
+                    st["done_since"] = None
+                    changed = True
+
+    if changed:
+        bump_revision(data)
+        save_data_locked(data)
+    return changed
+
+
+def lifecycle_worker_loop() -> None:
+    while not STOP_EVENT.wait(0.25):
+        try:
+            with DATA_LOCK:
+                if DATA_FILE.exists():
+                    data = load_data_locked()
+                    tick_lifecycle_locked(data)
+        except Exception:
+            pass
+
+
 def load_or_create_data() -> dict:
     with DATA_LOCK:
-        return load_data_locked()
-
-
-MAX_LIVE_EVENTS = 150
+        data = load_data_locked()
+        tick_lifecycle_locked(data)
+        return data
 
 
 def find_agent_with_room(data: dict, agent_id: str) -> tuple[dict | None, dict | None]:
@@ -514,6 +714,15 @@ def update_agent_status(agent_id: str, new_status: str) -> tuple[dict | None, st
 
         prev = agent.get("status", "IDLE")
         agent["status"] = new_status
+
+        # Manual desk click overrides automatic timers until the next live hook event
+        st = get_lifecycle_entry(agent_id)
+        st["active_calls"].clear()
+        st["working_since"] = None
+        st["pending_done"] = False
+        st["done_since"] = None
+        st["manual_override"] = True
+
         updated_at = bump_revision(data)
         full_name = agent.get("name", agent_id)
         append_live_event(
@@ -531,15 +740,56 @@ def update_agent_status(agent_id: str, new_status: str) -> tuple[dict | None, st
         return dict(agent), updated_at, int(data["revision"])
 
 
+def mark_agent_working_hook(agent: dict, now_mono: float, tool_call_id: str = "") -> None:
+    aid = agent.get("id", "")
+    st = get_lifecycle_entry(aid)
+    st["manual_override"] = False
+    st["pending_done"] = False
+    st["done_since"] = None
+    st["working_since"] = now_mono
+    if tool_call_id:
+        st["active_calls"].add(tool_call_id)
+    agent["status"] = "WORKING"
+
+
+def mark_agent_finished_hook(agent: dict, now_mono: float, tool_call_id: str = "") -> str:
+    """Finish hook work while honoring the minimum 4-second WORKING visibility window."""
+    aid = agent.get("id", "")
+    st = get_lifecycle_entry(aid)
+    st["manual_override"] = False
+    if tool_call_id:
+        st["active_calls"].discard(tool_call_id)
+
+    if st["active_calls"]:
+        agent["status"] = "WORKING"
+        return "WORKING"
+
+    working_since = st.get("working_since")
+    if working_since is not None and (now_mono - working_since) < MIN_WORKING_SECONDS:
+        # Hold WORKING until 4 seconds have passed; lifecycle worker flips to DONE cleanly
+        st["pending_done"] = True
+        agent["status"] = "WORKING"
+        return "WORKING"
+
+    st["pending_done"] = False
+    st["working_since"] = None
+    st["done_since"] = now_mono
+    agent["status"] = "DONE"
+    return "DONE"
+
+
 def process_hook_event(payload: dict) -> dict:
     with DATA_LOCK:
         data = load_data_locked()
         now = utc_now_iso()
+        now_mono = time.monotonic()
 
         event_name = str(payload.get("event") or payload.get("hookEventName") or "PreToolUse").strip()
         tool_name = str(payload.get("tool") or "").strip()
         tool_call_id = str(payload.get("tool_call_id") or payload.get("toolCallId") or "").strip()
         agent_id = str(payload.get("agent_id") or payload.get("id") or "").strip()
+        if agent_id == "agt-erin":
+            agent_id = "agt-gabe"
         department = str(payload.get("department") or "").strip()
         raw_status = str(payload.get("status") or "").strip().upper()
         task_text = str(payload.get("task") or "").strip()
@@ -552,7 +802,7 @@ def process_hook_event(payload: dict) -> dict:
         if event_name == "SessionStart":
             ACTIVE_TOOL_CALLS.clear()
             if michael:
-                michael["status"] = "WORKING"
+                mark_agent_working_hook(michael, now_mono)
                 if task_text:
                     michael["task"] = task_text
                 affected_agents.append(dict(michael))
@@ -578,10 +828,15 @@ def process_hook_event(payload: dict) -> dict:
             ACTIVE_TOOL_CALLS.clear()
             for room in data.get("rooms", []):
                 for ag in room.get("agents", []):
+                    aid = ag.get("id", "")
+                    st = get_lifecycle_entry(aid)
+                    if st.get("manual_override"):
+                        continue
                     if ag.get("status") == "WORKING":
-                        ag["status"] = "DONE"
-                        if ag.get("id") == "agt-michael" and task_text:
+                        st["active_calls"].clear()
+                        if aid == "agt-michael" and task_text:
                             ag["task"] = task_text
+                        mark_agent_finished_hook(ag, now_mono)
                         affected_agents.append(dict(ag))
             data["boss_state"] = {
                 "action": michael_action or "celebrate",
@@ -592,7 +847,7 @@ def process_hook_event(payload: dict) -> dict:
             append_live_event(
                 data,
                 "Michael",
-                task_text or "Turn finished — active agents marked DONE",
+                task_text or "Turn finished — active agents wrapping up",
                 character="Michael Scott",
                 agent_id="agt-michael",
                 department="Manager",
@@ -602,7 +857,6 @@ def process_hook_event(payload: dict) -> dict:
             )
 
         else:
-            # PreToolUse / PostToolUse or generic live update
             target_agent = None
             target_room = None
             if event_name == "PostToolUse" and tool_call_id and tool_call_id in ACTIVE_TOOL_CALLS:
@@ -626,26 +880,32 @@ def process_hook_event(payload: dict) -> dict:
                 if target_agent is None:
                     target_agent, target_room = michael, michael_room
 
-            if raw_status in VALID_STATUSES:
-                next_status = raw_status
-            elif event_name == "PostToolUse":
-                next_status = "DONE"
-            else:
-                next_status = "WORKING"
-
             if target_agent is not None:
-                target_agent["status"] = next_status
                 if task_text:
                     target_agent["task"] = task_text
                 if tool_name:
                     target_agent["last_tool"] = tool_name
                 target_agent["last_event_at"] = now
-                if event_name == "PreToolUse" and tool_call_id:
-                    ACTIVE_TOOL_CALLS[tool_call_id] = target_agent["id"]
+
+                if event_name == "PreToolUse" or (event_name != "PostToolUse" and raw_status == "WORKING"):
+                    mark_agent_working_hook(target_agent, now_mono, tool_call_id)
+                    if tool_call_id:
+                        ACTIVE_TOOL_CALLS[tool_call_id] = target_agent["id"]
+                    logged_status = "WORKING"
+                elif event_name == "PostToolUse" or raw_status == "DONE":
+                    mark_agent_finished_hook(target_agent, now_mono, tool_call_id)
+                    logged_status = "DONE"
+                else:
+                    target_agent["status"] = raw_status if raw_status in VALID_STATUSES else "IDLE"
+                    logged_status = target_agent["status"]
+
                 affected_agents.append(dict(target_agent))
 
                 if michael and target_agent.get("id") != "agt-michael":
-                    michael["status"] = "WORKING" if next_status == "WORKING" else michael.get("status", "WORKING")
+                    if logged_status == "WORKING":
+                        mark_agent_working_hook(michael, now_mono, tool_call_id)
+                    elif logged_status == "DONE":
+                        mark_agent_finished_hook(michael, now_mono, tool_call_id)
                     if task_text:
                         michael["task"] = f"Live: {task_text}"
 
@@ -655,12 +915,12 @@ def process_hook_event(payload: dict) -> dict:
                 default_action = (
                     "shock"
                     if target_agent.get("id") == "agt-toby"
-                    else ("celebrate" if next_status == "DONE" else "typing")
+                    else ("celebrate" if logged_status == "DONE" else "typing")
                 )
                 default_quote = (
                     f"{first_name}: {task_text}"
                     if task_text
-                    else f"{first_name} is now {next_status} ({tool_name or event_name})"
+                    else f"{first_name} is now {logged_status} ({tool_name or event_name})"
                 )
                 data["boss_state"] = {
                     "action": michael_action or default_action,
@@ -675,7 +935,7 @@ def process_hook_event(payload: dict) -> dict:
                     character=full_name,
                     agent_id=target_agent.get("id", ""),
                     department=dept_name,
-                    status=next_status,
+                    status=logged_status,
                     tool=tool_name,
                     event=event_name,
                 )
@@ -692,10 +952,9 @@ def process_hook_event(payload: dict) -> dict:
 
 
 class StudioFloorHandler(BaseHTTPRequestHandler):
-    server_version = "TheOfficeFloor/2.0"
+    server_version = "TheOfficeFloor/2.1"
 
     def log_message(self, format: str, *args) -> None:
-        # Keep logs quiet for high-frequency GET /api/agents polling
         if args and isinstance(args[0], str) and args[0].startswith("GET /api/agents "):
             return
         super().log_message(format, *args)
@@ -808,7 +1067,12 @@ class ReusableThreadingHTTPServer(ThreadingHTTPServer):
 
 
 def main() -> None:
-    load_or_create_data()
+    with DATA_LOCK:
+        settle_startup_statuses_locked()
+
+    ticker = threading.Thread(target=lifecycle_worker_loop, daemon=True)
+    ticker.start()
+
     server = ReusableThreadingHTTPServer((HOST, PORT), StudioFloorHandler)
     print(f"The Office server listening at http://{HOST}:{PORT}", flush=True)
     try:
@@ -816,6 +1080,7 @@ def main() -> None:
     except KeyboardInterrupt:
         print("\nShutting down The Office server...", flush=True)
     finally:
+        STOP_EVENT.set()
         server.server_close()
 
 

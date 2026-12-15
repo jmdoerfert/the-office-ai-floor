@@ -125,11 +125,11 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
             quote = f"{who} is crushing backend code: {task}!"
         return "room-01", agent_id, task, quote
 
-    # 2. Browser tools -> Quality Assurance
-    if t.startswith("browser"):
+    # 2. Browser tools -> Quality Assurance (Gabe Lewis)
+    if t.startswith("browser") or "browser" in t:
         action = t.replace("browser_", "").replace("_", " ").strip() or "check"
         task = short_text(("Checked browser " if is_post else "Browser ") + action)
-        return "room-02", "agt-erin", task, f"Erin is verifying the UI: {task}!"
+        return "room-02", "agt-gabe", task, f"Gabe is auditing the UI: {task}!"
 
     # 3. Shell / command tools -> Build & Release if git, else Quality Assurance
     if t in QA_TOOLS:
@@ -156,8 +156,8 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
             return "room-02", "agt-phyllis", task, f"Phyllis is checking endpoints: {task}"
         if t == "manage_task":
             return "room-02", "agt-stanley", task, f"Stanley checked background tasks: {task}"
-        agent_id = stable_pick(["agt-andy", "agt-phyllis", "agt-stanley"], cmd or summary or t)
-        who = {"agt-andy": "Andy", "agt-phyllis": "Phyllis", "agt-stanley": "Stanley"}[agent_id]
+        agent_id = stable_pick(["agt-andy", "agt-gabe", "agt-phyllis", "agt-stanley"], cmd or summary or t)
+        who = {"agt-andy": "Andy", "agt-gabe": "Gabe", "agt-phyllis": "Phyllis", "agt-stanley": "Stanley"}[agent_id]
         return "room-02", agent_id, task, f"{who} on QA terminal: {task}"
 
     # 4. Build & Release: subagents, messaging, planning, search, other tools

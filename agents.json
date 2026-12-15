@@ -2,15 +2,1159 @@
   "schema": "the-office-v2",
   "studio": "The Office",
   "branch": "Dunder Mifflin \u2014 Scranton Branch",
-  "revision": 89,
-  "updated_at": "2026-12-15T11:49:23+00:00",
+  "revision": 244,
+  "updated_at": "2026-12-15T12:20:03+00:00",
   "boss_state": {
     "action": "celebrate",
     "quote": "Turn complete! Dundies for the whole Scranton branch!",
     "event_label": "Stop \u00b7 Turn complete",
-    "updated_at": "2026-12-15T11:49:23+00:00"
+    "updated_at": "2026-12-15T12:18:55+00:00"
   },
   "live_events": [
+    {
+      "time": "2026-12-15T12:20:03+00:00",
+      "speaker": "Ryan",
+      "character": "Ryan Howard",
+      "agent_id": "agt-ryan",
+      "department": "Sales",
+      "status": "IDLE",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: DONE -> IDLE"
+    },
+    {
+      "time": "2026-12-15T12:20:02+00:00",
+      "speaker": "Ryan",
+      "character": "Ryan Howard",
+      "agent_id": "agt-ryan",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: WORKING -> DONE"
+    },
+    {
+      "time": "2026-12-15T12:20:01+00:00",
+      "speaker": "Ryan",
+      "character": "Ryan Howard",
+      "agent_id": "agt-ryan",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: IDLE -> WORKING"
+    },
+    {
+      "time": "2026-12-15T12:18:55+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:18:42+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:18:42+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:18:42+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read final_step_90.png"
+    },
+    {
+      "time": "2026-12-15T12:18:41+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading final_step_90.png"
+    },
+    {
+      "time": "2026-12-15T12:18:39+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:18:34+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "send_message",
+      "event": "PostToolUse",
+      "text": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026"
+    },
+    {
+      "time": "2026-12-15T12:18:34+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "send_message",
+      "event": "PreToolUse",
+      "text": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026"
+    },
+    {
+      "time": "2026-12-15T12:18:25+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:24+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:17+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:17+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:07+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:06+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:18:01+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:17:55+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "send_message",
+      "event": "PostToolUse",
+      "text": "send message 0d3baf02-0add-49a6-9b09-82e87f\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:55+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "send_message",
+      "event": "PreToolUse",
+      "text": "send message 0d3baf02-0add-49a6-9b09-82e87f\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:45+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "run_command",
+      "event": "PostToolUse",
+      "text": "Ran Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:44+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "run_command",
+      "event": "PreToolUse",
+      "text": "Running Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:37+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "run_command",
+      "event": "PostToolUse",
+      "text": "Ran Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:36+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "run_command",
+      "event": "PreToolUse",
+      "text": "Running Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:29+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "run_command",
+      "event": "PostToolUse",
+      "text": "Ran Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:17:25+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "run_command",
+      "event": "PreToolUse",
+      "text": "Running Verify migrated deskProp and desk\u2026"
+    },
+    {
+      "time": "2026-12-15T12:16:30+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "manage_task",
+      "event": "PreToolUse",
+      "text": "Running manage_task"
+    },
+    {
+      "time": "2026-12-15T12:16:24+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:16:24+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:16:11+00:00",
+      "speaker": "Oscar",
+      "character": "Oscar Martinez",
+      "agent_id": "agt-oscar",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "edit_file",
+      "event": "PostToolUse",
+      "text": "Edited index.html"
+    },
+    {
+      "time": "2026-12-15T12:16:11+00:00",
+      "speaker": "Oscar",
+      "character": "Oscar Martinez",
+      "agent_id": "agt-oscar",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "edit_file",
+      "event": "PreToolUse",
+      "text": "Editing index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:17+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:17+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:17+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:17+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:10+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:10+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:10+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:10+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:15:03+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:15:03+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:14:46+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "edit_file",
+      "event": "PostToolUse",
+      "text": "Edited server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:46+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "edit_file",
+      "event": "PreToolUse",
+      "text": "Editing server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:18+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:17+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:17+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:17+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:12+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:12+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:12+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:12+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading server.py"
+    },
+    {
+      "time": "2026-12-15T12:14:05+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:14:04+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:09:02+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:08:48+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:08:47+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:08:47+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read final_step_80.png"
+    },
+    {
+      "time": "2026-12-15T12:08:47+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading final_step_80.png"
+    },
+    {
+      "time": "2026-12-15T12:08:43+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:08:38+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "send_message",
+      "event": "PostToolUse",
+      "text": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026"
+    },
+    {
+      "time": "2026-12-15T12:08:38+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "send_message",
+      "event": "PreToolUse",
+      "text": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026"
+    },
+    {
+      "time": "2026-12-15T12:08:28+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:08:28+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "IDLE",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: WORKING -> IDLE"
+    },
+    {
+      "time": "2026-12-15T12:08:27+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:08:19+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:08:18+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: WORKING -> DONE"
+    },
+    {
+      "time": "2026-12-15T12:08:18+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:08:06+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:08:04+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "manual_override",
+      "event": "StatusOverride",
+      "text": "Manual status override: WORKING -> DONE"
+    },
+    {
+      "time": "2026-12-15T12:08:02+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:07:46+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "webview_browser",
+      "event": "PostToolUse",
+      "text": "Checked browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:07:46+00:00",
+      "speaker": "Gabe",
+      "character": "Gabe Lewis",
+      "agent_id": "agt-gabe",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "webview_browser",
+      "event": "PreToolUse",
+      "text": "Browser webview browser"
+    },
+    {
+      "time": "2026-12-15T12:07:40+00:00",
+      "speaker": "Michael",
+      "character": "Michael Scott",
+      "agent_id": "agt-michael",
+      "department": "Manager",
+      "status": "DONE",
+      "tool": "turn_stop",
+      "event": "Stop",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T12:07:35+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "send_message",
+      "event": "PostToolUse",
+      "text": "send message 0d3baf02-0add-49a6-9b09-82e87f\u2026"
+    },
+    {
+      "time": "2026-12-15T12:07:35+00:00",
+      "speaker": "Kelly",
+      "character": "Kelly Kapoor",
+      "agent_id": "agt-kelly",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "send_message",
+      "event": "PreToolUse",
+      "text": "send message 0d3baf02-0add-49a6-9b09-82e87f\u2026"
+    },
+    {
+      "time": "2026-12-15T12:07:23+00:00",
+      "speaker": "Andy",
+      "character": "Andy Bernard",
+      "agent_id": "agt-andy",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "run_command",
+      "event": "PostToolUse",
+      "text": "Ran Test Gabe hook mapping and auto l\u2026"
+    },
+    {
+      "time": "2026-12-15T12:07:20+00:00",
+      "speaker": "Andy",
+      "character": "Andy Bernard",
+      "agent_id": "agt-andy",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "run_command",
+      "event": "PreToolUse",
+      "text": "Running Test Gabe hook mapping and auto l\u2026"
+    },
+    {
+      "time": "2026-12-15T12:07:08+00:00",
+      "speaker": "Phyllis",
+      "character": "Phyllis Vance",
+      "agent_id": "agt-phyllis",
+      "department": "Quality Assurance",
+      "status": "DONE",
+      "tool": "run_command",
+      "event": "PostToolUse",
+      "text": "Ran Verify automatic agents.json migr\u2026"
+    },
+    {
+      "time": "2026-12-15T12:07:08+00:00",
+      "speaker": "Phyllis",
+      "character": "Phyllis Vance",
+      "agent_id": "agt-phyllis",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "run_command",
+      "event": "PreToolUse",
+      "text": "Running Verify automatic agents.json migr\u2026"
+    },
+    {
+      "time": "2026-12-15T12:05:54+00:00",
+      "speaker": "Stanley",
+      "character": "Stanley Hudson",
+      "agent_id": "agt-stanley",
+      "department": "Quality Assurance",
+      "status": "WORKING",
+      "tool": "manage_task",
+      "event": "PreToolUse",
+      "text": "Running manage_task"
+    },
+    {
+      "time": "2026-12-15T12:05:48+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:05:47+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:05:40+00:00",
+      "speaker": "Oscar",
+      "character": "Oscar Martinez",
+      "agent_id": "agt-oscar",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "edit_file",
+      "event": "PostToolUse",
+      "text": "Edited index.html"
+    },
+    {
+      "time": "2026-12-15T12:05:40+00:00",
+      "speaker": "Oscar",
+      "character": "Oscar Martinez",
+      "agent_id": "agt-oscar",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "edit_file",
+      "event": "PreToolUse",
+      "text": "Editing index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:59+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:59+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:47+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:47+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:31+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:31+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:25+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:25+00:00",
+      "speaker": "Toby",
+      "character": "Toby Flenderson",
+      "agent_id": "agt-toby",
+      "department": "Pixel Art & Synth",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading index.html"
+    },
+    {
+      "time": "2026-12-15T12:04:13+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:04:13+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:03:59+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "edit_file",
+      "event": "PostToolUse",
+      "text": "Edited antigravity_hook.py"
+    },
+    {
+      "time": "2026-12-15T12:03:59+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "edit_file",
+      "event": "PreToolUse",
+      "text": "Editing antigravity_hook.py"
+    },
+    {
+      "time": "2026-12-15T12:03:43+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "read_file",
+      "event": "PostToolUse",
+      "text": "Read antigravity_hook.py"
+    },
+    {
+      "time": "2026-12-15T12:03:43+00:00",
+      "speaker": "Pam",
+      "character": "Pam Beesly",
+      "agent_id": "agt-pam",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "read_file",
+      "event": "PreToolUse",
+      "text": "Reading antigravity_hook.py"
+    },
+    {
+      "time": "2026-12-15T12:03:37+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:03:37+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
+    {
+      "time": "2026-12-15T12:03:27+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "DONE",
+      "tool": "write_file",
+      "event": "PostToolUse",
+      "text": "Wrote server.py"
+    },
+    {
+      "time": "2026-12-15T12:03:27+00:00",
+      "speaker": "Jim",
+      "character": "Jim Halpert",
+      "agent_id": "agt-jim",
+      "department": "Sales",
+      "status": "WORKING",
+      "tool": "write_file",
+      "event": "PreToolUse",
+      "text": "Writing server.py"
+    },
+    {
+      "time": "2026-12-15T12:02:23+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "DONE",
+      "tool": "update_steps",
+      "event": "PostToolUse",
+      "text": "Finished update_steps"
+    },
+    {
+      "time": "2026-12-15T12:02:23+00:00",
+      "speaker": "Meredith",
+      "character": "Meredith Palmer",
+      "agent_id": "agt-meredith",
+      "department": "Build & Release",
+      "status": "WORKING",
+      "tool": "update_steps",
+      "event": "PreToolUse",
+      "text": "Running update_steps"
+    },
     {
       "time": "2026-12-15T11:49:23+00:00",
       "speaker": "Michael",
@@ -407,8 +1551,8 @@
           "id": "agt-michael",
           "name": "Michael Scott",
           "role": "Regional Manager",
-          "task": "Turn completed",
-          "status": "DONE",
+          "task": "Live: Finished update_steps",
+          "status": "IDLE",
           "isPlayer": true,
           "avatar": {
             "skin": "#f2c19c",
@@ -419,7 +1563,8 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#f8fafc",
-            "deskProp": "dundie"
+            "deskProp": "dundie",
+            "deskItem": "\"World's Best Boss\" mug & gold Dundie trophy"
           }
         }
       ]
@@ -437,7 +1582,7 @@
           "name": "Jim Halpert",
           "role": "Sales Rep",
           "task": "Edited server.py",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f5c6a5",
             "hair": "#5c3a21",
@@ -447,17 +1592,18 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#e2e8f0",
-            "deskProp": "jello"
+            "deskProp": "teapot",
+            "deskItem": "Green Secret Santa teapot"
           },
           "last_tool": "edit_file",
-          "last_event_at": "2026-12-15T11:42:15+00:00"
+          "last_event_at": "2026-12-15T12:14:46+00:00"
         },
         {
           "id": "agt-dwight",
           "name": "Dwight Schrute",
           "role": "Asst. (to the) RM",
           "task": "Auditing beet yields & top sales",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f4c7a1",
             "hair": "#6b4423",
@@ -467,15 +1613,16 @@
             "accessory": "glasses",
             "facialHair": "none",
             "mug": "#991b1b",
-            "deskProp": "beet"
+            "deskProp": "jello",
+            "deskItem": "Stapler in Jell-O"
           }
         },
         {
           "id": "agt-pam",
           "name": "Pam Beesly",
-          "role": "Sales & Reception",
-          "task": "Read final_step_65.png",
-          "status": "DONE",
+          "role": "Sales Rep",
+          "task": "Read final_step_90.png",
+          "status": "IDLE",
           "avatar": {
             "skin": "#fae0cc",
             "hair": "#b4653c",
@@ -485,10 +1632,11 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#38bdf8",
-            "deskProp": "sketch"
+            "deskProp": "palette",
+            "deskItem": "Artist's paint palette & brush"
           },
           "last_tool": "read_file",
-          "last_event_at": "2026-12-15T11:48:49+00:00"
+          "last_event_at": "2026-12-15T12:18:42+00:00"
         },
         {
           "id": "agt-ryan",
@@ -505,7 +1653,8 @@
             "accessory": "none",
             "facialHair": "stubble",
             "mug": "#0f172a",
-            "deskProp": "note"
+            "deskProp": "pita",
+            "deskItem": "Burnt cheese pita"
           }
         }
       ]
@@ -522,8 +1671,8 @@
           "id": "agt-andy",
           "name": "Andy Bernard",
           "role": "QA Lead \u00b7 Cornell",
-          "task": "Running acapella regression suite",
-          "status": "DONE",
+          "task": "Ran Test Gabe hook mapping and auto l\u2026",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f4c5a3",
             "hair": "#8c5a2b",
@@ -533,33 +1682,40 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#dc2626",
-            "deskProp": "note"
-          }
+            "deskProp": "banjo",
+            "deskItem": "Mini banjo"
+          },
+          "last_tool": "run_command",
+          "last_event_at": "2026-12-15T12:07:23+00:00"
         },
         {
-          "id": "agt-erin",
-          "name": "Erin Hannon",
-          "role": "QA Coordinator",
-          "task": "Verified browser checks cleanly",
-          "status": "DONE",
+          "id": "agt-gabe",
+          "name": "Gabe Lewis",
+          "role": "QA Coordinator \u00b7 Sabre",
+          "task": "Checked browser webview browser",
+          "status": "IDLE",
           "avatar": {
-            "skin": "#f9d6be",
-            "hair": "#a34828",
-            "hairStyle": "bob",
-            "shirt": "#14b8a6",
-            "tie": "none",
+            "skin": "#f7dcc8",
+            "hair": "#231f20",
+            "hairStyle": "slick",
+            "shirt": "#c7c0b0",
+            "tie": "#4b5563",
             "accessory": "none",
             "facialHair": "none",
-            "mug": "#fb7185",
-            "deskProp": "plant"
-          }
+            "mug": "#334155",
+            "deskProp": "vhs",
+            "tall": true,
+            "deskItem": "Horror movie VHS tape"
+          },
+          "last_tool": "webview_browser",
+          "last_event_at": "2026-12-15T12:18:25+00:00"
         },
         {
           "id": "agt-phyllis",
           "name": "Phyllis Vance",
           "role": "QA Specialist",
-          "task": "Checking Vance Refrigeration logs",
-          "status": "DONE",
+          "task": "Ran Verify automatic agents.json migr\u2026",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f3c7aa",
             "hair": "#7c4a32",
@@ -569,15 +1725,18 @@
             "accessory": "glasses",
             "facialHair": "none",
             "mug": "#e879f9",
-            "deskProp": "plant"
-          }
+            "deskProp": "yarn",
+            "deskItem": "Yarn ball & knitting needles"
+          },
+          "last_tool": "run_command",
+          "last_event_at": "2026-12-15T12:07:08+00:00"
         },
         {
           "id": "agt-stanley",
           "name": "Stanley Hudson",
           "role": "Senior QA",
-          "task": "Running manage_task",
-          "status": "DONE",
+          "task": "Ran Verify migrated deskProp and desk\u2026",
+          "status": "IDLE",
           "avatar": {
             "skin": "#7c4b2b",
             "hair": "#1c1917",
@@ -587,10 +1746,11 @@
             "accessory": "none",
             "facialHair": "mustache",
             "mug": "#f59e0b",
-            "deskProp": "pretzel"
+            "deskProp": "pretzel",
+            "deskItem": "Soft pretzel with salt"
           },
-          "last_tool": "manage_task",
-          "last_event_at": "2026-12-15T11:46:18+00:00"
+          "last_tool": "run_command",
+          "last_event_at": "2026-12-15T12:17:37+00:00"
         }
       ]
     },
@@ -607,7 +1767,7 @@
           "name": "Angela Martin",
           "role": "Sprite Auditor",
           "task": "Enforcing strict 16x16 palette",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#fbe1cd",
             "hair": "#eab308",
@@ -617,7 +1777,8 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#f8fafc",
-            "deskProp": "cat"
+            "deskProp": "cat",
+            "deskItem": "Small desk cat"
           }
         },
         {
@@ -625,7 +1786,7 @@
           "name": "Kevin Malone",
           "role": "Chiptune & Chili",
           "task": "Simmered chili & exported BGM",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f1be9c",
             "hair": "#44403c",
@@ -635,7 +1796,8 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#dc2626",
-            "deskProp": "chili"
+            "deskProp": "chili",
+            "deskItem": "Pot of famous chili"
           }
         },
         {
@@ -643,26 +1805,27 @@
           "name": "Oscar Martinez",
           "role": "Shader Architect",
           "task": "Edited index.html",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#c98f65",
             "hair": "#18181b",
             "hairStyle": "short",
             "shirt": "#3b82f6",
             "tie": "#1e293b",
-            "accessory": "glasses",
+            "accessory": "none",
             "facialHair": "none",
             "mug": "#38bdf8",
-            "deskProp": "note"
+            "deskProp": "calculator",
+            "deskItem": "Accounting calculator"
           },
           "last_tool": "edit_file",
-          "last_event_at": "2026-12-15T11:49:05+00:00"
+          "last_event_at": "2026-12-15T12:16:11+00:00"
         },
         {
           "id": "agt-toby",
           "name": "Toby Flenderson",
           "role": "Annex HR & Docs",
-          "task": "Quietly drafting Radon memo",
+          "task": "Read index.html",
           "status": "IDLE",
           "avatar": {
             "skin": "#ecc4a8",
@@ -673,8 +1836,11 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#a8a29e",
-            "deskProp": "note"
-          }
+            "deskProp": "rock",
+            "deskItem": "Rock with yellow Post-it note"
+          },
+          "last_tool": "read_file",
+          "last_event_at": "2026-12-15T12:15:17+00:00"
         }
       ]
     },
@@ -691,7 +1857,7 @@
           "name": "Creed Bratton",
           "role": "Quabity Release",
           "task": "Deploying mystery build cleanly",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#e8bf9e",
             "hair": "#cbd5e1",
@@ -701,7 +1867,8 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#84cc16",
-            "deskProp": "plant"
+            "deskProp": "mungbeans",
+            "deskItem": "Jar of sprouting mung beans"
           }
         },
         {
@@ -709,7 +1876,7 @@
           "name": "Meredith Palmer",
           "role": "Supplier Ops",
           "task": "Finished update_steps",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#f5cbb0",
             "hair": "#dc2626",
@@ -719,17 +1886,18 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#f97316",
-            "deskProp": "note"
+            "deskProp": "flask",
+            "deskItem": "Silver hip flask"
           },
           "last_tool": "update_steps",
-          "last_event_at": "2026-12-15T11:49:10+00:00"
+          "last_event_at": "2026-12-15T12:18:42+00:00"
         },
         {
           "id": "agt-darryl",
           "name": "Darryl Philbin",
           "role": "Warehouse Foreman",
           "task": "Shipped v1.0 pallet & release",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#6f4124",
             "hair": "#111827",
@@ -739,7 +1907,8 @@
             "accessory": "none",
             "facialHair": "goatee",
             "mug": "#34d399",
-            "deskProp": "synth"
+            "deskProp": "synth",
+            "deskItem": "Mini keyboard synth"
           }
         },
         {
@@ -747,7 +1916,7 @@
           "name": "Kelly Kapoor",
           "role": "Release Comms",
           "task": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026",
-          "status": "DONE",
+          "status": "IDLE",
           "avatar": {
             "skin": "#b87a52",
             "hair": "#111827",
@@ -757,10 +1926,11 @@
             "accessory": "none",
             "facialHair": "none",
             "mug": "#f472b6",
-            "deskProp": "phone"
+            "deskProp": "magazine",
+            "deskItem": "Pink celebrity gossip magazine"
           },
           "last_tool": "send_message",
-          "last_event_at": "2026-12-15T11:48:40+00:00"
+          "last_event_at": "2026-12-15T12:18:34+00:00"
         }
       ]
     }
