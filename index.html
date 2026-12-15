@@ -799,7 +799,7 @@
         pretzel: "Soft pretzel with salt",
         cat: "Small desk cat",
         chili: "Pot of famous chili",
-        calculator: "Accounting calculator",
+        prideflag: "Mini Pride flag",
         rock: "Rock with yellow Post-it note",
         mungbeans: "Jar of sprouting mung beans",
         flask: "Silver hip flask",
@@ -911,6 +911,20 @@
             "Standing by for orders! Who needs a fresh task from the Boss?"
           ]
         },
+        solitaire: [
+          "I am NOT procrastinating. Solitaire is a strategic paper-stacking simulation.",
+          "Red seven on black eight... Boom. Corporate could never handle this level of multitasking.",
+          "If Jan walks in, everybody yell 'CONFERENCE ROOM!' while I Alt-Tab out of Solitaire.",
+          "Almost won Solitaire! Waiting for those bouncing victory cards—best feeling in management.",
+          "Look busy? I AM busy! Do you know how hard it is to find the Ace of Spades?!",
+          "Sometimes a great boss has to step back, play three-card draw Solitaire, and let Scranton run itself.",
+          "Why is the Jack of Hearts ALWAYS buried at the bottom?! This is Toby's fault somehow.",
+          "I call this 'executive recharge time.' Also known as Klondike Solitaire.",
+          "Hey, if Pam doesn't tell Corporate I'm playing Solitaire, I won't tell Corporate she's doodling.",
+          "Solitaire is basically a metaphor for sales: flip cards until something sticks. That's what she said.",
+          "I'm one King away from winning Solitaire—do NOT interrupt my flow, Dwight!",
+          "Working hard or hardly working? Trick question. I'm winning Solitaire."
+        ],
         selfOverride: {
           WORKING: [
             "Back at the executive mahogany desk! Time to manage the heck out of this!",
@@ -923,9 +937,9 @@
             "Done and dusted! I'm basically the Steve Jobs of Scranton paper."
           ],
           IDLE: [
-            "Taking five in the corner office with my World's Best Boss mug.",
-            "Delegation is the highest form of leadership. I'm resting my genius.",
-            "Executive recharge mode—call me if there's cake in the break room."
+            "I am NOT procrastinating. Solitaire is a strategic paper-stacking simulation.",
+            "Executive recharge mode—just a quick round of Windows Solitaire.",
+            "If Jan calls, tell her I'm in a high-level Solitaire strategy session."
           ]
         }
       };
@@ -1218,6 +1232,54 @@
         return picked;
       }
 
+      /* ---------------- COMPACT 5px-TALL PIXEL FONT (FOR LONGER PLAQUES) ---------------- */
+      const FONT_COMPACT_5 = {
+        A: ["010", "101", "111", "101", "101"],
+        E: ["111", "100", "110", "100", "111"],
+        G: ["011", "100", "101", "101", "011"],
+        I: ["1", "1", "1", "1", "1"],
+        L: ["100", "100", "100", "100", "111"],
+        M: ["10001", "11011", "10101", "10001", "10001"],
+        N: ["1001", "1101", "1011", "1001", "1001"],
+        O: ["010", "101", "101", "101", "010"],
+        R: ["110", "101", "110", "101", "101"],
+        " ": ["00", "00", "00", "00", "00"]
+      };
+
+      function compactPixelTextWidth(str) {
+        const up = String(str || "").toUpperCase();
+        if (!up) return 0;
+        let w = 0;
+        for (let i = 0; i < up.length; i++) {
+          const g = FONT_COMPACT_5[up[i]] || FONT_COMPACT_5[" "];
+          w += g[0].length + (i < up.length - 1 ? 1 : 0);
+        }
+        return w;
+      }
+
+      function drawCompactPixelText(text, x, y, color, align = "left") {
+        const up = String(text || "").toUpperCase();
+        const totalW = compactPixelTextWidth(up);
+        let cx = Math.floor(x);
+        if (align === "center") cx = Math.floor(x - totalW / 2);
+        else if (align === "right") cx = Math.floor(x - totalW);
+
+        ctx.fillStyle = color;
+        for (let i = 0; i < up.length; i++) {
+          const glyph = FONT_COMPACT_5[up[i]] || FONT_COMPACT_5[" "];
+          const gw = glyph[0].length;
+          for (let row = 0; row < 5; row++) {
+            const line = glyph[row];
+            for (let col = 0; col < gw; col++) {
+              if (line[col] === "1") {
+                ctx.fillRect(cx + col, Math.floor(y) + row, 1, 1);
+              }
+            }
+          }
+          cx += gw + 1;
+        }
+      }
+
       /* ---------------- CRISP 5x7 PIXEL BITMAP FONT ---------------- */
       const FONT_5X7 = {
         A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -1470,9 +1532,17 @@
         if (state.idleTimer) window.clearTimeout(state.idleTimer);
         state.idleTimer = window.setTimeout(() => {
           if (state.paused) return;
-          state.bossAction = "coffee";
-          state.bossEventLabel = "Corner Office";
-          state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.ambient);
+          const mgr = getManagerRoom();
+          const michael = mgr && mgr.agents && mgr.agents[0];
+          if (michael && michael.status === "IDLE") {
+            state.bossAction = "solitaire";
+            state.bossEventLabel = "Playing Solitaire";
+            state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.solitaire);
+          } else {
+            state.bossAction = "manage";
+            state.bossEventLabel = "Corner Office";
+            state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.ambient);
+          }
           updateCountersAndBars();
           resetUserIdleTimer();
         }, 20000);
@@ -1492,7 +1562,7 @@
             if (state.paused) return;
             const mgr = getManagerRoom();
             const michael = mgr && mgr.agents && mgr.agents[0];
-            if (michael && michael.status === "IDLE") state.bossAction = "coffee";
+            if (michael && michael.status === "IDLE") state.bossAction = "solitaire";
             else if (michael && michael.status === "DONE") state.bossAction = "celebrate";
             else state.bossAction = "manage";
           }, holdMs);
@@ -1706,6 +1776,21 @@
         px(x + 4, y + 14, 26, 4, "#a6a298");
         px(x + 34, y + 5, 4, 3, "#ffffff");
         px(x, y + 20, 34, 2, "rgba(62, 50, 38, 0.25)");
+      }
+
+      function drawOfficePaperStack(x, y) {
+        // Neat stack of Dunder Mifflin papers & manila folder beside Michael's desk
+        px(x, y + 10, 14, 3, "rgba(42, 33, 27, 0.24)"); // soft floor shadow
+        px(x + 1, y + 7, 12, 4, "#b89056");            // manila folder bottom
+        px(x + 2, y + 6, 4, 1, "#d4aa6a");             // manila folder tab
+        px(x + 1, y + 3, 12, 5, "#d6cfc0");            // stacked paper side thickness
+        px(x + 1, y + 5, 12, 1, "#bfb7a6");            // sheet edge line
+        px(x + 1, y + 7, 12, 1, "#bfb7a6");            // sheet edge line
+        px(x + 2, y + 1, 11, 5, "#faf7f0");            // crisp top paper sheet
+        px(x + 2, y + 1, 11, 1, "#ffffff");            // top highlight
+        px(x + 4, y + 3, 6, 1, "#64748b");             // tiny printed line 1
+        px(x + 4, y + 5, 4, 1, "#94a3b8");             // tiny printed line 2
+        px(x + 10, y + 2, 2, 2, "#facc15");            // tiny yellow sticky note
       }
 
       function drawPaperBoxes(x, y) {
@@ -2170,20 +2255,21 @@
             px(x + 8, y + 3, 1, 1, "#fde047");
             break;
 
-          case "calculator":
-            // Oscar: Grey accounting calculator with tiny green LCD screen
-            px(x + 3, y + 1, 8, 9, "#475569");
-            px(x + 4, y + 2, 6, 7, "#94a3b8");
-            px(x + 5, y + 2, 4, 2, "#22c55e"); // tiny green LCD screen
-            px(x + 6, y + 2, 2, 1, "#86efac");
-            // Tiny calculator buttons
-            px(x + 5, y + 5, 1, 1, "#1e293b");
-            px(x + 7, y + 5, 1, 1, "#1e293b");
-            px(x + 9, y + 5, 1, 1, "#dc2626");
-            px(x + 5, y + 7, 1, 1, "#1e293b");
-            px(x + 7, y + 7, 1, 1, "#1e293b");
-            px(x + 9, y + 7, 1, 1, "#1e293b");
+          case "prideflag": {
+            // Oscar: Crisp mini desktop Pride flag in a small desk stand (6 rainbow stripes)
+            const wave = Math.floor(tick / 18) % 2;
+            px(x + 2, y + 9, 5, 1, "#475569");   // desk flag stand base
+            px(x + 3, y + 8, 3, 1, "#64748b");
+            px(x + 4, y + 1, 1, 8, "#cbd5e1");   // flagpole
+            px(x + 4, y, 1, 1, "#fbbf24");       // tiny gold finial top
+            // 6 vibrant horizontal rainbow stripes (red, orange, yellow, green, blue, violet)
+            const stripes = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7"];
+            for (let s = 0; s < 6; s++) {
+              px(x + 5, y + 1 + s, 4, 1, stripes[s]);
+              px(x + 9, y + 1 + s + wave, 4, 1, stripes[s]);
+            }
             break;
+          }
 
           case "rock":
             // Toby: Grey rock with a tiny yellow Post-it note stuck to it
@@ -2283,6 +2369,66 @@
         }
       }
 
+      function drawMichaelSolitaireMonitor(mx, my, tick) {
+        // Retro beige CRT displaying classic Windows Solitaire green felt & red/black card stacks
+        px(mx, my, 16, 12, "#877f70");
+        px(mx + 1, my + 1, 14, 10, "#dcd5c5");
+        px(mx + 1, my + 1, 14, 1, "#f0ebe0");
+        px(mx + 5, my + 12, 6, 2, "#877f70");
+        px(mx + 3, my + 13, 10, 1, "#b8b09f");
+
+        // Green Solitaire felt table
+        px(mx + 2, my + 2, 12, 7, "#15803d");
+        px(mx + 2, my + 2, 12, 1, "#166534");
+
+        // Top-left blue deck + white discard card with red pip
+        px(mx + 3, my + 3, 2, 2, "#2563eb");
+        px(mx + 6, my + 3, 2, 2, "#ffffff");
+        px(mx + 6, my + 3, 1, 1, "#dc2626");
+
+        // Top-right foundation slots
+        px(mx + 9, my + 3, 2, 2, "#16a34a");
+        px(mx + 11, my + 3, 2, 2, "#ffffff");
+        px(mx + 12, my + 3, 1, 1, "#111827");
+
+        // Tableau columns of tiny white cards with red & black pips
+        px(mx + 3, my + 6, 2, 3, "#ffffff");
+        px(mx + 3, my + 6, 1, 1, "#dc2626");
+        px(mx + 4, my + 7, 1, 1, "#111827");
+
+        px(mx + 6, my + 6, 2, 3, "#ffffff");
+        px(mx + 6, my + 6, 1, 1, "#111827");
+        px(mx + 7, my + 7, 1, 1, "#dc2626");
+
+        px(mx + 9, my + 6, 2, 3, "#ffffff");
+        px(mx + 9, my + 6, 1, 1, "#dc2626");
+
+        // Subtle animated moving card being dragged across green felt
+        const phase = Math.floor(tick / 10) % 4;
+        const cardX = mx + 4 + phase * 2;
+        const cardY = my + (phase % 2 === 0 ? 5 : 4);
+        px(cardX, cardY, 2, 3, "#ffffff");
+        px(cardX, cardY, 1, 1, phase % 2 === 0 ? "#dc2626" : "#111827");
+
+        // Monitor power LED (active green!)
+        px(mx + 13, my + 10, 1, 1, "#16a34a");
+      }
+
+      function drawSolitaireCardBubble(x, y, tick) {
+        // Crisp floating playing card icon (replaces Zzz when Michael plays Solitaire)
+        const floatY = Math.floor(tick / 16) % 2;
+        px(x + 2, y - floatY, 9, 10, "#475569");
+        px(x + 3, y + 1 - floatY, 7, 8, "#ffffff");
+        // Corner red pip
+        px(x + 4, y + 2 - floatY, 1, 1, "#dc2626");
+        // Crisp red diamond suit in center
+        px(x + 6, y + 3 - floatY, 1, 1, "#dc2626");
+        px(x + 5, y + 4 - floatY, 3, 2, "#dc2626");
+        px(x + 6, y + 6 - floatY, 1, 1, "#dc2626");
+        // Bottom-right pip
+        px(x + 8, y + 7 - floatY, 1, 1, "#dc2626");
+      }
+
       /* ---------------- MICHAEL'S EXECUTIVE DESK (SHARED FOR WIDE & NARROW) ---------------- */
       function drawMichaelExecutive(michael, room, centerX, topY, tick) {
         const av = michael.avatar || {};
@@ -2313,12 +2459,19 @@
         }
 
         const cx = centerX;
-        const bob = mode === "typing" || status === "WORKING" ? (Math.floor(tick / 14) % 2) : 0;
-        const shake = mode === "shock" ? (Math.floor(tick / 3) % 2 === 0 ? -1 : 1) : 0;
-        const headY = topY + 6 + bob;
         const isRaised = mode === "celebrate" || mode === "shock" || mode === "meeting";
         const isCoffee = mode === "coffee";
-        const faceStatus = mode === "celebrate" ? "DONE" : mode === "coffee" ? "IDLE" : status;
+        const isSolitaire = status === "IDLE" && !isRaised && !isCoffee;
+        const bob =
+          mode === "typing" || status === "WORKING"
+            ? (Math.floor(tick / 14) % 2)
+            : isSolitaire
+              ? (Math.floor(tick / 28) % 2)
+              : 0;
+        const shake = mode === "shock" ? (Math.floor(tick / 3) % 2 === 0 ? -1 : 1) : 0;
+        const headY = topY + 6 + bob;
+        // Keep Michael's eyes open & focused on his CRT when playing Solitaire!
+        const faceStatus = mode === "celebrate" ? "DONE" : isCoffee ? "IDLE" : isSolitaire ? "WORKING" : status;
 
         px(cx - 39, topY + 38, 78, 5, "rgba(42, 33, 27, 0.3)");
 
@@ -2358,14 +2511,32 @@
         px(cx - 8, topY + 33, 16, 3, "#b45309");
         px(cx - 7, topY + 34, 14, 1, "#fde68a");
 
-        drawRetroMonitor(cx - 34, topY + 12, status, tick);
+        // CRT Monitor: Windows Solitaire when IDLE, normal code/check when WORKING/DONE
+        if (isSolitaire) {
+          drawMichaelSolitaireMonitor(cx - 34, topY + 12, tick);
+        } else {
+          drawRetroMonitor(cx - 34, topY + 12, status, tick);
+        }
 
-        px(cx - 9, topY + 26, 16, 3, "#475569");
-        px(cx - 8, topY + 27, 14, 1, "#cbd5e1");
+        // Keyboard + Mouse Pad & Mouse
+        px(cx - 10, topY + 26, 15, 3, "#475569");
+        px(cx - 9, topY + 27, 13, 1, "#cbd5e1");
+        px(cx + 7, topY + 26, 6, 4, "#334155"); // mouse pad
+        const mousePattern = [0, 1, 1, 0, -1, 0];
+        const mouseDx = isSolitaire ? mousePattern[Math.floor(tick / 8) % mousePattern.length] : 0;
+        const clickDy = isSolitaire && (tick % 20 < 3) ? 1 : 0;
+        px(cx + 9 + mouseDx, topY + 27, 3, 2, "#e2e8f0"); // retro beige mouse
+
         if (!isRaised && !isCoffee) {
-          const typeStep = status === "WORKING" || mode === "typing" ? (Math.floor(tick / 4) % 2) : 0;
-          px(cx - 7, topY + 24 + typeStep, 3, 2, av.skin || "#f2c19c");
-          px(cx + 2, topY + 24 + (1 - typeStep), 3, 2, av.skin || "#f2c19c");
+          if (isSolitaire) {
+            // Left hand rests lazily; right hand moves the mouse to drag Solitaire cards!
+            px(cx - 8, topY + 24, 3, 2, av.skin || "#f2c19c");
+            px(cx + 8 + mouseDx, topY + 25 + clickDy, 3, 2, av.skin || "#f2c19c");
+          } else {
+            const typeStep = status === "WORKING" || mode === "typing" ? (Math.floor(tick / 4) % 2) : 0;
+            px(cx - 7, topY + 24 + typeStep, 3, 2, av.skin || "#f2c19c");
+            px(cx + 2, topY + 24 + (1 - typeStep), 3, 2, av.skin || "#f2c19c");
+          }
         }
 
         if (isCoffee) {
@@ -2391,7 +2562,12 @@
           px(cx + 30, topY + 14, 2, 2, "#ffffff");
         }
 
-        drawStatusBubble(cx + 31, topY + 2, status, tick);
+        // Playing-card bubble when playing Solitaire instead of sleeping Zzz!
+        if (isSolitaire) {
+          drawSolitaireCardBubble(cx + 31, topY + 1, tick);
+        } else {
+          drawStatusBubble(cx + 31, topY + 2, status, tick);
+        }
 
         // Crisp 5x7 MICHAEL nameplate on executive rug
         const dotColor = status === "WORKING" ? "#0891b2" : status === "DONE" ? "#059669" : "#d97706";
@@ -2646,7 +2822,8 @@
         px(315, 91, 12, 9, "#a87a4e");
         px(317, 93, 6, 4, "#f8fafc");
 
-        // Michael Scott
+        // Michael Scott & neat stack of papers beside his desk
+        drawOfficePaperStack(17, 94);
         const mgrRoom = getManagerRoom();
         if (mgrRoom && mgrRoom.agents && mgrRoom.agents[0]) {
           drawMichaelExecutive(mgrRoom.agents[0], mgrRoom, 73, 64, tick);
@@ -2664,13 +2841,11 @@
         px(128, 126, 14, 5, "#6b4c32");
         px(130, 127, 10, 3, "#a9d4e8");
 
-        // Crisp 5x7 MANAGER + YOU plaques
-        px(14, 49, 50, 11, "#5c3d24");
-        px(15, 50, 48, 9, "#b45309");
-        drawPixelText("MANAGER", 39, 51, "#fffbeb", "center");
-        px(68, 49, 25, 11, "#78350f");
-        px(69, 50, 23, 9, "#fbbf24");
-        drawPixelText("YOU", 80, 51, "#3b2312", "center");
+        // Compact crisp REGIONAL MANAGER plaque
+        const rmW = compactPixelTextWidth("REGIONAL MANAGER") + 10;
+        px(14, 49, rmW, 9, "#5c3d24");
+        px(15, 50, rmW - 2, 7, "#b45309");
+        drawCompactPixelText("REGIONAL MANAGER", 14 + Math.floor(rmW / 2), 51, "#fffbeb", "center");
 
         // 4 Open Bullpen Desk Islands (2x2)
         const rooms = getBullpenRooms();
@@ -2710,6 +2885,7 @@
         drawPottedPlant(9, 37, true);
         drawPottedPlant(168, 37, false);
 
+        drawOfficePaperStack(30, 92);
         const mgrRoom = getManagerRoom();
         if (mgrRoom && mgrRoom.agents && mgrRoom.agents[0]) {
           drawMichaelExecutive(mgrRoom.agents[0], mgrRoom, 93, 63, tick);
@@ -2723,13 +2899,11 @@
         px(156, 125, 24, 5, "#6b4c32");
         px(158, 126, 20, 3, "#a9d4e8");
 
-        // MANAGER + YOU plaques
-        px(18, 49, 50, 11, "#5c3d24");
-        px(19, 50, 48, 9, "#b45309");
-        drawPixelText("MANAGER", 43, 51, "#fffbeb", "center");
-        px(72, 49, 25, 11, "#78350f");
-        px(73, 50, 23, 9, "#fbbf24");
-        drawPixelText("YOU", 84, 51, "#3b2312", "center");
+        // Compact crisp REGIONAL MANAGER plaque
+        const rmW = compactPixelTextWidth("REGIONAL MANAGER") + 10;
+        px(18, 49, rmW, 9, "#5c3d24");
+        px(19, 50, rmW - 2, 7, "#b45309");
+        drawCompactPixelText("REGIONAL MANAGER", 18 + Math.floor(rmW / 2), 51, "#fffbeb", "center");
 
         // Reception & Scranton Props Corridor (y = 132..208)
         drawWaterCooler(10, 134, tick);
@@ -2944,8 +3118,12 @@
         state.inFlightIds.add(agentId);
 
         if (agent.isPlayer) {
-          const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "coffee" : "typing";
-          triggerBossReaction(mode, pickFreshQuote(MICHAEL_QUOTES.selfOverride[nextStatus]), `You → ${nextStatus}`);
+          const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "solitaire" : "typing";
+          const quote =
+            nextStatus === "IDLE"
+              ? pickFreshQuote(MICHAEL_QUOTES.solitaire)
+              : pickFreshQuote(MICHAEL_QUOTES.selfOverride[nextStatus]);
+          triggerBossReaction(mode, quote, nextStatus === "IDLE" ? "Playing Solitaire" : `You → ${nextStatus}`);
         } else {
           const quotePool = COWORKER_QUOTES[agent.id] && COWORKER_QUOTES[agent.id][nextStatus];
           const quote = quotePool ? pickFreshQuote(quotePool) : `${agent.name} → ${nextStatus}`;
