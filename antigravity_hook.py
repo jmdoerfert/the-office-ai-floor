@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import random
 import re
 import sys
 import urllib.request
@@ -234,6 +235,130 @@ def stable_pick(options: list[str], seed: str) -> str:
     return options[digest[0] % len(options)]
 
 
+MICHAEL_HOOK_QUOTES: dict[str, list[str]] = {
+    "session_start": [
+        "Sometimes I'll start a sentence and I don't even know where it's going. I just hope I find it along the way.",
+        "Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me.",
+        "I'm not superstitious, but I am a little stitious. Let's have a great day, Scranton!",
+        "I'm an early bird and a night owl. So I'm wise, and I have worms. Let's get to work!",
+        "It's Britney, b— I mean, it's Michael Scott! Ready to lead this family!",
+        "I am Beyonce, always. Welcome back to Dunder Mifflin Scranton!",
+        "I knew exactly what to do. But in a much more real sense, I had no idea what to do. Let's go!",
+    ],
+    "stop": [
+        "Well, well, well... how the turntables! Everything is done!",
+        "Boom! Roasted—I mean, DONE! Dundies for everybody tonight at Chili's!",
+        "That's what she said! ...Wait, nobody tell Toby. Great job, team!",
+        "I love inside jokes. I'd love to be a part of one someday. Anyway, we're all done!",
+        "My mind is going a mile an hour—and we STILL finished on time!",
+        "You miss 100% of the shots you don't take. — Wayne Gretzky — Michael Scott.",
+        "And scene! Threat Level Midnight couldn't have ended cleaner than that!",
+        "Fool me once, strike one. Fool me twice, strike three. Good thing we nailed it on the first try!",
+    ],
+    "agt-toby": [
+        "NO! GOD! PLEASE NO! NO! NO! NOOOOOOO! Why is Toby touching anything?!",
+        "Why are you the way that you are? Honestly, every time I try to do something fun, you make it not that way.",
+        "Toby is in HR, which technically means he works for Corporate, so he's really not a part of our family.",
+        "Who let the lemon-head into the room?! You are a waste of life and you should give up, Toby!",
+        "I hate so much about the things that you choose to be, Toby.",
+    ],
+    "agt-dwight": [
+        "Dwight, you ignorant—wait no, good hustle, Assistant TO the Regional Manager!",
+        "Dwight's on it! Careful, he might start another 'simulated' fire drill.",
+        "Look at Dwight go! Almost as intense as when he brought a live goose into the office.",
+        "Fact: Dwight is working so hard he forgot to check his beet farm.",
+    ],
+    "agt-jim": [
+        "Jimbo! Big Tuna! Stop smirking at the camera and sell some paper!",
+        "Jim is on it! Hey Jim, remember when I burned my foot on my George Foreman grill? Good times.",
+        "Look at Jim working—classic Halpert! Wait, is my stapler in Jell-O?!",
+        "Big Tuna's making moves! Almost as smooth as Date Mike. Nice to meet me.",
+    ],
+    "agt-pam": [
+        "Pam-a-lama-ding-dong! Best receptionist turned sales legend in Scranton!",
+        "Pam's on it! Explain it to me like I'm five, Pam... okay, now explain it like I'm three.",
+        "Go Pam! I would never say this to her face, but she's a wonderful person and a gifted artist.",
+        "Beesly's got this! Grab me some milk and sugar when you're done, Pam!",
+    ],
+    "agt-ryan": [
+        "Ryan! The hottest in the office! Just stay away from the toaster oven, Fire Guy!",
+        "Look at my wunderkind go! Business school is finally paying off!",
+        "Ryan's working! Still waiting on my WUPHF.com investment to go to the moon.",
+        "Just as hot as Jan, but in a different way—go Ryan!",
+    ],
+    "agt-stanley": [
+        "Whoa, Stanley is actually working! Did someone announce Pretzel Day?!",
+        "Stanley's awake! I wake up every morning in a bed that's too small—wait, that's Stanley's line.",
+        "Did I stutter?! Look at Stanley Hudson go!",
+        "Stanley's powering through so he can get back to his crossword and his soft pretzel.",
+    ],
+    "agt-andy": [
+        "Rit-dit-dit-do-doo! Nard Dog is on the case—just don't punch another hole in the wall!",
+        "Andy went to Cornell—ever heard of it? Anyway, he's crushing QA right now!",
+        "Look at Andy go! Almost as loud as his acapella solos in the break room.",
+    ],
+    "agt-gabe": [
+        "Gabe's on it! Please, nobody ask him about his weird horror movie collection.",
+        "Oh, get out, skeleton man! Just kidding, Gabe—great QA work!",
+        "Shut up about the sun, Gabe! Keep auditing that browser!",
+    ],
+    "agt-phyllis": [
+        "Phyllis is on it! Careful, don't make her call Bob Vance, Vance Refrigeration!",
+        "Go Phyllis! Just please don't microwave popcorn in the break room—it smells like popcarn.",
+        "Phyllis has got this handled! Smooth as a fresh ball of purple yarn.",
+    ],
+    "agt-angela": [
+        "Angela's auditing pixels! Don't breathe near her desk or you'll violate Party Planning Committee bylaws.",
+        "Angela's on it! Save Bandit—and save the CSS!",
+        "Strictest accountant in Pennsylvania! Zero mercy for crooked pixels!",
+    ],
+    "agt-kevin": [
+        "Why waste time say lot word when few word do trick? Go Kevin!",
+        "Kevin's cooking! Whatever you do, buddy, DO NOT drop the chili pot on the carpet!",
+        "A mistake plus Keleven gets you home by seven! You got this, Kevin!",
+    ],
+    "agt-oscar": [
+        "Actually... Oscar is about to explain why he's smarter than all of us.",
+        "Oscar's on it! Hey Oscar, explain what a surplus is like I'm five again!",
+        "Look at Oscar go—our resident 'Actually...' genius!",
+    ],
+    "agt-creed": [
+        "Creed's handling Quabity Assuance! Nobody ask what he actually does here.",
+        "Creed's on it! If he asks about scuba diving or his third chair, just nod and smile.",
+        "Mysterious Creed energy! That guy smells like sprouting mung beans, yet somehow it works.",
+    ],
+    "agt-meredith": [
+        "Meredith's handling business! If this goes well, Outback Steakhouse gift cards for everyone!",
+        "Go Meredith! Casual Friday starts whenever Meredith says it starts!",
+        "Meredith's got this covered—and don't ask what's in the silver flask!",
+    ],
+    "agt-darryl": [
+        "Dinkin flicka! Darryl's running things smooth as butter!",
+        "Bippity boppity, give me the zoppity! Darryl's got this locked down!",
+        "Look at Darryl go—fleece it out, my friend!",
+    ],
+    "agt-kelly": [
+        "Kelly's typing 200 words a minute! Number one: how dare you doubt her?!",
+        "Fashion show! Fashion show! Fashion show at lunch! Go Kelly!",
+        "The Business B—uh, Release Comms Lead is totally crushing it!",
+    ],
+    "default": [
+        "I am running away from my responsibilities. And it feels good. Glad my team's got this!",
+        "Parkour!! Pure office athleticism right there!",
+        "That's what she said! Wait—keep it professional, Michael. Great hustle, team!",
+        "The worst thing about prison was the Dementors! Good thing this office is way better!",
+    ],
+}
+
+
+def pick_michael_quote(key: str, task_text: str = "") -> str:
+    pool = MICHAEL_HOOK_QUOTES.get(key) or MICHAEL_HOOK_QUOTES["default"]
+    quote = random.choice(pool)
+    if task_text and key not in ("session_start", "stop", "agt-toby") and random.random() < 0.35:
+        return f"{quote} ({task_text})"
+    return quote
+
+
 def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_text: str) -> tuple[str, str, str, str]:
     """Normal automatic tool-to-department mapping: returns (dept_id, agent_id, task, quote)."""
     t = (tool_name or "").strip().lower()
@@ -443,7 +568,7 @@ def main() -> int:
                     "status": "WORKING",
                     "task": prompt_hint,
                     "michael_action": "manage",
-                    "michael_quote": "New Antigravity session! Let's make Scranton proud!",
+                    "michael_quote": pick_michael_quote("session_start"),
                     "source": "antigravity",
                 }
             )
@@ -456,7 +581,7 @@ def main() -> int:
                     "status": "DONE",
                     "task": "Turn completed" if reason == "NO_TOOL_CALL" else short_text(f"Stopped ({reason})"),
                     "michael_action": "celebrate",
-                    "michael_quote": "Turn complete! Dundies for the whole Scranton branch!",
+                    "michael_quote": pick_michael_quote("stop"),
                     "source": "antigravity",
                 }
             )
@@ -468,7 +593,7 @@ def main() -> int:
             error_text = str(hook_data.get("error") or "").strip()
 
             # Baseline automatic tool-to-department mapping
-            dept_id, agent_id, task_text, quote = map_tool_to_character(
+            dept_id, agent_id, task_text, _ = map_tool_to_character(
                 tool_name, args, event_name, error_text
             )
             status = "WORKING" if event_name == "PreToolUse" else "DONE"
@@ -479,11 +604,6 @@ def main() -> int:
                 agent_id, first_name, _full_name, dept_id = tagged_char
                 if tagged_task:
                     task_text = short_text(tagged_task)
-                quote = (
-                    f"NO! GOD! PLEASE NO! {first_name}: {task_text}"
-                    if agent_id == "agt-toby"
-                    else f"{first_name} is on it: {task_text}!"
-                )
             else:
                 # Priority 2: Fallback to .agents/dispatch.json if present
                 dispatch = load_dispatch_config(hook_data)
@@ -492,12 +612,8 @@ def main() -> int:
                     dispatched = resolve_from_dispatch(dispatch, dept_id, agent_id, seed)
                     if dispatched is not None:
                         dept_id, agent_id = dispatched
-                        first_name = AGENT_ID_TO_CHAR[agent_id][1]
-                        quote = (
-                            f"Ugh, Toby is on this: {task_text}"
-                            if agent_id == "agt-toby"
-                            else f"{first_name} (dispatched): {task_text}!"
-                        )
+
+            quote = pick_michael_quote(agent_id, task_text)
 
             michael_action = (
                 "shock"

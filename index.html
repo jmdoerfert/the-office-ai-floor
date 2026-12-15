@@ -311,42 +311,30 @@
     .bottom-inner {
       max-width: 960px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 6px 10px;
-      align-items: center;
-    }
-
-    @media (max-width: 560px) {
-      .bottom-inner {
-        grid-template-columns: 1fr;
-        gap: 5px;
-      }
+      display: flex;
+      flex-direction: column;
     }
 
     .boss-strip {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      border-right: 2px solid var(--border-soft);
-      padding-right: 10px;
+      gap: 4px;
+      width: 100%;
       min-width: 0;
-    }
-
-    @media (max-width: 560px) {
-      .boss-strip {
-        border-right: none;
-        border-bottom: 2px solid var(--border-soft);
-        padding-right: 0;
-        padding-bottom: 5px;
-      }
     }
 
     .boss-strip-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .boss-label-wrap {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
     .boss-label {
@@ -360,9 +348,16 @@
       text-overflow: ellipsis;
     }
 
+    .sync-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+    }
+
     .boss-emotes {
       display: inline-flex;
-      gap: 3px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -374,9 +369,9 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 6px;
       cursor: pointer;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .emote-btn:hover {
@@ -385,72 +380,17 @@
     }
 
     .boss-quote {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--ink);
-      white-space: nowrap;
+      background: var(--bg-cream);
+      border-left: 3px solid var(--boss);
+      padding: 4px 8px;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wire-strip {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .wire-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #1d3557;
-      text-transform: uppercase;
-    }
-
-    .logs-hint-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 0;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--working);
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .logs-hint-btn:hover {
-      color: #1d3557;
-    }
-
-    .wire-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      font-size: 11px;
-      color: var(--ink-dim);
-    }
-
-    .wire-list li {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
-    }
-
-    .wire-list li strong {
-      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
     /* ---------------- FLOATING HOVER TOOLTIP ---------------- */
@@ -772,28 +712,21 @@
     </div>
   </main>
 
-  <footer class="bottom-bar" aria-label="Michael Scott Status and Live Hook Wire">
+  <footer class="bottom-bar" aria-label="Michael Scott Live Quotes and Boss Controls">
     <div class="bottom-inner">
       <div class="boss-strip">
         <div class="boss-strip-top">
-          <span class="boss-label" id="bossEventLabel">Michael (You) · Live Sync</span>
+          <div class="boss-label-wrap">
+            <span class="boss-label" id="bossEventLabel">Michael (You) · Live Sync</span>
+            <span class="sync-tag" id="syncState">· 0.5s</span>
+          </div>
           <div class="boss-emotes">
             <button type="button" class="emote-btn" data-boss-emote="coffee" title="Sip World's Best Boss mug">&#9749;</button>
             <button type="button" class="emote-btn" data-boss-emote="celebrate" title="Raise Dundie trophy">&#127942;</button>
             <button type="button" class="emote-btn" data-boss-emote="meeting" title="Call Conference Room meeting">&#128226;</button>
           </div>
         </div>
-        <div class="boss-quote" id="bossQuoteText">&ldquo;Dunder Mifflin Scranton online — synced to Antigravity hooks!&rdquo;</div>
-      </div>
-
-      <div class="wire-strip">
-        <div class="wire-head">
-          <span>Live Hook Wire <span id="syncState" style="font-weight:700;color:#5d4f42;">· 0.5s</span></span>
-          <button type="button" class="logs-hint-btn" id="openLogsHintBtn" title="Click Reception TV or here for full activity logs">Click Reception TV for full logs</button>
-        </div>
-        <ul class="wire-list" id="wireList">
-          <li><strong>Michael:</strong> Waiting for Antigravity hooks...</li>
-        </ul>
+        <div class="boss-quote" id="bossQuoteText">&ldquo;Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love this branch.&rdquo;</div>
       </div>
     </div>
   </footer>
@@ -874,24 +807,416 @@
         magazine: "Pink celebrity gossip magazine"
       };
 
-      const COWORKER_QUOTES = {
-        "agt-jim": { WORKING: "Jimbo's closing big paper deals!", DONE: "Big Tuna nailed it!", IDLE: "Jim, stop staring at the camera!" },
-        "agt-dwight": { WORKING: "Good hustle, Dwight! Asst. TO the RM!", DONE: "Bears. Beets. Done!", IDLE: "Dwight's checking his beet farm." },
-        "agt-pam": { WORKING: "Pam-a-lama-ding-dong!", DONE: "Pam crushed it!", IDLE: "Pam's taking a teapot break." },
-        "agt-ryan": { WORKING: "Wunderkind is coding!", DONE: "Ryan finished—no fire!", IDLE: "Ryan's pitching WUPHF..." },
-        "agt-stanley": { WORKING: "Whoa, must be Pretzel Day!", DONE: "Stanley finished before 5 PM!", IDLE: "Stanley's on his crossword." },
-        "agt-toby": { WORKING: "Ugh, Toby's doing HR again...", DONE: "NO! GOD! PLEASE NO!", IDLE: "Toby's quiet in the Annex." },
-        "agt-kevin": { WORKING: "Kevin's crunching JS!", DONE: "Don't drop the famous chili!", IDLE: "Kevin's dreaming of M&Ms." },
-        "agt-angela": { WORKING: "Strict 16-bit palette audit!", DONE: "Even Bandit approves!", IDLE: "Angela's looking at cat photos." },
-        "agt-oscar": { WORKING: "Oscar's in 'Actually...' mode.", DONE: "Smartest guy in Scranton!", IDLE: "Oscar's on a coffee break." },
-        "agt-andy": { WORKING: "Rit-dit-dit-do-doo QA!", DONE: "Cornell would be proud!", IDLE: "Andy's humming acapella." },
-        "agt-gabe": { WORKING: "Gabe's auditing Sabre QA!", DONE: "Gabe finished! Shut up about the sun!", IDLE: "Gabe's watching horror movies..." },
-        "agt-phyllis": { WORKING: "Phyllis is on QA duty!", DONE: "Bob Vance would be proud!", IDLE: "Phyllis is knitting peacefully." },
-        "agt-creed": { WORKING: "Quabity Assuance live!", DONE: "Creed shipped a mystery!", IDLE: "Creed's sprouting mung beans." },
-        "agt-meredith": { WORKING: "Meredith's running ops!", DONE: "Outback gift card earned!", IDLE: "Meredith's playing solitaire." },
-        "agt-darryl": { WORKING: "Darryl's shipping clean!", DONE: "Dinkin flicka—shipped!", IDLE: "Darryl's on a synth break." },
-        "agt-kelly": { WORKING: "Kelly's typing 200 WPM!", DONE: "First of all, she's DONE!", IDLE: "Kelly's reading gossip." }
+      const MICHAEL_QUOTES = {
+        startup: [
+          "Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love this branch.",
+          "Sometimes I'll start a sprint, and I don't even know where it's going. I just hope I find it along the way.",
+          "Welcome to Dunder Mifflin Scranton—the electric city of code and paper!",
+          "People say I am the best boss. They go, 'God, we've never shipped in a place like this before.'",
+          "I'm not superstitious, but I am a little stitious about clean deploys."
+        ],
+        ambient: [
+          "Sometimes I'll start a sentence and I don't even know where it's going. I just hope I find it along the way.",
+          "I'm not superstitious, but I am a little stitious.",
+          "Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me.",
+          "You miss 100% of the shots you don't take. — Wayne Gretzky — Michael Scott",
+          "Well, well, well... how the turntables.",
+          "I love inside jokes. I'd love to be a part of one someday.",
+          "I'm an early bird and a night owl. So I'm wise, and I have worms.",
+          "I declare... BANKRUPTCY!! ...Wait, no, we're actually doing great.",
+          "The worst thing about prison was the Dementors! They were flying all over the place!",
+          "Hi, I'm Date Mike. Nice to meet me. How do you like your eggs in the morning?",
+          "I enjoy having breakfast in bed. I like waking up to the smell of bacon—so I stepped on my George Foreman grill.",
+          "My mind is going a mile an hour.",
+          "I knew exactly what to do. But in a much more real sense, I had no idea what to do.",
+          "Fool me once, strike one. Fool me twice... strike three.",
+          "Do I need to be liked? Absolutely not. I like to be liked. I enjoy being liked. I have to be liked.",
+          "I am Beyonce, always.",
+          "Explain this to me like I'm five. ...Okay, now explain it to me like I'm three.",
+          "I am running away from my responsibilities. And it feels good.",
+          "Guess what? I have flaws. What are they? Oh, I don't know. I sing in the shower. Sometimes I spend too much time volunteering.",
+          "Wikipedia is the best thing ever. Anyone in the world can write anything they want about any subject, so you know you're getting the best possible information.",
+          "Webster's dictionary defines wedding as the fusing of two metals with a hot torch.",
+          "If I don't have some cake soon, I might die.",
+          "That's what she said! ...Wait, is Toby listening? Good, nobody tell HR.",
+          "I'm Michael Scarn, and this office is officially at Threat Level Midnight."
+        ],
+        coffee: [
+          "Ah, nothing beats coffee in a World's Best Boss mug. Found it at Spencer Gifts.",
+          "Milk and sugar! Wait—is this just milk and sugar? Every morning, baby!",
+          "Refueling the Regional Manager brain. Big paper thoughts incoming.",
+          "I don't need caffeine, I run on charisma... okay, mostly milk and sugar.",
+          "Coffee break in the corner office. Look busy if Jan calls!",
+          "A great boss hydrates. Mostly with hot brown liquid and pretzel crumbs.",
+          "Just me, my mug, and the sweet hum of Scranton productivity."
+        ],
+        celebrate: [
+          "And the Dundie Award for Best Team goes to... ALL OF US! Speech! Speech!",
+          "BOOM! Roasted—wait no, SHIPPED! Somebody queue up the confetti!",
+          "This deserves a Chili's dinner and an extra-shiny Dundie trophy!",
+          "Oh, how the turntables! Look at Scranton crushing every single ticket!",
+          "I am so proud of this family. I'm literally tearing up. Don't look at me.",
+          "Parkour!! Straight from backlog to DONE! Pure athletic leadership!",
+          "That was so good I'm adding a brand-new Dundie category for it tonight!"
+        ],
+        meeting: [
+          "CONFERENCE ROOM, FIVE MINUTES! Mandatory fun! Bring your own chairs!",
+          "Attention Scranton! Emergency brainstorm in the Conference Room—topic: why we're awesome!",
+          "Conference Room, NOW! I don't care if you're mid-compile, we're doing improv!",
+          "Everybody drop your staplers! Conference Room in five—Prison Mike has an announcement!",
+          "Team huddle! We're doing trust falls and reviewing the sprint board!",
+          "Conference Room! No, Toby, not you. Everybody EXCEPT Toby!",
+          "I need all departments in the Conference Room—I made a slideshow with 400 clip-art transitions!"
+        ],
+        pause: [
+          "FREEZE! Nobody move—Scranton floor is paused! It's like a mannequin challenge!",
+          "PARKOUR... PAUSE! Holding all animations right where they are!",
+          "Time-out! Even the Regional Manager needs a breather.",
+          "Pausing the floor! Nobody touch Stanley's pretzel while we're frozen.",
+          "Hold everything! Scranton is officially on pause."
+        ],
+        resume: [
+          "And we're back! Cue the theme song—let's make Dunder Mifflin proud!",
+          "Unpaused! Back to selling paper and shipping clean code!",
+          "Alright people, break's over! Look alive, Scranton!",
+          "Back in action! That's the magic of live management!",
+          "Resume! Let's show Corporate how Scranton gets it done!"
+        ],
+        search: [
+          (q) => `Searching the Scranton Rolodex for "${q}"...`,
+          (q) => `Where is "${q}"? Dwight, get me the file on "${q}"!`,
+          (q) => `Scanning the bullpen for "${q}"—my boss radar never misses!`,
+          (q) => `Looking up "${q}"... I know every single soul in this building.`,
+          (q) => `Zooming in on "${q}"—magnifying glass mode activated!`
+        ],
+        filter: {
+          ALL: [
+            "Viewing the entire Dunder Mifflin Scranton family! All 17 legends!",
+            "Full branch overview! This is what peak regional management looks like.",
+            "Show me everybody! No worker left behind in Scranton!"
+          ],
+          WORKING: [
+            "Checking everyone currently crushing it on the floor!",
+            "Look at those keyboards flying—music to a manager's ears!",
+            "Who's actively grinding right now? Let's cheer 'em on!"
+          ],
+          DONE: [
+            "Look at all those green checkmarks—Dundies for everyone!",
+            "Finished tasks as far as the eye can see! Take that, Utica branch!",
+            "Checkmarks everywhere! I'm framing this sprint board!"
+          ],
+          IDLE: [
+            "Aha! Checking who's slacking off—probably Stanley and Ryan!",
+            "Let's see who's taking a little nap on company time...",
+            "Standing by for orders! Who needs a fresh task from the Boss?"
+          ]
+        },
+        selfOverride: {
+          WORKING: [
+            "Back at the executive mahogany desk! Time to manage the heck out of this!",
+            "Regional Manager mode: ENGAGED. Let's make magic happen!",
+            "Rolling up my sleeves—Michael Gary Scott is officially WORKING!"
+          ],
+          DONE: [
+            "Boom! Regional Manager tasks DONE! Where's my Dundie?!",
+            "Nailed it! Another flawless day of leadership in the books!",
+            "Done and dusted! I'm basically the Steve Jobs of Scranton paper."
+          ],
+          IDLE: [
+            "Taking five in the corner office with my World's Best Boss mug.",
+            "Delegation is the highest form of leadership. I'm resting my genius.",
+            "Executive recharge mode—call me if there's cake in the break room."
+          ]
+        }
       };
+
+      const COWORKER_QUOTES = {
+        "agt-jim": {
+          WORKING: [
+            "Jimbo's closing big paper deals! Classic Halpert hustle!",
+            "Big Tuna is locked in—no pranks until this commit lands!",
+            "Look at Jim go! That's my number-two guy right there!"
+          ],
+          DONE: [
+            "Big Tuna nailed it! Put Dwight's stapler back in Jell-O to celebrate!",
+            "Jim finished early! Probably smirking at the camera right now.",
+            "Clean finish, Jimbo! Golden teapot energy!"
+          ],
+          IDLE: [
+            "Jim, stop staring at the camera and sell some paper!",
+            "Jim's idling—probably planning his next prank on Dwight.",
+            "Halpert's on standby. Somebody toss him a backend ticket!"
+          ]
+        },
+        "agt-dwight": {
+          WORKING: [
+            "Good hustle, Dwight! Assistant TO the Regional Manager!",
+            "Dwight is coding at 110% Schrute Farms intensity!",
+            "Fact: Dwight never misses a deadline. Go get 'em, monkey!"
+          ],
+          DONE: [
+            "Bears. Beets. Battlestar Galactica. DONE!",
+            "Dwight crushed it! Give that man a Schrute Buck!",
+            "Mission accomplished, Dwight! Stand down from DEFCON 1!"
+          ],
+          IDLE: [
+            "Dwight's checking his beet farm telemetry.",
+            "Dwight is idling? Better check if his stapler is in Jell-O again.",
+            "Schrute is awaiting orders—ready to spring into action!"
+          ]
+        },
+        "agt-pam": {
+          WORKING: [
+            "Pam-a-lama-ding-dong! Crushing it on Sales!",
+            "Pam is in the zone—best artist and sales rep in Scranton!",
+            "Go Pam! Painting masterpieces and closing tickets!"
+          ],
+          DONE: [
+            "Pam crushed it! I'd buy that watercolor AND that PR!",
+            "Finished cleanly, Pam! Chunky-level excellence!",
+            "Another win for Beesly! Scranton's secret weapon!"
+          ],
+          IDLE: [
+            "Pam's taking a breather with her paint palette.",
+            "Pam's standing by—quiet before the next big task!",
+            "Beesly is chilling at her desk. Well-earned break!"
+          ]
+        },
+        "agt-ryan": {
+          WORKING: [
+            "Wunderkind is actually coding! Business school paying off!",
+            "Ryan's grinding! Just keep him away from the toaster oven!",
+            "Look at my hottest-in-the-office prodigy go!"
+          ],
+          DONE: [
+            "Ryan finished—and didn't even start a cheesy pita fire!",
+            "Temp turned tech mogul! WUPHF-level shipping speed!",
+            "Boom! Ryan got it DONE! Frame that ticket!"
+          ],
+          IDLE: [
+            "Ryan's back in the closet pitching WUPHF.com...",
+            "Ryan's idling—smell something burning? Check his cheese pita!",
+            "The temp is vibing with his sunglasses indoors."
+          ]
+        },
+        "agt-andy": {
+          WORKING: [
+            "Rit-dit-dit-do-doo! Nard Dog is running QA!",
+            "Andy's hammering those tests like a Cornell banjo solo!",
+            "Go Nard Dog! Big Tuna's best bud on QA duty!"
+          ],
+          DONE: [
+            "Cornell would be SO proud! Andy crushed QA!",
+            "Acapella victory! Andy nailed every single check!",
+            "Root-doot-doot-da-DONE! Nice job, Nard Dog!"
+          ],
+          IDLE: [
+            "Andy's strumming his mini banjo at his desk.",
+            "Nard Dog is humming Here Comes Treble harmonies...",
+            "Andy's chilling—no holes punched in drywall today!"
+          ]
+        },
+        "agt-gabe": {
+          WORKING: [
+            "Gabe's auditing Sabre QA! Tallest tester in the branch!",
+            "Gabe is inspecting every pixel with eerie precision!",
+            "Go Gabe! Just don't make us watch any weird horror VHS tapes!"
+          ],
+          DONE: [
+            "Gabe finished! Now shut up about the sun!",
+            "Sabre QA signed off by Gabe! Clean check!",
+            "Done! Gabe can get back to his obscure cinema collection."
+          ],
+          IDLE: [
+            "Gabe's rewinding his horror movie VHS tape...",
+            "Gabe is quietly looming in QA, awaiting the next browser test.",
+            "Tall guy's on standby—probably stretching."
+          ]
+        },
+        "agt-phyllis": {
+          WORKING: [
+            "Phyllis is on QA duty! Steady as a Vance Refrigeration truck!",
+            "Go Phyllis! Never underestimate Scranton's quiet closer!",
+            "Phyllis is checking every detail with grandmotherly precision!"
+          ],
+          DONE: [
+            "Bob Vance, Vance Refrigeration would be SO proud!",
+            "Phyllis got it DONE! Popcorn in the microwave to celebrate!",
+            "Clean finish, Phyllis! Smooth as purple yarn!"
+          ],
+          IDLE: [
+            "Phyllis is knitting peacefully at her desk.",
+            "Phyllis is taking a cozy break with her yarn ball.",
+            "Standing by in QA—just don't touch her popcorn!"
+          ]
+        },
+        "agt-stanley": {
+          WORKING: [
+            "Whoa, Stanley is working! Must be Pretzel Day!",
+            "Did I stutter?! Stanley's actually firing on all cylinders!",
+            "Rare sighting: Stanley Hudson in full QA focus mode!"
+          ],
+          DONE: [
+            "Stanley finished before 5 PM! Mark the calendar!",
+            "Done! Now shove it—uh, I mean ship it! Great job, Stanley!",
+            "Stanley knocked it out fast so he can get back to his pretzel!"
+          ],
+          IDLE: [
+            "Stanley's back on his crossword puzzle and soft pretzel.",
+            "Stanley is counting the seconds until 5:00 PM.",
+            "Boy, have you lost your mind? Stanley's on Pretzel Day break!"
+          ]
+        },
+        "agt-angela": {
+          WORKING: [
+            "Angela is enforcing strict 16-bit palette standards!",
+            "Party Planning Committee precision on the UI right now!",
+            "Angela's auditing every single pixel—not one hex code out of place!"
+          ],
+          DONE: [
+            "Angela signed off! Even Sprinkles and Bandit would approve!",
+            "Zero flaws found—Angela's perfectionism wins again!",
+            "Done to exact Party Planning Committee specifications!"
+          ],
+          IDLE: [
+            "Angela's petting her little desk cat figurine.",
+            "Angela is silently judging everyone's CSS indentation.",
+            "Quiet in Accounting—Angela's awaiting the next UI audit."
+          ]
+        },
+        "agt-kevin": {
+          WORKING: [
+            "Kevin's cooking JS like his famous homemade chili!",
+            "Why use many line when few line do trick? Go Kevin!",
+            "Kevin's crunching numbers—just watch out for Keleven!"
+          ],
+          DONE: [
+            "Nice work, Kevin! Whatever you do, don't drop the chili pot!",
+            "Kevin got it DONE! A mistake plus Keleven gets you home by seven!",
+            "Boom! Kevin shipped it—band practice with Scrantonicity tonight!"
+          ],
+          IDLE: [
+            "Kevin's dreaming about M&Ms and simmering onions.",
+            "Kevin's resting his typing fingers—chili break!",
+            "Quiet over at Kevin's desk. Probably thinking about pie."
+          ]
+        },
+        "agt-oscar": {
+          WORKING: [
+            "Oscar's in full 'Actually...' architecture mode!",
+            "Smartest guy in Scranton is tuning the canvas!",
+            "Oscar's calculator is smoking—pure engineering precision!"
+          ],
+          DONE: [
+            "Actually, Oscar nailed it on the first try!",
+            "Flawless execution by Oscar! Cleanest code in Accounting!",
+            "Oscar finished—everything balances to the exact pixel!"
+          ],
+          IDLE: [
+            "Oscar's taking an espresso break from correcting us.",
+            "Oscar is calmly waiting for someone to say something inaccurate.",
+            "Standing by in Pixel Art & Synth—calculator at the ready!"
+          ]
+        },
+        "agt-toby": {
+          WORKING: [
+            "Ugh, Toby is doing HR stuff again. Why are you the way you are?",
+            "Who let the lemon-head into the room?! Toby's working...",
+            "I hate so much about the things Toby chooses to edit."
+          ],
+          DONE: [
+            "NO! GOD! PLEASE NO! NO! NOOOO! Toby finished a task!",
+            "Toby's done? Great, now go back to the Annex where you belong!",
+            "Ugh. Fine. Good job or whatever, Toby. Enjoy your rock."
+          ],
+          IDLE: [
+            "Toby is quiet in the Annex. Honestly, best-case scenario.",
+            "Toby's staring at his rock with the yellow Post-it note.",
+            "No Toby noise right now. Peace has returned to Scranton."
+          ]
+        },
+        "agt-creed": {
+          WORKING: [
+            "Creed is doing... Quabity Assuance? Better not ask how it works!",
+            "Creed's running mysterious automation from his desk—just roll with it!",
+            "Nobody knows what Creed's job actually is, yet somehow it works!"
+          ],
+          DONE: [
+            "Creed shipped something mysterious. Fingers crossed!",
+            "Done! Creed says the last guy who broke the build disappeared.",
+            "Quabity work, Creed! Don't forget to water those mung beans!"
+          ],
+          IDLE: [
+            "Creed is sprouting mung beans in his desk jar. Very nutritious!",
+            "Creed's idling—probably updating www.creedthoughts.gov.www.",
+            "Quiet in the back corner—Creed is plotting his third chair."
+          ]
+        },
+        "agt-meredith": {
+          WORKING: [
+            "Meredith's running release ops like a total boss!",
+            "Meredith locked in another supplier discount for our CI!",
+            "Go Meredith! Getting the job done no matter what!"
+          ],
+          DONE: [
+            "Meredith got it DONE! Outback Steakhouse gift card earned!",
+            "Shipped clean! Meredith's raising her shiny silver flask!",
+            "Boom! Meredith crushed it—casual Friday starts early!"
+          ],
+          IDLE: [
+            "Meredith's playing solitaire in Build & Release.",
+            "Meredith is taking five—don't ask what's in the silver flask.",
+            "Quiet on Meredith's desk—standing by for the next release!"
+          ]
+        },
+        "agt-darryl": {
+          WORKING: [
+            "Darryl's running the floor smooth as butter! Dinkin flicka!",
+            "Warehouse Foreman energy—Darryl's shipping clean git ops!",
+            "Darryl's on the keyboard—both git and his mini synth!"
+          ],
+          DONE: [
+            "Dinkin flicka—Darryl shipped the pallet right on time!",
+            "Cleanest release in Scranton history! Nice work, Darryl!",
+            "Bippity boppity, give me the zoppity—Darryl is DONE!"
+          ],
+          IDLE: [
+            "Darryl's sketching a groovy bassline on his mini synth.",
+            "Darryl's chilling upstairs—earned his corner in Build & Release!",
+            "Standing by for the next release wave, smooth as ever."
+          ]
+        },
+        "agt-kelly": {
+          WORKING: [
+            "Kelly's typing 200 WPM of dramatic release comms!",
+            "The Business B—uh, Release Comms Lead is ON FIRE!",
+            "Kelly has a LOT of questions—number one, how dare this bug exist?!"
+          ],
+          DONE: [
+            "First of all, how dare you doubt her—Kelly is DONE!",
+            "Kelly shipped the patch notes AND three celebrity updates!",
+            "Fashion show! Fashion show! Fashion show at lunch—Kelly finished!"
+          ],
+          IDLE: [
+            "Kelly's flipping through her pink celebrity gossip magazine.",
+            "Kelly's waiting for Ryan to text her back.",
+            "Quiet in Customer Comms—Kelly's catching up on pop culture."
+          ]
+        }
+      };
+
+      const recentQuotes = [];
+      function pickFreshQuote(pool) {
+        if (!Array.isArray(pool) || pool.length === 0) return "";
+        if (pool.length === 1) return pool[0];
+        const fresh = pool.filter((q) => !recentQuotes.includes(q));
+        const candidates = fresh.length ? fresh : pool.filter((q) => q !== state.bossQuote);
+        const list = candidates.length ? candidates : pool;
+        const picked = list[Math.floor(Math.random() * list.length)];
+        recentQuotes.push(picked);
+        if (recentQuotes.length > 10) recentQuotes.shift();
+        return picked;
+      }
 
       /* ---------------- CRISP 5x7 PIXEL BITMAP FONT ---------------- */
       const FONT_5X7 = {
@@ -959,10 +1284,8 @@
         countIdle: document.getElementById("countIdle"),
         bossEventLabel: document.getElementById("bossEventLabel"),
         bossQuoteText: document.getElementById("bossQuoteText"),
-        wireList: document.getElementById("wireList"),
         syncState: document.getElementById("syncState"),
         tooltip: document.getElementById("deskTooltip"),
-        openLogsHintBtn: document.getElementById("openLogsHintBtn"),
         logsModalBackdrop: document.getElementById("logsModalBackdrop"),
         closeLogsBtn: document.getElementById("closeLogsBtn"),
         logsModalCount: document.getElementById("logsModalCount"),
@@ -987,7 +1310,7 @@
         tick: 0,
         lastFrameTime: 0,
         bossAction: "manage",
-        bossQuote: "Dunder Mifflin Scranton online — synced to Antigravity hooks!",
+        bossQuote: "",
         bossEventLabel: "Live Sync",
         bossResetTimer: null,
         idleTimer: null,
@@ -1122,21 +1445,6 @@
         els.bossEventLabel.textContent = `Michael (You) · ${state.bossEventLabel}`;
         els.bossQuoteText.textContent = `“${state.bossQuote}”`;
 
-        // Slim bottom bar shows latest 2 live hook lines
-        const wireItems = state.liveEvents.slice(0, 2);
-        if (!wireItems.length) {
-          els.wireList.innerHTML = `<li><strong>Michael:</strong> Waiting for live Antigravity hooks...</li>`;
-        } else {
-          els.wireList.innerHTML = wireItems
-            .map((ev) => {
-              const spk = escapeHtml(ev.speaker || ev.character || "Floor");
-              const txt = escapeHtml(ev.text || "");
-              const st = ev.status ? `[${escapeHtml(ev.status)}] ` : "";
-              return `<li title="${spk}: ${st}${txt}"><strong>${spk}:</strong> ${st}${txt}</li>`;
-            })
-            .join("");
-        }
-
         if (state.logsModalOpen) {
           renderLogsModal();
         }
@@ -1163,10 +1471,11 @@
         state.idleTimer = window.setTimeout(() => {
           if (state.paused) return;
           state.bossAction = "coffee";
-          state.bossEventLabel = "Sipping Boss Mug";
-          state.bossQuote = "Quiet on the floor... sipping from my World's Best Boss mug.";
+          state.bossEventLabel = "Corner Office";
+          state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.ambient);
           updateCountersAndBars();
-        }, 16000);
+          resetUserIdleTimer();
+        }, 20000);
       }
 
       function triggerBossReaction(actionMode, quote, eventLabel, holdMs = 4500, isLocal = true) {
@@ -2636,9 +2945,10 @@
 
         if (agent.isPlayer) {
           const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "coffee" : "typing";
-          triggerBossReaction(mode, `Manual override: Michael → ${nextStatus}!`, `You → ${nextStatus}`);
+          triggerBossReaction(mode, pickFreshQuote(MICHAEL_QUOTES.selfOverride[nextStatus]), `You → ${nextStatus}`);
         } else {
-          const custom = COWORKER_QUOTES[agent.id] && COWORKER_QUOTES[agent.id][nextStatus];
+          const quotePool = COWORKER_QUOTES[agent.id] && COWORKER_QUOTES[agent.id][nextStatus];
+          const quote = quotePool ? pickFreshQuote(quotePool) : `${agent.name} → ${nextStatus}`;
           const mode =
             agent.id === "agt-toby"
               ? "shock"
@@ -2649,7 +2959,7 @@
                   : "typing";
           triggerBossReaction(
             mode,
-            custom || `${agent.name} → ${nextStatus}`,
+            quote,
             `Override: ${agent.name.split(" ")[0]} → ${nextStatus}`
           );
         }
@@ -2702,11 +3012,11 @@
         if (state.paused) {
           state.bossAction = "meeting";
           state.bossEventLabel = "Floor paused";
-          state.bossQuote = "FREEZE! Animations & hook polling paused.";
+          state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.pause);
           updateCountersAndBars();
           renderScene();
         } else {
-          triggerBossReaction("manage", "Back live! Watching Scranton bullpen.", "Resumed live");
+          triggerBossReaction("manage", pickFreshQuote(MICHAEL_QUOTES.resume), "Resumed live");
           renderScene();
           fetchAgents({ isPoll: false });
         }
@@ -2758,19 +3068,18 @@
         if (!btn) return;
         const emote = btn.dataset.bossEmote;
         if (emote === "coffee") {
-          triggerBossReaction("coffee", "Nothing beats coffee in a World's Best Boss mug.", "Emote · Sip Mug", 5000);
+          triggerBossReaction("coffee", pickFreshQuote(MICHAEL_QUOTES.coffee), "Emote · Sip Mug", 5000);
           pushLocalEvent("Michael", "Sipped from World's Best Boss mug", { character: "Michael Scott", department: "Manager", status: "IDLE", event: "Emote" });
         } else if (emote === "celebrate") {
-          triggerBossReaction("celebrate", "Dundie Award for the whole Scranton branch!", "Emote · Dundie", 5000);
+          triggerBossReaction("celebrate", pickFreshQuote(MICHAEL_QUOTES.celebrate), "Emote · Dundie", 5000);
           pushLocalEvent("Michael", "Raised a gleaming Dundie trophy!", { character: "Michael Scott", department: "Manager", status: "DONE", event: "Emote" });
         } else if (emote === "meeting") {
-          triggerBossReaction("meeting", "CONFERENCE ROOM, FIVE MINUTES!", "Emote · Meeting", 5000);
+          triggerBossReaction("meeting", pickFreshQuote(MICHAEL_QUOTES.meeting), "Emote · Meeting", 5000);
           pushLocalEvent("Michael", "Called a Conference Room meeting!", { character: "Michael Scott", department: "Manager", status: "WORKING", event: "Emote" });
         }
         renderScene();
       });
 
-      els.openLogsHintBtn.addEventListener("click", openLogsModal);
       els.closeLogsBtn.addEventListener("click", closeLogsModal);
       els.logsModalBackdrop.addEventListener("click", (e) => {
         if (e.target === els.logsModalBackdrop) closeLogsModal();
@@ -2784,7 +3093,8 @@
         state.search = els.searchInput.value;
         els.searchClear.classList.toggle("visible", state.search.length > 0);
         if (state.search.trim()) {
-          triggerBossReaction("typing", `Searching Scranton for "${state.search.trim()}"...`, `Search: ${state.search.trim()}`, 3200);
+          const fn = MICHAEL_QUOTES.search[Math.floor(Math.random() * MICHAEL_QUOTES.search.length)];
+          triggerBossReaction("typing", fn(state.search.trim()), `Search: ${state.search.trim()}`, 3200);
         }
         renderScene();
       });
@@ -2801,9 +3111,10 @@
         btn.addEventListener("click", () => {
           state.statusFilter = btn.dataset.filter || "ALL";
           syncFilterButtons();
+          const pool = MICHAEL_QUOTES.filter[state.statusFilter] || MICHAEL_QUOTES.filter.ALL;
           triggerBossReaction(
             state.statusFilter === "DONE" ? "celebrate" : "manage",
-            `Filtering Scranton floor: ${state.statusFilter}`,
+            pickFreshQuote(pool),
             `Filter: ${state.statusFilter}`,
             3000
           );
@@ -2846,6 +3157,8 @@
       }
 
       // Initialize layout immediately
+      state.bossQuote = pickFreshQuote(MICHAEL_QUOTES.startup);
+      updateCountersAndBars();
       applyResponsiveMode(els.stageScroll.clientWidth || window.innerWidth);
       resetUserIdleTimer();
       fetchAgents({ isPoll: false });
