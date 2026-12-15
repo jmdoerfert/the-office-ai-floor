@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Antigravity lifecycle hook bridge for The Office live dashboard.
 
-Reads Antigravity hook JSON from stdin, maps the active tool/task to a
-Dunder Mifflin character, and POSTs to http://127.0.0.1:8000/api/hook-event
-with a short timeout. Always fails silently and exits 0 so Antigravity is
-never blocked if the dashboard server is offline.
+Reads Antigravity hook JSON from stdin, resolves the target Scranton character via:
+  1. Explicit [Character: <Name>] tags in tool arguments / prompts / descriptions
+  2. Workspace .agents/dispatch.json fallback (characters, departments, worker_count)
+  3. Normal automatic tool-to-department mapping
+and POSTs the event to http://127.0.0.1:8000/api/hook-event with a short timeout.
+Always fails silently and exits 0 so Antigravity is never blocked if the server is off.
 """
 
 from __future__ import annotations
@@ -13,13 +15,79 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import urllib.request
 
 HOOK_URL = os.environ.get("THE_OFFICE_HOOK_URL", "http://127.0.0.1:8000/api/hook-event")
 HTTP_TIMEOUT_SECONDS = 0.6
 
-FRONTEND_EXTS = {".html", ".htm", ".css", ".scss", ".less", ".js", ".jsx", ".ts", ".tsx", ".svg", ".vue", ".svelte"}
+CHARACTER_TAG_RE = re.compile(r"\[\s*character\s*:\s*([A-Za-z][A-Za-z\s.-]{0,28}?)\s*\]", re.IGNORECASE)
+
+# Active Scranton worker roster (Erin Hannon is decorative Reception only and intentionally excluded)
+CHARACTER_ROSTER: list[tuple[str, str, str, str]] = [
+    ("agt-michael", "Michael", "Michael Scott", "room-manager"),
+    ("agt-jim", "Jim", "Jim Halpert", "room-01"),
+    ("agt-dwight", "Dwight", "Dwight Schrute", "room-01"),
+    ("agt-pam", "Pam", "Pam Beesly", "room-01"),
+    ("agt-ryan", "Ryan", "Ryan Howard", "room-01"),
+    ("agt-andy", "Andy", "Andy Bernard", "room-02"),
+    ("agt-gabe", "Gabe", "Gabe Lewis", "room-02"),
+    ("agt-phyllis", "Phyllis", "Phyllis Vance", "room-02"),
+    ("agt-stanley", "Stanley", "Stanley Hudson", "room-02"),
+    ("agt-angela", "Angela", "Angela Martin", "room-03"),
+    ("agt-kevin", "Kevin", "Kevin Malone", "room-03"),
+    ("agt-oscar", "Oscar", "Oscar Martinez", "room-03"),
+    ("agt-toby", "Toby", "Toby Flenderson", "room-03"),
+    ("agt-creed", "Creed", "Creed Bratton", "room-04"),
+    ("agt-meredith", "Meredith", "Meredith Palmer", "room-04"),
+    ("agt-darryl", "Darryl", "Darryl Philbin", "room-04"),
+    ("agt-kelly", "Kelly", "Kelly Kapoor", "room-04"),
+]
+
+NAME_TO_CHAR: dict[str, tuple[str, str, str, str]] = {}
+AGENT_ID_TO_CHAR: dict[str, tuple[str, str, str, str]] = {}
+DEPT_TO_CHARS: dict[str, list[tuple[str, str, str, str]]] = {}
+
+for _entry in CHARACTER_ROSTER:
+    _aid, _first, _full, _dept = _entry
+    AGENT_ID_TO_CHAR[_aid] = _entry
+    NAME_TO_CHAR[_first.lower()] = _entry
+    NAME_TO_CHAR[_full.lower()] = _entry
+    NAME_TO_CHAR[_aid.lower()] = _entry
+    DEPT_TO_CHARS.setdefault(_dept, []).append(_entry)
+
+DEPT_ALIASES: dict[str, str] = {
+    "room-01": "room-01",
+    "01": "room-01",
+    "sales": "room-01",
+    "backend": "room-01",
+    "room-02": "room-02",
+    "02": "room-02",
+    "qa": "room-02",
+    "quality assurance": "room-02",
+    "testing": "room-02",
+    "room-03": "room-03",
+    "03": "room-03",
+    "pixel art": "room-03",
+    "pixel art & synth": "room-03",
+    "pixel art and synth": "room-03",
+    "frontend": "room-03",
+    "ui": "room-03",
+    "room-04": "room-04",
+    "04": "room-04",
+    "build": "room-04",
+    "build & release": "room-04",
+    "build and release": "room-04",
+    "build & rel": "room-04",
+    "ops": "room-04",
+    "room-manager": "room-manager",
+    "manager": "room-manager",
+}
+
+FRONTEND_EXTS = {
+    ".html", ".htm", ".css", ".scss", ".less", ".js", ".jsx", ".ts", ".tsx", ".svg", ".vue", ".svelte"
+}
 FILE_TOOLS = {
     "write_file",
     "edit_file",
@@ -45,6 +113,95 @@ def short_text(text: str, limit: int = 44) -> str:
     if len(clean) <= limit:
         return clean
     return clean[: limit - 1].rstrip() + "…"
+
+
+def resolve_character_name(raw_name: str) -> tuple[str, str, str, str] | None:
+    key = " ".join(str(raw_name or "").strip().lower().split())
+    if not key or "erin" in key:
+        return None
+    if key in NAME_TO_CHAR:
+        return NAME_TO_CHAR[key]
+    first_token = key.split()[0]
+    return NAME_TO_CHAR.get(first_token)
+
+
+def resolve_department_name(raw_dept: str) -> str | None:
+    key = " ".join(str(raw_dept or "").strip().lower().split())
+    return DEPT_ALIASES.get(key)
+
+
+def extract_tagged_character(args: dict) -> tuple[tuple[str, str, str, str] | None, str]:
+    """Scan toolCall args for [Character: <Name>] and return (character_tuple, clean_task_hint)."""
+    priority_keys = ("Prompt", "Role", "Description", "Message", "task", "focus", "toolSummary", "CommandLine")
+    ordered_values: list[str] = []
+    seen_keys: set[str] = set()
+
+    for key in priority_keys:
+        val = args.get(key)
+        if isinstance(val, str) and val.strip():
+            ordered_values.append(val)
+            seen_keys.add(key)
+
+    for key, val in args.items():
+        if key not in seen_keys and isinstance(val, str) and val.strip():
+            ordered_values.append(val)
+
+    for text in ordered_values:
+        match = CHARACTER_TAG_RE.search(text)
+        if match:
+            char = resolve_character_name(match.group(1))
+            if char is not None:
+                remainder = CHARACTER_TAG_RE.sub("", text, count=1).strip(" :-–—\n\t")
+                first_line = remainder.splitlines()[0].strip() if remainder else ""
+                return char, first_line
+
+    return None, ""
+
+
+def candidate_dispatch_paths(hook_data: dict) -> list[Path]:
+    paths: list[Path] = []
+    cwd = hook_data.get("cwd")
+    if isinstance(cwd, str) and cwd.strip():
+        paths.append(Path(cwd.strip()) / ".agents" / "dispatch.json")
+    ws_paths = hook_data.get("workspacePaths")
+    if isinstance(ws_paths, list):
+        for ws in ws_paths:
+            if isinstance(ws, str) and ws.strip():
+                paths.append(Path(ws.strip()) / ".agents" / "dispatch.json")
+    paths.append(Path(__file__).resolve().parent / ".agents" / "dispatch.json")
+
+    deduped: list[Path] = []
+    seen: set[str] = set()
+    for p in paths:
+        key = str(p).lower()
+        if key not in seen:
+            seen.add(key)
+            deduped.append(p)
+    return deduped
+
+
+def load_dispatch_config(hook_data: dict) -> dict | None:
+    for path in candidate_dispatch_paths(hook_data):
+        try:
+            if path.exists():
+                raw = path.read_text(encoding="utf-8").strip()
+                if not raw:
+                    continue
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    return parsed
+        except Exception:
+            continue
+    return None
+
+
+def clear_dispatch_files(hook_data: dict) -> None:
+    for path in candidate_dispatch_paths(hook_data):
+        try:
+            if path.exists():
+                path.unlink()
+        except Exception:
+            pass
 
 
 def extract_file_path(args: dict) -> str:
@@ -78,7 +235,7 @@ def stable_pick(options: list[str], seed: str) -> str:
 
 
 def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_text: str) -> tuple[str, str, str, str]:
-    """Return (department_id, agent_id, live_task_description, michael_quote)."""
+    """Normal automatic tool-to-department mapping: returns (dept_id, agent_id, task, quote)."""
     t = (tool_name or "").strip().lower()
     is_post = event_name == "PostToolUse"
 
@@ -97,7 +254,6 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
         task = short_text(f"{verb} {name}")
 
         if ext in FRONTEND_EXTS:
-            # Pixel Art & Synth: Angela, Kevin, Oscar, Toby
             if is_read:
                 agent_id = "agt-toby"
                 quote = f"Toby is {task.lower()} in the Annex. Why?!"
@@ -112,7 +268,6 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
                 quote = f"Kevin's cooking JS like famous chili: {task}"
             return "room-03", agent_id, task, quote
 
-        # Sales: Jim, Dwight, Pam, Ryan
         if is_read:
             agent_id = "agt-pam"
             quote = f"Pam is on it: {task}!"
@@ -137,7 +292,6 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
         summary = str(args.get("toolSummary") or "").strip()
         cmd_lower = cmd.lower()
 
-        # Route git commands to Build & Release (Darryl)
         if cmd_lower.startswith("git ") or " git " in cmd_lower:
             label = short_text(cmd, 34) if cmd else (summary or "git")
             task = short_text(("Ran " if is_post else "Running ") + label)
@@ -176,10 +330,67 @@ def map_tool_to_character(tool_name: str, args: dict, event_name: str, error_tex
         task = short_text(f"{'Managed' if is_post else 'Managing'} {t.replace('_', ' ')}")
         return "room-04", "agt-darryl", task, f"Darryl's coordinating ops: {task}"
 
-    # update_steps, update_focus, or any other tool
     focus = str(args.get("focus") or "").strip()
     task = short_text(focus if focus else f"{'Finished' if is_post else 'Running'} {t or 'tool'}")
     return "room-04", "agt-meredith", task, f"Meredith's handling release ops: {task}"
+
+
+def resolve_from_dispatch(
+    dispatch: dict,
+    default_dept: str,
+    default_agent_id: str,
+    seed: str,
+) -> tuple[str, str] | None:
+    """Resolve (department_id, agent_id) from .agents/dispatch.json if active."""
+    raw_chars = dispatch.get("characters")
+    if isinstance(raw_chars, list) and raw_chars:
+        resolved = []
+        for item in raw_chars:
+            ch = resolve_character_name(str(item))
+            if ch is not None and ch[0] != "agt-michael":
+                resolved.append(ch)
+        if resolved:
+            if any(ch[0] == default_agent_id for ch in resolved):
+                return default_dept, default_agent_id
+            same_dept = [ch for ch in resolved if ch[3] == default_dept]
+            pool = same_dept if same_dept else resolved
+            picked_id = stable_pick([ch[0] for ch in pool], seed)
+            picked = AGENT_ID_TO_CHAR[picked_id]
+            return picked[3], picked[0]
+
+    raw_depts = dispatch.get("departments")
+    if isinstance(raw_depts, list) and raw_depts:
+        dept_ids = []
+        for item in raw_depts:
+            d = resolve_department_name(str(item))
+            if d and d != "room-manager" and d not in dept_ids:
+                dept_ids.append(d)
+        if dept_ids:
+            if default_dept in dept_ids:
+                return default_dept, default_agent_id
+            pool_chars = []
+            for d in dept_ids:
+                pool_chars.extend(DEPT_TO_CHARS.get(d, []))
+            if pool_chars:
+                picked_id = stable_pick([ch[0] for ch in pool_chars], seed)
+                picked = AGENT_ID_TO_CHAR[picked_id]
+                return picked[3], picked[0]
+
+    raw_count = dispatch.get("worker_count")
+    if isinstance(raw_count, int) and raw_count > 0:
+        bullpen = [ch for ch in CHARACTER_ROSTER if ch[3] != "room-manager"]
+        ordered = [ch for ch in bullpen if ch[3] == default_dept] + [
+            ch for ch in bullpen if ch[3] != default_dept
+        ]
+        pool = ordered[: min(raw_count, len(ordered))]
+        if pool:
+            if any(ch[0] == default_agent_id for ch in pool):
+                return default_dept, default_agent_id
+            picked_id = stable_pick([ch[0] for ch in pool], seed)
+            picked = AGENT_ID_TO_CHAR[picked_id]
+            return picked[3], picked[0]
+
+    return None
 
 
 def post_event(payload: dict) -> None:
@@ -194,7 +405,6 @@ def post_event(payload: dict) -> None:
         with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS):
             pass
     except Exception:
-        # Fail silently if The Office server is offline or slow
         pass
 
 
@@ -213,7 +423,6 @@ def main() -> int:
     except Exception:
         raw = ""
 
-    event_name = ""
     try:
         hook_data = json.loads(raw) if raw.strip() else {}
     except Exception:
@@ -239,6 +448,7 @@ def main() -> int:
                 }
             )
         elif event_name == "Stop":
+            clear_dispatch_files(hook_data)
             reason = str(hook_data.get("terminationReason") or "NO_TOOL_CALL")
             post_event(
                 {
@@ -257,10 +467,38 @@ def main() -> int:
             args = tool_call.get("args") if isinstance(tool_call.get("args"), dict) else {}
             error_text = str(hook_data.get("error") or "").strip()
 
+            # Baseline automatic tool-to-department mapping
             dept_id, agent_id, task_text, quote = map_tool_to_character(
                 tool_name, args, event_name, error_text
             )
             status = "WORKING" if event_name == "PreToolUse" else "DONE"
+
+            # Priority 1: Explicit [Character: <Name>] tag in tool args / prompt / description
+            tagged_char, tagged_task = extract_tagged_character(args)
+            if tagged_char is not None:
+                agent_id, first_name, _full_name, dept_id = tagged_char
+                if tagged_task:
+                    task_text = short_text(tagged_task)
+                quote = (
+                    f"NO! GOD! PLEASE NO! {first_name}: {task_text}"
+                    if agent_id == "agt-toby"
+                    else f"{first_name} is on it: {task_text}!"
+                )
+            else:
+                # Priority 2: Fallback to .agents/dispatch.json if present
+                dispatch = load_dispatch_config(hook_data)
+                if dispatch:
+                    seed = f"{tool_call_id}:{tool_name}:{task_text}"
+                    dispatched = resolve_from_dispatch(dispatch, dept_id, agent_id, seed)
+                    if dispatched is not None:
+                        dept_id, agent_id = dispatched
+                        first_name = AGENT_ID_TO_CHAR[agent_id][1]
+                        quote = (
+                            f"Ugh, Toby is on this: {task_text}"
+                            if agent_id == "agt-toby"
+                            else f"{first_name} (dispatched): {task_text}!"
+                        )
+
             michael_action = (
                 "shock"
                 if agent_id == "agt-toby"

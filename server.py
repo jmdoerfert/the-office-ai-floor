@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import threading
 import time
 from urllib.parse import urlparse
@@ -13,6 +14,8 @@ from urllib.parse import urlparse
 BASE_DIR = Path(__file__).resolve().parent
 INDEX_FILE = BASE_DIR / "index.html"
 DATA_FILE = BASE_DIR / "agents.json"
+DISPATCH_FILE = BASE_DIR / ".agents" / "dispatch.json"
+CHARACTER_TAG_RE = re.compile(r"\[\s*character\s*:\s*([A-Za-z][A-Za-z\s.-]{0,28}?)\s*\]", re.IGNORECASE)
 
 HOST = os.environ.get("STUDIO_FLOOR_HOST", "127.0.0.1")
 PORT = int(os.environ.get("STUDIO_FLOOR_PORT", "8000"))
@@ -778,6 +781,118 @@ def mark_agent_finished_hook(agent: dict, now_mono: float, tool_call_id: str = "
     return "DONE"
 
 
+def find_agent_by_name(data: dict, raw_name: str) -> tuple[dict | None, dict | None]:
+    key = " ".join(str(raw_name or "").strip().lower().split())
+    if not key or "erin" in key:
+        return None, None
+    first_token = key.split()[0]
+    for room in data.get("rooms", []):
+        for agent in room.get("agents", []):
+            aid = str(agent.get("id", "")).lower()
+            full = str(agent.get("name", "")).lower()
+            first = full.split()[0] if full else ""
+            if key in (aid, full, first) or first_token == first:
+                return agent, room
+    return None, None
+
+
+def extract_character_tag_from_payload(payload: dict) -> tuple[str | None, str]:
+    """Extract [Character: <Name>] from payload fields or nested toolCall.args."""
+    explicit_char = payload.get("character")
+    if isinstance(explicit_char, str) and explicit_char.strip():
+        return explicit_char.strip(), ""
+
+    texts: list[str] = []
+    for k in ("task", "prompt", "Prompt", "description", "Description", "Role", "Message"):
+        v = payload.get(k)
+        if isinstance(v, str) and v.strip():
+            texts.append(v)
+
+    tool_call = payload.get("toolCall")
+    if isinstance(tool_call, dict):
+        tc_args = tool_call.get("args")
+        if isinstance(tc_args, dict):
+            for k in ("Prompt", "Role", "Description", "Message", "task", "focus"):
+                v = tc_args.get(k)
+                if isinstance(v, str) and v.strip():
+                    texts.append(v)
+
+    for text in texts:
+        m = CHARACTER_TAG_RE.search(text)
+        if m:
+            cleaned = CHARACTER_TAG_RE.sub("", text, count=1).strip(" :-–—\n\t")
+            first_line = cleaned.splitlines()[0].strip() if cleaned else ""
+            return m.group(1).strip(), first_line
+    return None, ""
+
+
+def resolve_agent_from_dispatch_file(data: dict, department: str) -> tuple[dict | None, dict | None]:
+    try:
+        if not DISPATCH_FILE.exists():
+            return None, None
+        raw = DISPATCH_FILE.read_text(encoding="utf-8").strip()
+        if not raw:
+            return None, None
+        dispatch = json.loads(raw)
+        if not isinstance(dispatch, dict):
+            return None, None
+    except Exception:
+        return None, None
+
+    raw_chars = dispatch.get("characters")
+    if isinstance(raw_chars, list) and raw_chars:
+        resolved: list[tuple[dict, dict]] = []
+        for item in raw_chars:
+            ag, rm = find_agent_by_name(data, str(item))
+            if ag is not None and rm is not None and ag.get("id") != "agt-michael":
+                resolved.append((ag, rm))
+        if resolved:
+            same_dept = [(ag, rm) for ag, rm in resolved if rm.get("id") == department]
+            pool = same_dept if same_dept else resolved
+            rot_key = f"dispatch:{department or 'all'}"
+            idx = DEPT_ROTATION.get(rot_key, 0) % len(pool)
+            DEPT_ROTATION[rot_key] = idx + 1
+            return pool[idx]
+
+    raw_depts = dispatch.get("departments")
+    if isinstance(raw_depts, list) and raw_depts:
+        dept_aliases = {
+            "sales": "room-01",
+            "room-01": "room-01",
+            "qa": "room-02",
+            "quality assurance": "room-02",
+            "room-02": "room-02",
+            "pixel art": "room-03",
+            "pixel art & synth": "room-03",
+            "room-03": "room-03",
+            "build & release": "room-04",
+            "build & rel": "room-04",
+            "room-04": "room-04",
+        }
+        pool: list[tuple[dict, dict]] = []
+        for d in raw_depts:
+            rid = dept_aliases.get(str(d).strip().lower())
+            rm = find_room(data, rid) if rid else None
+            if rm:
+                for ag in rm.get("agents", []):
+                    pool.append((ag, rm))
+        if pool:
+            rot_key = "dispatch:depts"
+            idx = DEPT_ROTATION.get(rot_key, 0) % len(pool)
+            DEPT_ROTATION[rot_key] = idx + 1
+            return pool[idx]
+
+    return None, None
+
+
+def clear_dispatch_file_safe() -> None:
+    try:
+        if DISPATCH_FILE.exists():
+            DISPATCH_FILE.unlink()
+    except Exception:
+        pass
+
+
 def process_hook_event(payload: dict) -> dict:
     with DATA_LOCK:
         data = load_data_locked()
@@ -826,6 +941,7 @@ def process_hook_event(payload: dict) -> dict:
 
         elif event_name == "Stop":
             ACTIVE_TOOL_CALLS.clear()
+            clear_dispatch_file_safe()
             for room in data.get("rooms", []):
                 for ag in room.get("agents", []):
                     aid = ag.get("id", "")
@@ -863,9 +979,21 @@ def process_hook_event(payload: dict) -> dict:
                 mapped_id = ACTIVE_TOOL_CALLS.pop(tool_call_id)
                 target_agent, target_room = find_agent_with_room(data, mapped_id)
 
+            # Priority 1: Explicit [Character: <Name>] tag or `character` field in payload
+            tagged_name, cleaned_task = extract_character_tag_from_payload(payload)
+            if target_agent is None and tagged_name:
+                target_agent, target_room = find_agent_by_name(data, tagged_name)
+                if target_agent is not None and cleaned_task:
+                    task_text = cleaned_task
+
             if target_agent is None and agent_id:
                 target_agent, target_room = find_agent_with_room(data, agent_id)
 
+            # Priority 2: Fallback to .agents/dispatch.json
+            if target_agent is None:
+                target_agent, target_room = resolve_agent_from_dispatch_file(data, department)
+
+            # Priority 3: Department fallback
             if target_agent is None and department:
                 room = find_room(data, department)
                 if room and room.get("agents"):

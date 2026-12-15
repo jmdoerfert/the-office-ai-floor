@@ -1791,19 +1791,48 @@
             px(x + 10, y + 9, 2, 1, "#94a3b8");
             break;
 
-          case "pretzel":
-            // Stanley: Golden-brown soft pretzel with white salt dots
-            px(x + 3, y + 2, 8, 7, "#b45309");
-            px(x + 4, y + 3, 6, 5, "#d97706");
-            px(x + 5, y + 4, 1, 2, "#bd8752"); // left pretzel hole
-            px(x + 8, y + 4, 1, 2, "#bd8752"); // right pretzel hole
-            px(x + 6, y + 6, 2, 2, "#92400e"); // twisted knot
+          case "pretzel": {
+            // Stanley: Recognizable twisted heart-shaped soft pretzel with open loops & white salt dots
+            const crust = "#78350f";
+            const dough = "#d97706";
+            const hi = "#f59e0b";
+            // Top two rounded lobes (clear dip in center at x+6, x+7)
+            px(x + 2, y + 1, 3, 1, crust);
+            px(x + 9, y + 1, 3, 1, crust);
+            // Upper curve & loop arches
+            px(x + 1, y + 2, 1, 3, crust);
+            px(x + 2, y + 2, 3, 1, dough);
+            px(x + 5, y + 2, 1, 2, crust);
+            px(x + 8, y + 2, 1, 2, crust);
+            px(x + 9, y + 2, 3, 1, dough);
+            px(x + 12, y + 2, 1, 3, crust);
+            // Open left & right loops (wood shows through at x+3..4 and x+9..10 on y+3..4!)
+            px(x + 2, y + 3, 1, 2, dough);
+            px(x + 5, y + 3, 1, 1, dough);
+            px(x + 6, y + 3, 2, 2, crust); // central twisted knot
+            px(x + 8, y + 3, 1, 1, dough);
+            px(x + 11, y + 3, 1, 2, dough);
+            // Crossed twist arms curving down to heart point
+            px(x + 2, y + 5, 1, 2, crust);
+            px(x + 3, y + 5, 2, 1, dough);
+            px(x + 5, y + 4, 4, 2, hi);    // bright twisted center cross
+            px(x + 9, y + 5, 2, 1, dough);
+            px(x + 11, y + 5, 1, 2, crust);
+            // Lower tapered heart curve (open bottom-center hole at x+6..7, y+6!)
+            px(x + 3, y + 6, 2, 2, dough);
+            px(x + 5, y + 6, 1, 1, crust);
+            px(x + 8, y + 6, 1, 1, crust);
+            px(x + 9, y + 6, 2, 2, dough);
+            px(x + 4, y + 8, 6, 1, dough);
+            px(x + 5, y + 9, 4, 1, crust); // tapered bottom point
             // Crisp white salt dots
-            px(x + 4, y + 3, 1, 1, "#ffffff");
-            px(x + 7, y + 3, 1, 1, "#ffffff");
-            px(x + 9, y + 6, 1, 1, "#ffffff");
-            px(x + 5, y + 7, 1, 1, "#ffffff");
+            px(x + 3, y + 2, 1, 1, "#ffffff");
+            px(x + 10, y + 2, 1, 1, "#ffffff");
+            px(x + 6, y + 4, 1, 1, "#ffffff");
+            px(x + 4, y + 7, 1, 1, "#ffffff");
+            px(x + 9, y + 7, 1, 1, "#ffffff");
             break;
+          }
 
           case "cat":
             // Angela: Small pixel-art cat sitting on the right corner of her desk
