@@ -444,13 +444,46 @@ def load_or_create_data() -> dict:
         return load_data_locked()
 
 
-def append_live_event(data: dict, speaker: str, text: str) -> None:
+MAX_LIVE_EVENTS = 150
+
+
+def find_agent_with_room(data: dict, agent_id: str) -> tuple[dict | None, dict | None]:
+    for room in data.get("rooms", []):
+        for agent in room.get("agents", []):
+            if agent.get("id") == agent_id:
+                return agent, room
+    return None, None
+
+
+def append_live_event(
+    data: dict,
+    speaker: str,
+    text: str,
+    *,
+    character: str = "",
+    agent_id: str = "",
+    department: str = "",
+    status: str = "",
+    tool: str = "",
+    event: str = "",
+) -> None:
     events = data.setdefault("live_events", [])
     if not isinstance(events, list):
         events = []
         data["live_events"] = events
-    events.insert(0, {"time": utc_now_iso(), "speaker": speaker, "text": text})
-    del events[8:]
+    entry = {
+        "time": utc_now_iso(),
+        "speaker": speaker,
+        "character": character or speaker,
+        "agent_id": agent_id,
+        "department": department,
+        "status": status,
+        "tool": tool,
+        "event": event,
+        "text": text,
+    }
+    events.insert(0, entry)
+    del events[MAX_LIVE_EVENTS:]
 
 
 def bump_revision(data: dict) -> str:
@@ -461,11 +494,8 @@ def bump_revision(data: dict) -> str:
 
 
 def find_agent(data: dict, agent_id: str) -> dict | None:
-    for room in data.get("rooms", []):
-        for agent in room.get("agents", []):
-            if agent.get("id") == agent_id:
-                return agent
-    return None
+    agent, _ = find_agent_with_room(data, agent_id)
+    return agent
 
 
 def find_room(data: dict, room_id: str) -> dict | None:
@@ -478,14 +508,25 @@ def find_room(data: dict, room_id: str) -> dict | None:
 def update_agent_status(agent_id: str, new_status: str) -> tuple[dict | None, str | None, int]:
     with DATA_LOCK:
         data = load_data_locked()
-        agent = find_agent(data, agent_id)
+        agent, room = find_agent_with_room(data, agent_id)
         if agent is None:
             return None, None, int(data.get("revision", 0))
 
         prev = agent.get("status", "IDLE")
         agent["status"] = new_status
         updated_at = bump_revision(data)
-        append_live_event(data, agent.get("name", agent_id).split()[0], f"{prev} -> {new_status}")
+        full_name = agent.get("name", agent_id)
+        append_live_event(
+            data,
+            full_name.split()[0],
+            f"Manual status override: {prev} -> {new_status}",
+            character=full_name,
+            agent_id=agent_id,
+            department=room.get("name", "") if room else "",
+            status=new_status,
+            tool="manual_override",
+            event="StatusOverride",
+        )
         save_data_locked(data)
         return dict(agent), updated_at, int(data["revision"])
 
@@ -505,7 +546,7 @@ def process_hook_event(payload: dict) -> dict:
         michael_action = str(payload.get("michael_action") or "").strip()
         michael_quote = str(payload.get("michael_quote") or "").strip()
 
-        michael = find_agent(data, "agt-michael")
+        michael, michael_room = find_agent_with_room(data, "agt-michael")
         affected_agents: list[dict] = []
 
         if event_name == "SessionStart":
@@ -521,7 +562,17 @@ def process_hook_event(payload: dict) -> dict:
                 "event_label": "SessionStart · live",
                 "updated_at": now,
             }
-            append_live_event(data, "Antigravity", task_text or "Session started")
+            append_live_event(
+                data,
+                "Michael",
+                task_text or "Session started",
+                character="Michael Scott",
+                agent_id="agt-michael",
+                department=michael_room.get("name", "Manager") if michael_room else "Manager",
+                status="WORKING",
+                tool="session_start",
+                event="SessionStart",
+            )
 
         elif event_name == "Stop":
             ACTIVE_TOOL_CALLS.clear()
@@ -538,17 +589,28 @@ def process_hook_event(payload: dict) -> dict:
                 "event_label": "Stop · Turn complete",
                 "updated_at": now,
             }
-            append_live_event(data, "Antigravity", task_text or "Turn finished — agents DONE")
+            append_live_event(
+                data,
+                "Michael",
+                task_text or "Turn finished — active agents marked DONE",
+                character="Michael Scott",
+                agent_id="agt-michael",
+                department="Manager",
+                status="DONE",
+                tool="turn_stop",
+                event="Stop",
+            )
 
         else:
             # PreToolUse / PostToolUse or generic live update
             target_agent = None
+            target_room = None
             if event_name == "PostToolUse" and tool_call_id and tool_call_id in ACTIVE_TOOL_CALLS:
                 mapped_id = ACTIVE_TOOL_CALLS.pop(tool_call_id)
-                target_agent = find_agent(data, mapped_id)
+                target_agent, target_room = find_agent_with_room(data, mapped_id)
 
             if target_agent is None and agent_id:
-                target_agent = find_agent(data, agent_id)
+                target_agent, target_room = find_agent_with_room(data, agent_id)
 
             if target_agent is None and department:
                 room = find_room(data, department)
@@ -557,9 +619,12 @@ def process_hook_event(payload: dict) -> dict:
                     idx = DEPT_ROTATION.get(department, 0) % len(agents_in_room)
                     DEPT_ROTATION[department] = idx + 1
                     target_agent = agents_in_room[idx]
+                    target_room = room
 
             if target_agent is None:
-                target_agent = find_agent(data, "agt-creed") or michael
+                target_agent, target_room = find_agent_with_room(data, "agt-creed")
+                if target_agent is None:
+                    target_agent, target_room = michael, michael_room
 
             if raw_status in VALID_STATUSES:
                 next_status = raw_status
@@ -584,7 +649,9 @@ def process_hook_event(payload: dict) -> dict:
                     if task_text:
                         michael["task"] = f"Live: {task_text}"
 
-                first_name = target_agent.get("name", "Agent").split()[0]
+                full_name = target_agent.get("name", "Agent")
+                first_name = full_name.split()[0]
+                dept_name = target_room.get("name", "") if target_room else ""
                 default_action = (
                     "shock"
                     if target_agent.get("id") == "agt-toby"
@@ -604,7 +671,13 @@ def process_hook_event(payload: dict) -> dict:
                 append_live_event(
                     data,
                     first_name,
-                    f"{next_status}: {task_text}" if task_text else f"{event_name} ({tool_name})",
+                    task_text if task_text else f"{event_name} ({tool_name})",
+                    character=full_name,
+                    agent_id=target_agent.get("id", ""),
+                    department=dept_name,
+                    status=next_status,
+                    tool=tool_name,
+                    event=event_name,
                 )
 
         updated_at = bump_revision(data)

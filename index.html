@@ -6,15 +6,15 @@
   <title>The Office — Dunder Mifflin Scranton 16-Bit Floor</title>
   <style>
     :root {
-      --bg-page: #d7ccb8;
-      --bg-bar: #ede4d3;
-      --bg-cream: #f8f3e8;
+      --bg-page: #cfc3ad;
+      --bg-bar: #efe6d5;
+      --bg-cream: #faf5ea;
       --wood-dark: #4b382a;
       --wood-mid: #7a5c42;
       --wood-light: #a68464;
-      --ink: #2a211b;
-      --ink-dim: #66584a;
-      --border-soft: #b9aa92;
+      --ink: #241c17;
+      --ink-dim: #5d4f42;
+      --border-soft: #baa98f;
 
       --working: #0e7490;
       --working-bg: #d9f4fa;
@@ -34,31 +34,35 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
       background-color: var(--bg-page);
       color: var(--ink);
       font-family: var(--font-mono);
     }
 
+    /* Full-viewport 100vh 3-row flex layout — zero dead space below */
     body {
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      background-image: radial-gradient(circle at 50% 0%, #e6dcc8 0%, #cfc2ab 100%);
+      background-image: radial-gradient(circle at 50% 25%, #dfd5c0 0%, #c6b89f 100%);
     }
 
-    /* ---------------- COMPACT WARM OFFICE TOOLBAR ---------------- */
+    /* ---------------- PINNED COMPACT TOP BAR ---------------- */
     .topbar {
-      position: sticky;
-      top: 0;
+      flex: 0 0 auto;
       z-index: 40;
       background: var(--bg-bar);
       border-bottom: 3px solid var(--wood-dark);
-      box-shadow: 0 2px 0 rgba(75, 56, 42, 0.2);
-      padding: 6px 10px;
+      box-shadow: 0 2px 0 rgba(75, 56, 42, 0.18);
+      padding: 7px 10px;
     }
 
     .topbar-inner {
-      max-width: 720px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -75,11 +79,11 @@
     }
 
     .brand-plaque {
-      background: #1e3a5f;
-      color: #f8f3e8;
+      background: #1d3557;
+      color: #faf5ea;
       border: 2px solid var(--wood-dark);
-      padding: 2px 6px;
-      font-size: 11px;
+      padding: 3px 7px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -90,10 +94,10 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 2px 5px;
+      padding: 2px 6px;
       border: 2px solid var(--done);
       background: var(--done-bg);
       color: var(--done);
@@ -101,8 +105,8 @@
     }
 
     .live-pill .led {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       background: var(--done);
     }
 
@@ -129,9 +133,9 @@
       position: relative;
       display: flex;
       align-items: center;
-      flex: 1 1 110px;
-      max-width: 175px;
-      min-width: 96px;
+      flex: 1 1 115px;
+      max-width: 190px;
+      min-width: 94px;
     }
 
     .search-input {
@@ -139,18 +143,18 @@
       background: var(--bg-cream);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 18px 3px 7px;
+      font-size: 12px;
+      padding: 3px 20px 3px 7px;
       border: 2px solid var(--wood-mid);
       outline: none;
     }
 
     .search-input::placeholder {
-      color: #8c7d6b;
+      color: #827362;
     }
 
     .search-input:focus {
-      border-color: #1e3a5f;
+      border-color: #1d3557;
       background: #ffffff;
     }
 
@@ -161,7 +165,7 @@
       border: none;
       color: var(--ink-dim);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       padding: 0 3px;
@@ -187,9 +191,9 @@
       border: 1px solid transparent;
       color: var(--ink-dim);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 5px;
+      padding: 2px 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -203,8 +207,8 @@
     }
 
     .filter-btn .dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       display: inline-block;
     }
     .filter-btn[data-filter="WORKING"] .dot { background: #0891b2; }
@@ -213,37 +217,28 @@
 
     .filter-btn.active {
       background: var(--wood-dark);
-      color: #f8f3e8;
+      color: #faf5ea;
     }
-    .filter-btn.active[data-filter="WORKING"] {
-      background: var(--working);
-      color: #fff;
-    }
-    .filter-btn.active[data-filter="DONE"] {
-      background: var(--done);
-      color: #fff;
-    }
-    .filter-btn.active[data-filter="IDLE"] {
-      background: var(--idle);
-      color: #fff;
-    }
+    .filter-btn.active[data-filter="WORKING"] { background: var(--working); color: #fff; }
+    .filter-btn.active[data-filter="DONE"] { background: var(--done); color: #fff; }
+    .filter-btn.active[data-filter="IDLE"] { background: var(--idle); color: #fff; }
 
     .pause-btn {
       appearance: none;
       background: var(--wood-dark);
-      color: #f8f3e8;
+      color: #faf5ea;
       border: 2px solid var(--wood-dark);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 3px 7px;
+      padding: 3px 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      min-width: 72px;
+      min-width: 78px;
       justify-content: center;
     }
 
@@ -257,27 +252,41 @@
       color: #fffbeb;
     }
 
-    /* ---------------- UNIFIED 16-BIT CANVAS STAGE ---------------- */
-    .stage-wrap {
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 8px 10px 8px;
-      flex: 1;
+    /* ---------------- SCROLLABLE MAIN CANVAS STAGE (FILLS REMAINING HEIGHT) ---------------- */
+    .stage-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: flex-start;
+      scrollbar-width: thin;
+      scrollbar-color: var(--wood-mid) #dfd6c3;
+    }
+
+    .canvas-shell {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      justify-content: center;
+      margin: auto 0;
+    }
+
+    .canvas-shell.is-narrow {
+      max-width: 470px;
+      margin: 0;
     }
 
     .canvas-frame {
       width: 100%;
-      max-width: 640px;
       border: 3px solid var(--wood-dark);
-      box-shadow: 0 4px 0 rgba(75, 56, 42, 0.35);
-      background: #c8bda8;
-      position: relative;
+      box-shadow: 0 4px 0 rgba(75, 56, 42, 0.3);
+      background: #cbc0ab;
       line-height: 0;
+      position: relative;
     }
 
     #officeCanvas {
@@ -290,7 +299,161 @@
       user-select: none;
     }
 
-    /* Floating Retro Tooltip on Hover */
+    /* ---------------- PINNED SLIM BOTTOM BAR ---------------- */
+    .bottom-bar {
+      flex: 0 0 auto;
+      background: var(--bg-bar);
+      border-top: 3px solid var(--wood-dark);
+      padding: 6px 10px;
+      z-index: 35;
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 6px 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .bottom-inner {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+
+    .boss-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-right: 2px solid var(--border-soft);
+      padding-right: 10px;
+      min-width: 0;
+    }
+
+    @media (max-width: 560px) {
+      .boss-strip {
+        border-right: none;
+        border-bottom: 2px solid var(--border-soft);
+        padding-right: 0;
+        padding-bottom: 5px;
+      }
+    }
+
+    .boss-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .boss-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--boss);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .boss-emotes {
+      display: inline-flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .emote-btn {
+      appearance: none;
+      background: var(--bg-cream);
+      border: 1px solid var(--wood-mid);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 5px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .emote-btn:hover {
+      background: #fffbeb;
+      border-color: var(--boss);
+    }
+
+    .boss-quote {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wire-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .wire-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #1d3557;
+      text-transform: uppercase;
+    }
+
+    .logs-hint-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--working);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .logs-hint-btn:hover {
+      color: #1d3557;
+    }
+
+    .wire-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    .wire-list li {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .wire-list li strong {
+      color: var(--ink);
+    }
+
+    /* ---------------- FLOATING HOVER TOOLTIP ---------------- */
     .desk-tooltip {
       position: fixed;
       z-index: 80;
@@ -299,9 +462,9 @@
       color: var(--ink);
       border: 2px solid var(--wood-dark);
       box-shadow: 3px 3px 0 rgba(42, 33, 27, 0.35);
-      padding: 6px 8px;
-      max-width: 240px;
-      font-size: 10px;
+      padding: 7px 9px;
+      max-width: 265px;
+      font-size: 11px;
       line-height: 1.35;
       display: none;
     }
@@ -320,20 +483,20 @@
 
     .tt-name {
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink);
     }
 
     .tt-role {
-      font-size: 9px;
+      font-size: 10px;
       color: var(--ink-dim);
       margin-bottom: 4px;
     }
 
     .tt-badge {
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border: 1px solid;
       text-transform: uppercase;
       flex-shrink: 0;
@@ -341,148 +504,220 @@
     .tt-badge.st-WORKING { color: var(--working); background: var(--working-bg); border-color: var(--working); }
     .tt-badge.st-DONE { color: var(--done); background: var(--done-bg); border-color: var(--done); }
     .tt-badge.st-IDLE { color: var(--idle); background: var(--idle-bg); border-color: var(--idle); }
+    .tt-badge.st-LOGS { color: #1d3557; background: #dbeafe; border-color: #1d3557; }
 
     .tt-task {
       color: #1e293b;
       font-weight: 700;
       background: #efe7d6;
-      border-left: 2px solid var(--wood-mid);
-      padding: 3px 5px;
+      border-left: 3px solid var(--wood-mid);
+      padding: 4px 6px;
       margin-bottom: 4px;
       word-break: break-word;
     }
 
     .tt-hint {
-      font-size: 9px;
+      font-size: 10px;
       color: var(--ink-dim);
     }
 
-    /* ---------------- COMPACT BOTTOM WIRE & BOSS STRIP ---------------- */
-    .bottom-strip {
+    /* ---------------- RETRO ACTIVITY LOG MODAL ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(36, 28, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .log-modal {
       width: 100%;
-      max-width: 640px;
-      background: var(--bg-bar);
-      border: 2px solid var(--wood-dark);
-      padding: 6px 8px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 8px;
-      font-size: 10px;
-    }
-
-    @media (max-width: 500px) {
-      .bottom-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .boss-bar {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
-      border-right: 2px solid var(--border-soft);
-      padding-right: 8px;
-      min-width: 0;
-    }
-
-    @media (max-width: 500px) {
-      .boss-bar {
-        border-right: none;
-        border-bottom: 2px solid var(--border-soft);
-        padding-right: 0;
-        padding-bottom: 6px;
-      }
-    }
-
-    .boss-bar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .boss-label {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--boss);
-      text-transform: uppercase;
-    }
-
-    .boss-emotes {
-      display: inline-flex;
-      gap: 3px;
-    }
-
-    .emote-btn {
-      appearance: none;
+      max-width: 680px;
+      max-height: 84vh;
       background: var(--bg-cream);
-      border: 1px solid var(--wood-mid);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 5px;
-      cursor: pointer;
-    }
-
-    .emote-btn:hover {
-      background: #fffbeb;
-      border-color: var(--boss);
-    }
-
-    .boss-quote {
-      font-size: 10px;
-      line-height: 1.3;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wire-panel {
+      border: 3px solid var(--wood-dark);
+      box-shadow: 6px 6px 0 rgba(36, 28, 23, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 0;
+      overflow: hidden;
     }
 
-    .wire-head {
+    .log-modal-header {
+      background: #1d3557;
+      color: #faf5ea;
+      border-bottom: 3px solid var(--wood-dark);
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 9px;
+      gap: 8px;
+    }
+
+    .log-modal-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #1e3a5f;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .wire-sync {
-      color: var(--ink-dim);
-      font-weight: 700;
+    .log-modal-count {
+      font-size: 10px;
+      background: #0f233d;
+      border: 1px solid #60a5fa;
+      color: #bfdbfe;
+      padding: 2px 6px;
     }
 
-    .wire-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .modal-close-btn {
+      appearance: none;
+      background: #faf5ea;
+      color: var(--ink);
+      border: 2px solid var(--wood-dark);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      cursor: pointer;
+      line-height: 1.1;
+    }
+
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .log-modal-toolbar {
+      background: var(--bg-bar);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 8px 12px;
       display: flex;
-      flex-direction: column;
-      gap: 1px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .log-filter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .log-char-select {
+      background: var(--bg-cream);
+      color: var(--ink);
+      border: 2px solid var(--wood-mid);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      outline: none;
+    }
+
+    .log-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px 12px 12px;
+      background: var(--bg-cream);
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .log-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      border-bottom: 2px solid var(--wood-mid);
+      padding: 5px 6px;
+      position: sticky;
+      top: 0;
+      background: var(--bg-cream);
+    }
+
+    .log-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #dfd5c2;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    .log-table tr:hover td {
+      background: #f2ead9;
+    }
+
+    .log-ts {
+      color: var(--ink-dim);
+      white-space: nowrap;
+      font-size: 10px;
+    }
+
+    .log-char-name {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .log-dept {
+      display: block;
       font-size: 9px;
       color: var(--ink-dim);
     }
 
-    .wire-list li {
+    .log-status-pill {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border: 1px solid;
+      text-transform: uppercase;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .log-status-pill.st-WORKING { color: var(--working); background: var(--working-bg); border-color: var(--working); }
+    .log-status-pill.st-DONE { color: var(--done); background: var(--done-bg); border-color: var(--done); }
+    .log-status-pill.st-IDLE { color: var(--idle); background: var(--idle-bg); border-color: var(--idle); }
+    .log-status-pill.st-EVENT { color: #1d3557; background: #dbeafe; border-color: #1d3557; }
+
+    .log-action {
+      color: var(--ink);
+      word-break: break-word;
     }
 
-    .wire-list li strong {
-      color: var(--ink);
+    .log-tool-tag {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 9px;
+      color: #475569;
+      background: #e7decb;
+      border: 1px solid #c9bba1;
+      padding: 0 4px;
+    }
+
+    .log-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--ink-dim);
+      font-size: 12px;
     }
   </style>
 </head>
@@ -518,14 +753,18 @@
     </div>
   </header>
 
-  <main class="stage-wrap">
-    <div class="canvas-frame">
-      <canvas id="officeCanvas" width="320" height="372" aria-label="16-bit pixel-art interior of Dunder Mifflin Scranton office floor"></canvas>
+  <main class="stage-scroll" id="stageScroll">
+    <div class="canvas-shell" id="canvasShell">
+      <div class="canvas-frame">
+        <canvas id="officeCanvas" width="352" height="412" aria-label="16-bit pixel-art interior of Dunder Mifflin Scranton office floor"></canvas>
+      </div>
     </div>
+  </main>
 
-    <section class="bottom-strip" aria-label="Michael Scott Boss Feed and Live Hook Wire">
-      <div class="boss-bar">
-        <div class="boss-bar-top">
+  <footer class="bottom-bar" aria-label="Michael Scott Status and Live Hook Wire">
+    <div class="bottom-inner">
+      <div class="boss-strip">
+        <div class="boss-strip-top">
           <span class="boss-label" id="bossEventLabel">Michael (You) · Live Sync</span>
           <div class="boss-emotes">
             <button type="button" class="emote-btn" data-boss-emote="coffee" title="Sip World's Best Boss mug">&#9749;</button>
@@ -536,26 +775,67 @@
         <div class="boss-quote" id="bossQuoteText">&ldquo;Dunder Mifflin Scranton online — synced to Antigravity hooks!&rdquo;</div>
       </div>
 
-      <div class="wire-panel">
+      <div class="wire-strip">
         <div class="wire-head">
-          <span>Live Hook Wire</span>
-          <span class="wire-sync" id="syncState">HOOKS 1.5s</span>
+          <span>Live Hook Wire <span id="syncState" style="font-weight:700;color:#5d4f42;">· 1.5s</span></span>
+          <button type="button" class="logs-hint-btn" id="openLogsHintBtn" title="Click Reception TV or here for full activity logs">Click Reception TV for full logs</button>
         </div>
         <ul class="wire-list" id="wireList">
           <li><strong>Michael:</strong> Waiting for Antigravity hooks...</li>
         </ul>
       </div>
-    </section>
-  </main>
+    </div>
+  </footer>
 
   <div id="deskTooltip" class="desk-tooltip" role="tooltip"></div>
+
+  <!-- RETRO OFFICE ACTIVITY LOG MODAL -->
+  <div id="logsModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logsModalTitle">
+    <div class="log-modal">
+      <div class="log-modal-header">
+        <div class="log-modal-title" id="logsModalTitle">
+          <span>Office Activity Logs</span>
+          <span class="log-modal-count" id="logsModalCount">0 events</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeLogsBtn" aria-label="Close Activity Logs (Esc)">&times;</button>
+      </div>
+
+      <div class="log-modal-toolbar">
+        <label class="log-filter-label">
+          Filter Character:
+          <select id="logCharFilter" class="log-char-select">
+            <option value="ALL">All Characters</option>
+          </select>
+        </label>
+        <span style="color:#5d4f42;">Live session history · Press <strong>Esc</strong> to close</span>
+      </div>
+
+      <div class="log-modal-body">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Character</th>
+              <th>Status</th>
+              <th>Task / Tool Action</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
       "use strict";
 
-      const CANVAS_W = 320;
-      const CANVAS_H = 372;
+      const WIDE_W = 352;
+      const WIDE_H = 412;
+      const NARROW_W = 186;
+      const NARROW_H = 742;
+      const NARROW_BREAKPOINT = 600;
+
       const POLL_MS = 1500;
       const CYCLE_ORDER = {
         WORKING: "DONE",
@@ -582,49 +862,50 @@
         "agt-kelly": { WORKING: "Kelly's typing 200 WPM!", DONE: "First of all, she's DONE!", IDLE: "Kelly's reading gossip." }
       };
 
-      /* ---------------- CRISP 3x5 PIXEL BITMAP FONT ---------------- */
-      const FONT_3X5 = {
-        A: ["010", "101", "111", "101", "101"],
-        B: ["110", "101", "110", "101", "110"],
-        C: ["011", "100", "100", "100", "011"],
-        D: ["110", "101", "101", "101", "110"],
-        E: ["111", "100", "110", "100", "111"],
-        F: ["111", "100", "110", "100", "100"],
-        G: ["011", "100", "101", "101", "011"],
-        H: ["101", "101", "111", "101", "101"],
-        I: ["111", "010", "010", "010", "111"],
-        J: ["001", "001", "001", "101", "010"],
-        K: ["101", "101", "110", "101", "101"],
-        L: ["100", "100", "100", "100", "111"],
-        M: ["101", "111", "111", "101", "101"],
-        N: ["110", "101", "101", "101", "101"],
-        O: ["010", "101", "101", "101", "010"],
-        P: ["110", "101", "110", "100", "100"],
-        Q: ["010", "101", "101", "011", "001"],
-        R: ["110", "101", "110", "101", "101"],
-        S: ["011", "100", "010", "001", "110"],
-        T: ["111", "010", "010", "010", "010"],
-        U: ["101", "101", "101", "101", "111"],
-        V: ["101", "101", "101", "101", "010"],
-        W: ["101", "101", "111", "111", "101"],
-        X: ["101", "101", "010", "101", "101"],
-        Y: ["101", "101", "010", "010", "010"],
-        Z: ["111", "001", "010", "100", "111"],
-        "0": ["111", "101", "101", "101", "111"],
-        "1": ["010", "110", "010", "010", "111"],
-        "2": ["110", "001", "010", "100", "111"],
-        "3": ["110", "001", "010", "001", "110"],
-        "4": ["101", "101", "111", "001", "001"],
-        "5": ["111", "100", "110", "001", "110"],
-        "6": ["011", "100", "111", "101", "111"],
-        "7": ["111", "001", "010", "010", "010"],
-        "8": ["111", "101", "111", "101", "111"],
-        "9": ["111", "101", "111", "001", "110"],
-        "&": ["010", "101", "010", "101", "011"],
-        ".": ["000", "000", "000", "000", "010"],
-        "-": ["000", "000", "111", "000", "000"],
-        "!": ["010", "010", "010", "000", "010"],
-        " ": ["000", "000", "000", "000", "000"]
+      /* ---------------- CRISP 5x7 PIXEL BITMAP FONT ---------------- */
+      const FONT_5X7 = {
+        A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+        B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+        C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+        D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+        E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+        F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+        G: ["01110", "10001", "10000", "10111", "10001", "10001", "01110"],
+        H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+        I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+        J: ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+        K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+        L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+        M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+        N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+        O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+        P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+        Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+        R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+        S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+        T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+        U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+        V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+        W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+        X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+        Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+        Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+        "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+        "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+        "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+        "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+        "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+        "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+        "6": ["01110", "10000", "11110", "10001", "10001", "10001", "01110"],
+        "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+        "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+        "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+        "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
+        ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
+        "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+        "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"],
+        ":": ["00000", "00100", "00100", "00000", "00100", "00100", "00000"],
+        " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]
       };
 
       const canvas = document.getElementById("officeCanvas");
@@ -632,6 +913,8 @@
       ctx.imageSmoothingEnabled = false;
 
       const els = {
+        stageScroll: document.getElementById("stageScroll"),
+        canvasShell: document.getElementById("canvasShell"),
         searchInput: document.getElementById("searchInput"),
         searchClear: document.getElementById("searchClear"),
         filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
@@ -647,10 +930,19 @@
         bossQuoteText: document.getElementById("bossQuoteText"),
         wireList: document.getElementById("wireList"),
         syncState: document.getElementById("syncState"),
-        tooltip: document.getElementById("deskTooltip")
+        tooltip: document.getElementById("deskTooltip"),
+        openLogsHintBtn: document.getElementById("openLogsHintBtn"),
+        logsModalBackdrop: document.getElementById("logsModalBackdrop"),
+        closeLogsBtn: document.getElementById("closeLogsBtn"),
+        logsModalCount: document.getElementById("logsModalCount"),
+        logCharFilter: document.getElementById("logCharFilter"),
+        logsTableBody: document.getElementById("logsTableBody")
       };
 
       const state = {
+        layoutMode: "wide", // "wide" (>=600px) | "narrow" (<600px)
+        canvasW: WIDE_W,
+        canvasH: WIDE_H,
         rooms: [],
         revision: -1,
         search: "",
@@ -658,7 +950,7 @@
         paused: false,
         inFlightIds: new Set(),
         flashUntil: new Map(),
-        hoveredAgentId: null,
+        hoveredHit: null,
         pointerClientX: 0,
         pointerClientY: 0,
         hitBoxes: [],
@@ -666,11 +958,13 @@
         lastFrameTime: 0,
         bossAction: "manage",
         bossQuote: "Dunder Mifflin Scranton online — synced to Antigravity hooks!",
-        bossEventLabel: "Michael (You) · Live Sync",
+        bossEventLabel: "Live Sync",
         bossResetTimer: null,
         idleTimer: null,
         lastLocalOverrideAt: 0,
-        liveEvents: []
+        liveEvents: [],
+        logsModalOpen: false,
+        logFilterChar: "ALL"
       };
 
       /* ---------------- PIXEL DRAWING HELPERS ---------------- */
@@ -681,7 +975,7 @@
 
       function pixelTextWidth(str) {
         if (!str) return 0;
-        return str.length * 4 - 1;
+        return str.length * 6 - 1;
       }
 
       function drawPixelText(text, x, y, color, align = "left") {
@@ -693,16 +987,16 @@
 
         ctx.fillStyle = color;
         for (let i = 0; i < up.length; i++) {
-          const glyph = FONT_3X5[up[i]] || FONT_3X5[" "];
-          for (let row = 0; row < 5; row++) {
+          const glyph = FONT_5X7[up[i]] || FONT_5X7[" "];
+          for (let row = 0; row < 7; row++) {
             const line = glyph[row];
-            for (let col = 0; col < 3; col++) {
+            for (let col = 0; col < 5; col++) {
               if (line[col] === "1") {
                 ctx.fillRect(cx + col, Math.floor(y) + row, 1, 1);
               }
             }
           }
-          cx += 4;
+          cx += 6;
         }
       }
 
@@ -713,6 +1007,37 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function formatEventTime(iso) {
+        if (!iso) return "--:--:--";
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return String(iso).slice(11, 19) || "--:--:--";
+          return d.toTimeString().slice(0, 8);
+        } catch {
+          return "--:--:--";
+        }
+      }
+
+      /* ---------------- RESPONSIVE REFLOW (WIDE vs NARROW) ---------------- */
+      function applyResponsiveMode(containerWidth) {
+        const nextMode = containerWidth < NARROW_BREAKPOINT ? "narrow" : "wide";
+        const nextW = nextMode === "narrow" ? NARROW_W : WIDE_W;
+        const nextH = nextMode === "narrow" ? NARROW_H : WIDE_H;
+
+        if (state.layoutMode !== nextMode || canvas.width !== nextW || canvas.height !== nextH) {
+          state.layoutMode = nextMode;
+          state.canvasW = nextW;
+          state.canvasH = nextH;
+          canvas.width = nextW;
+          canvas.height = nextH;
+          ctx.imageSmoothingEnabled = false;
+          els.canvasShell.classList.toggle("is-narrow", nextMode === "narrow");
+          state.hoveredHit = null;
+          updateTooltip(null, 0, 0);
+          renderScene();
+        }
       }
 
       /* ---------------- DATA HELPERS ---------------- */
@@ -767,23 +1092,39 @@
         els.bossEventLabel.textContent = `Michael (You) · ${state.bossEventLabel}`;
         els.bossQuoteText.textContent = `“${state.bossQuote}”`;
 
-        const wireItems = state.liveEvents.slice(0, 3);
+        // Slim bottom bar shows latest 2 live hook lines
+        const wireItems = state.liveEvents.slice(0, 2);
         if (!wireItems.length) {
           els.wireList.innerHTML = `<li><strong>Michael:</strong> Waiting for live Antigravity hooks...</li>`;
         } else {
           els.wireList.innerHTML = wireItems
             .map((ev) => {
-              const spk = escapeHtml(ev.speaker || "Floor");
+              const spk = escapeHtml(ev.speaker || ev.character || "Floor");
               const txt = escapeHtml(ev.text || "");
-              return `<li title="${spk}: ${txt}"><strong>${spk}:</strong> ${txt}</li>`;
+              const st = ev.status ? `[${escapeHtml(ev.status)}] ` : "";
+              return `<li title="${spk}: ${st}${txt}"><strong>${spk}:</strong> ${st}${txt}</li>`;
             })
             .join("");
         }
+
+        if (state.logsModalOpen) {
+          renderLogsModal();
+        }
       }
 
-      function pushLocalWire(speaker, text) {
-        state.liveEvents.unshift({ speaker, text });
-        if (state.liveEvents.length > 8) state.liveEvents.length = 8;
+      function pushLocalEvent(speaker, text, extra = {}) {
+        state.liveEvents.unshift({
+          time: new Date().toISOString(),
+          speaker,
+          character: extra.character || speaker,
+          agent_id: extra.agent_id || "",
+          department: extra.department || "",
+          status: extra.status || "",
+          tool: extra.tool || "",
+          event: extra.event || "Local",
+          text
+        });
+        if (state.liveEvents.length > 150) state.liveEvents.length = 150;
         updateCountersAndBars();
       }
 
@@ -819,14 +1160,94 @@
         }
       }
 
-      /* ---------------- 16-BIT SCRANTON OFFICE ARCHITECTURE ---------------- */
+      /* ---------------- ACTIVITY LOG MODAL ---------------- */
+      function canonicalCharacterName(ev) {
+        const raw = (ev.character || ev.speaker || "").trim();
+        if (!raw) return "System";
+        const agents = getAllAgents();
+        const exact = agents.find((a) => a.name.toLowerCase() === raw.toLowerCase());
+        if (exact) return exact.name;
+        const byFirst = agents.find((a) => a.name.split(" ")[0].toLowerCase() === raw.toLowerCase());
+        if (byFirst) return byFirst.name;
+        return raw;
+      }
+
+      function populateLogCharacterDropdown() {
+        const current = state.logFilterChar;
+        const names = new Set();
+        for (const ag of getAllAgents()) {
+          if (ag.name) names.add(ag.name);
+        }
+        for (const ev of state.liveEvents) {
+          const canon = canonicalCharacterName(ev);
+          if (canon) names.add(canon);
+        }
+        const sorted = Array.from(names).sort((a, b) => a.localeCompare(b));
+        els.logCharFilter.innerHTML =
+          `<option value="ALL">All Characters</option>` +
+          sorted.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        els.logCharFilter.value = sorted.includes(current) ? current : "ALL";
+        state.logFilterChar = els.logCharFilter.value;
+      }
+
+      function renderLogsModal() {
+        const filter = state.logFilterChar;
+        const filtered = state.liveEvents.filter((ev) => {
+          if (filter === "ALL") return true;
+          return canonicalCharacterName(ev) === filter;
+        });
+
+        els.logsModalCount.textContent = `${filtered.length} event${filtered.length === 1 ? "" : "s"}`;
+
+        if (!filtered.length) {
+          els.logsTableBody.innerHTML = `<tr><td colspan="4" class="log-empty">No activity events recorded for this filter yet.</td></tr>`;
+          return;
+        }
+
+        els.logsTableBody.innerHTML = filtered
+          .map((ev) => {
+            const ts = formatEventTime(ev.time);
+            const charName = canonicalCharacterName(ev);
+            const dept = ev.department || "";
+            const st = (ev.status || "").toUpperCase();
+            const pillClass = st === "WORKING" || st === "DONE" || st === "IDLE" ? `st-${st}` : "st-EVENT";
+            const pillLabel = st || ev.event || "INFO";
+            const toolTag = ev.tool ? `<span class="log-tool-tag">${escapeHtml(ev.tool)}</span>` : "";
+
+            return `
+              <tr>
+                <td class="log-ts">${escapeHtml(ts)}</td>
+                <td>
+                  <span class="log-char-name">${escapeHtml(charName)}</span>
+                  ${dept ? `<span class="log-dept">${escapeHtml(dept)}</span>` : ""}
+                </td>
+                <td><span class="log-status-pill ${pillClass}">${escapeHtml(pillLabel)}</span></td>
+                <td class="log-action">${escapeHtml(ev.text || "")}${toolTag}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function openLogsModal() {
+        state.logsModalOpen = true;
+        populateLogCharacterDropdown();
+        renderLogsModal();
+        els.logsModalBackdrop.classList.add("open");
+        updateTooltip(null, 0, 0);
+        els.closeLogsBtn.focus();
+      }
+
+      function closeLogsModal() {
+        state.logsModalOpen = false;
+        els.logsModalBackdrop.classList.remove("open");
+      }
+
+      /* ---------------- SHARED PIXEL PROPS & WALL ELEMENTS ---------------- */
       function drawWindow(x, y, w, h, tick) {
-        // Window wooden casing
         px(x - 1, y - 1, w + 2, h + 2, "#8c7458");
         px(x, y, w, h, "#9ed8f5");
-        // Sky gradient band
         px(x, y, w, Math.floor(h * 0.45), "#7ec4eb");
-        // Slow drifting Scranton cloud
         const cloudOffset = Math.floor((tick / 45) % (w + 10)) - 6;
         const cx = x + cloudOffset;
         if (cx + 8 > x && cx < x + w - 2) {
@@ -834,44 +1255,51 @@
           const drawW = Math.min(x + w - 1, cx + 9) - drawX;
           if (drawW > 0) px(drawX, y + 6, drawW, 2, "#f4f8fc");
         }
-        // Distant Scranton brick buildings & trees
         px(x + 2, y + h - 11, 12, 11, "#9c7063");
         px(x + 4, y + h - 9, 2, 2, "#dcebf5");
         px(x + 8, y + h - 9, 2, 2, "#dcebf5");
-        px(x + 4, y + h - 5, 2, 2, "#dcebf5");
         px(x + 17, y + h - 14, 14, 14, "#838f9e");
         px(x + 19, y + h - 12, 2, 2, "#dcebf5");
         px(x + 24, y + h - 12, 2, 2, "#dcebf5");
-        px(x + 19, y + h - 8, 2, 2, "#dcebf5");
         if (w > 44) {
           px(x + 35, y + h - 9, 13, 9, "#a3836d");
           px(x + 37, y + h - 7, 2, 2, "#dcebf5");
           px(x + 42, y + h - 7, 2, 2, "#dcebf5");
         }
-        // Green Scranton treetops along bottom of window
         for (let tx = x + 1; tx < x + w - 3; tx += 7) {
           px(tx, y + h - 4, 6, 4, "#4f8c54");
           px(tx + 1, y + h - 6, 4, 2, "#6aad64");
         }
-        // Horizontal Venetian blinds (drawn partway down from top)
         for (let by = y + 1; by < y + 11; by += 2) {
           px(x, by, w, 1, "#efe8d8");
           px(x, by + 1, w, 1, "#c7bca6");
         }
-        // Window mullion & sill
         px(x + Math.floor(w / 2), y, 2, h, "#b8a991");
         px(x - 2, y + h, w + 4, 2, "#cbbba0");
         px(x - 2, y + h + 2, w + 4, 1, "#9c8b70");
       }
 
+      function drawWallClock(x, y) {
+        px(x, y, 16, 16, "#5c4a3a");
+        px(x + 1, y + 1, 14, 14, "#faf6ec");
+        px(x + 7, y + 2, 2, 1, "#4b382a");
+        px(x + 7, y + 13, 2, 1, "#4b382a");
+        px(x + 2, y + 7, 1, 2, "#4b382a");
+        px(x + 13, y + 7, 1, 2, "#4b382a");
+        const now = new Date();
+        const minAngle = (now.getMinutes() / 60) * Math.PI * 2 - Math.PI / 2;
+        const hrAngle = (((now.getHours() % 12) + now.getMinutes() / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+        px(x + 7, y + 7, 2, 2, "#2a211b");
+        px(x + 8 + Math.round(Math.cos(hrAngle) * 3), y + 8 + Math.round(Math.sin(hrAngle) * 3), 1, 1, "#2a211b");
+        px(x + 8 + Math.round(Math.cos(minAngle) * 4), y + 8 + Math.round(Math.sin(minAngle) * 4), 1, 1, "#b91c1c");
+        px(x + 8 + Math.round(Math.cos(minAngle) * 2), y + 8 + Math.round(Math.sin(minAngle) * 2), 1, 1, "#b91c1c");
+      }
+
       function drawPottedPlant(x, y, tall = false) {
-        // Carpet contact shadow
         px(x - 1, y + 11, 10, 3, "rgba(62, 50, 38, 0.28)");
-        // Terracotta pot
         px(x + 1, y + 6, 6, 6, "#b5603c");
         px(x, y + 5, 8, 2, "#cf744c");
         px(x + 1, y + 7, 6, 1, "#8c4427");
-        // Lush leafy pixels
         if (tall) {
           px(x + 3, y - 3, 2, 8, "#3e703f");
           px(x, y - 2, 8, 5, "#4d8f4b");
@@ -884,242 +1312,136 @@
         }
       }
 
-      function drawRoomBackground(tick) {
-        // 1. Continuous warm tan/oatmeal Scranton office carpet
-        px(0, 44, CANVAS_W, CANVAS_H - 44, "#cbc0ab");
-        // Subtle woven carpet grain texture (lived-in commercial office carpet, NOT wireframe grid)
-        ctx.fillStyle = "#c1b59e";
-        for (let cy = 48; cy < CANVAS_H - 6; cy += 4) {
-          for (let cx = 8 + ((cy / 4) % 2) * 3; cx < CANVAS_W - 8; cx += 6) {
-            ctx.fillRect(cx, cy, 2, 1);
-          }
-        }
-        ctx.fillStyle = "#d4cab6";
-        for (let cy = 50; cy < CANVAS_H - 6; cy += 6) {
-          for (let cx = 11; cx < CANVAS_W - 8; cx += 8) {
-            ctx.fillRect(cx, cy, 1, 1);
-          }
-        }
-
-        // Warm soft daylight pools cast onto carpet below the two windows
-        px(12, 48, 56, 18, "rgba(255, 249, 224, 0.22)");
-        px(266, 48, 44, 16, "rgba(255, 249, 224, 0.2)");
-
-        // 2. Back Drywall Wall along Top (y = 0 .. 45)
-        px(0, 0, CANVAS_W, 45, "#e5dbc7");
-        px(0, 0, CANVAS_W, 4, "#5c4632"); // ceiling trim
-        px(0, 4, CANVAS_W, 2, "#8c6e4f");
-        px(0, 32, CANVAS_W, 10, "#dad0ba"); // subtle dado lower shade
-        px(0, 42, CANVAS_W, 3, "#8a6b4d"); // warm oak baseboard
-        px(0, 45, CANVAS_W, 3, "rgba(62, 50, 38, 0.22)"); // wall drop shadow on carpet
-
-        // Windows on back wall
-        drawWindow(12, 8, 56, 26, tick);
-        drawWindow(266, 8, 44, 26, tick);
-
-        // Framed Certificate & Mini Shelf in Michael's office back wall
-        px(76, 11, 16, 13, "#6b4c32");
-        px(77, 12, 14, 11, "#faf4e6");
-        px(79, 14, 10, 1, "#2b4a70");
-        px(79, 16, 8, 1, "#8c7f6e");
-        px(79, 18, 6, 1, "#8c7f6e");
-        px(87, 19, 2, 2, "#c2410c"); // red wax seal
-
-        // Mini "WORLD'S BEST" photo frame on Michael's wall
-        px(98, 12, 15, 11, "#5c4632");
-        px(99, 13, 13, 9, "#a3c9e0");
-        px(99, 19, 13, 3, "#5d8c52");
-        px(103, 15, 5, 4, "#e6dcc7");
-
-        // Iconic "DUNDER MIFFLIN" Wall Plaque (center-top back wall)
-        px(136, 9, 76, 16, "#4a392a");
-        px(137, 10, 74, 14, "#1d3557");
-        px(138, 11, 72, 12, "#24436b");
-        // Brass mounting pins
-        px(139, 12, 1, 1, "#eab308");
-        px(208, 12, 1, 1, "#eab308");
-        px(139, 21, 1, 1, "#eab308");
-        px(208, 21, 1, 1, "#eab308");
-        drawPixelText("DUNDER MIFFLIN", 174, 14, "#f8f3e8", "center");
-
-        // Classic Office Wall Clock (real ticking hands!)
-        px(220, 9, 16, 16, "#5c4a3a");
-        px(221, 10, 14, 14, "#faf6ec");
-        px(227, 11, 2, 1, "#4b382a");
-        px(227, 22, 2, 1, "#4b382a");
-        px(222, 16, 1, 2, "#4b382a");
-        px(233, 16, 1, 2, "#4b382a");
-        const now = new Date();
-        const minAngle = (now.getMinutes() / 60) * Math.PI * 2 - Math.PI / 2;
-        const hrAngle = (((now.getHours() % 12) + now.getMinutes() / 60) / 12) * Math.PI * 2 - Math.PI / 2;
-        px(227, 16, 2, 2, "#2a211b");
-        px(228 + Math.round(Math.cos(hrAngle) * 3), 17 + Math.round(Math.sin(hrAngle) * 3), 1, 1, "#2a211b");
-        px(228 + Math.round(Math.cos(minAngle) * 4), 17 + Math.round(Math.sin(minAngle) * 4), 1, 1, "#b91c1c");
-        px(228 + Math.round(Math.cos(minAngle) * 2), 17 + Math.round(Math.sin(minAngle) * 2), 1, 1, "#b91c1c");
-
-        // Pam's Framed Watercolor of the Office Building!
-        px(242, 10, 18, 15, "#7c5c3f");
-        px(243, 11, 16, 13, "#f7f2e7");
-        px(244, 12, 14, 6, "#a4d4ec");
-        px(244, 18, 14, 5, "#87b575");
-        px(247, 14, 8, 6, "#d9ccb8");
-        px(248, 15, 2, 2, "#5b82a6");
-        px(252, 15, 2, 2, "#5b82a6");
-
-        // 3. Left, Right & Bottom Perimeter Interior Walls
-        px(0, 0, 6, CANVAS_H, "#6b543e");
-        px(4, 44, 2, CANVAS_H - 48, "#9c7e5d");
-        px(CANVAS_W - 6, 0, 6, CANVAS_H, "#6b543e");
-        px(CANVAS_W - 6, 44, 2, CANVAS_H - 48, "#9c7e5d");
-        px(0, CANVAS_H - 6, CANVAS_W, 6, "#5c4632");
-        px(6, CANVAS_H - 6, CANVAS_W - 12, 2, "#8c6e4f");
-
-        // 4. Michael's Executive Area Rug inside his Corner Office
-        px(12, 50, 112, 65, "#9c7f62");
-        px(14, 52, 108, 61, "#b89c7c");
-        px(16, 54, 104, 57, "#c4aa8b");
-
-        // 5. Common Scranton Office Props (Upper Right, directly on carpet!)
-        // Potted plants along the back wall
-        drawPottedPlant(8, 36, true);
-        drawPottedPlant(133, 37, false);
-
-        // Two Putty-Grey Metal Filing Cabinets
-        px(146, 40, 22, 23, "#8a857b");
-        px(147, 41, 20, 21, "#b2ada2");
-        px(148, 43, 8, 8, "#c7c2b8");
-        px(158, 43, 8, 8, "#c7c2b8");
-        px(148, 53, 8, 8, "#c7c2b8");
-        px(158, 53, 8, 8, "#c7c2b8");
-        // Drawer handles & white label tabs
-        px(150, 45, 4, 1, "#faf6ec");
-        px(160, 45, 4, 1, "#faf6ec");
-        px(150, 55, 4, 1, "#faf6ec");
-        px(160, 55, 4, 1, "#faf6ec");
-        px(151, 48, 2, 1, "#5c574f");
-        px(161, 48, 2, 1, "#5c574f");
-        px(151, 58, 2, 1, "#5c574f");
-        px(161, 58, 2, 1, "#5c574f");
-        px(146, 63, 22, 2, "rgba(62, 50, 38, 0.25)");
-
-        // Iconic Water Cooler (with animated occasional bubble!)
-        px(173, 50, 13, 14, "#d8d4ca");
-        px(174, 51, 11, 12, "#edeae2");
-        px(174, 51, 11, 3, "#b8b3a8");
-        px(176, 55, 2, 2, "#2563eb"); // cold tap
-        px(181, 55, 2, 2, "#dc2626"); // hot tap
-        px(176, 58, 7, 3, "#8a857b"); // drip tray
-        // 5-gallon cyan jug
-        px(175, 40, 9, 10, "#5ec4eb");
-        px(176, 41, 7, 8, "#88daf7");
-        px(176, 41, 2, 6, "#d0f2fc");
-        if (Math.floor(tick / 20) % 4 === 0) {
-          px(180, 44 - (Math.floor(tick / 5) % 3), 1, 1, "#ffffff");
-        }
-        px(173, 64, 13, 2, "rgba(62, 50, 38, 0.25)");
-
-        // Wooden Bookshelf packed with Dunder Mifflin paper binders
-        px(191, 38, 34, 25, "#6b4c32");
-        px(193, 40, 30, 6, "#4d3522");
-        px(193, 48, 30, 6, "#4d3522");
-        px(193, 56, 30, 5, "#4d3522");
-        const binderColors = ["#2b6cb0", "#c53030", "#2f855a", "#d69e2e", "#6b46c1", "#3182ce", "#dd6b20"];
-        for (let b = 0; b < 7; b++) {
-          px(194 + b * 4, 41, 3, 5, binderColors[b % binderColors.length]);
-          px(194 + b * 4, 49, 3, 5, binderColors[(b + 3) % binderColors.length]);
-        }
-        px(195, 57, 10, 4, "#f4efe2"); // ream of paper on bottom shelf
-        px(208, 57, 12, 4, "#d6b88d"); // archive box
-        px(191, 63, 34, 2, "rgba(62, 50, 38, 0.25)");
-
-        // Copier / Printer Station
-        px(230, 43, 36, 21, "#7b7870");
-        px(231, 44, 34, 19, "#ccc8be");
-        px(232, 44, 32, 4, "#e3dfd5");
-        px(235, 42, 20, 2, "#9c988e"); // document feeder lid
-        px(259, 46, 3, 2, Math.floor(tick / 15) % 2 === 0 ? "#16a34a" : "#86efac"); // green ready LED
-        px(234, 52, 28, 4, "#a6a298"); // paper tray 1
-        px(234, 57, 28, 4, "#a6a298"); // paper tray 2
-        px(266, 48, 5, 3, "#ffffff"); // printed output tray
-        px(230, 64, 36, 2, "rgba(62, 50, 38, 0.25)");
-
-        // Stacked Dunder Mifflin Cardboard Paper Boxes
-        px(276, 49, 17, 15, "#a67c52");
-        px(277, 50, 15, 13, "#cfa576");
-        px(277, 50, 15, 3, "#e3bc8d");
-        px(279, 55, 11, 4, "#1e3a5f"); // DM blue box label
-        px(294, 52, 16, 12, "#966d46");
-        px(295, 53, 14, 10, "#c49a6c");
-        px(295, 53, 14, 3, "#dbb386");
-        px(282, 42, 14, 8, "#b58b5e"); // top stacked box
-        px(283, 43, 12, 6, "#d9b082");
-        px(276, 64, 34, 2, "rgba(62, 50, 38, 0.25)");
-
-        // Reception Desk Area (warm oak counter, phone, candy bowl, visitor chairs)
-        px(148, 82, 74, 24, "rgba(62, 50, 38, 0.2)");
-        // L-shaped oak reception desk
-        px(148, 80, 72, 22, "#5c3d24");
-        px(149, 81, 70, 8, "#bd8955"); // top counter
-        px(149, 81, 70, 2, "#d4a370");
-        px(149, 89, 70, 12, "#8f6137"); // front wood paneling
-        px(153, 91, 62, 8, "#7d532d");
-        drawPixelText("RECEPTION", 184, 93, "#f2e5ce", "center");
-        // Reception monitor, phone, candy bowl, tiny vase
-        px(154, 72, 14, 10, "#b8b0a0");
-        px(155, 73, 12, 8, "#ded8c8");
-        px(156, 74, 10, 6, "#386b6e");
-        px(174, 82, 7, 4, "#374151"); // office phone
-        px(186, 82, 6, 4, "#f472b6"); // Pam's candy dish
-        px(187, 81, 4, 2, "#fde047");
-        px(206, 78, 5, 5, "#60a5fa"); // tiny blue vase
-        px(207, 75, 3, 3, "#f9a8d4"); // pink flower
-
-        // Two Visitor Chairs + Coffee Table
-        px(230, 82, 16, 15, "#5c4a3a");
-        px(231, 83, 14, 13, "#6c8a8c"); // teal-slate visitor chair
-        px(232, 83, 12, 4, "#83a3a6");
-        px(250, 86, 16, 11, "#6b4c32"); // small magazine table
-        px(251, 87, 14, 9, "#a87a4e");
-        px(254, 89, 6, 4, "#f8fafc"); // Dunder Mifflin brochure
-        px(270, 82, 16, 15, "#5c4a3a");
-        px(271, 83, 14, 13, "#6c8a8c");
-        px(272, 83, 12, 4, "#83a3a6");
-        drawPottedPlant(297, 90, true);
-
-        // Welcome floor mat near hallway transition
-        px(238, 108, 36, 9, "#7d6852");
-        px(240, 110, 32, 5, "#947e66");
+      function drawFilingCabinet(x, y) {
+        px(x, y, 20, 22, "#8a857b");
+        px(x + 1, y + 1, 18, 20, "#b2ada2");
+        px(x + 2, y + 3, 7, 7, "#c7c2b8");
+        px(x + 11, y + 3, 7, 7, "#c7c2b8");
+        px(x + 2, y + 12, 7, 7, "#c7c2b8");
+        px(x + 11, y + 12, 7, 7, "#c7c2b8");
+        px(x + 4, y + 5, 3, 1, "#faf6ec");
+        px(x + 13, y + 5, 3, 1, "#faf6ec");
+        px(x + 4, y + 14, 3, 1, "#faf6ec");
+        px(x + 13, y + 14, 3, 1, "#faf6ec");
+        px(x, y + 22, 20, 2, "rgba(62, 50, 38, 0.25)");
       }
 
-      function drawMichaelGlassWalls() {
-        // Wood-framed glass partition wall with Venetian blinds enclosing Michael's corner office
-        // Vertical right wall (x = 126..130, y = 45..121)
-        px(126, 45, 5, 76, "#6b4c32");
-        px(127, 47, 3, 72, "#a9d4e8");
-        for (let wy = 48; wy < 117; wy += 3) {
-          px(127, wy, 3, 1, "#e8e0cf"); // blinds slats
+      function drawWaterCooler(x, y, tick) {
+        px(x, y + 10, 12, 13, "#d8d4ca");
+        px(x + 1, y + 11, 10, 11, "#edeae2");
+        px(x + 1, y + 11, 10, 3, "#b8b3a8");
+        px(x + 3, y + 15, 2, 2, "#2563eb");
+        px(x + 7, y + 15, 2, 2, "#dc2626");
+        px(x + 3, y + 18, 6, 3, "#8a857b");
+        px(x + 2, y, 8, 10, "#5ec4eb");
+        px(x + 3, y + 1, 6, 8, "#88daf7");
+        px(x + 3, y + 1, 2, 6, "#d0f2fc");
+        if (Math.floor(tick / 20) % 4 === 0) {
+          px(x + 6, y + 4 - (Math.floor(tick / 5) % 3), 1, 1, "#ffffff");
+        }
+        px(x, y + 23, 12, 2, "rgba(62, 50, 38, 0.25)");
+      }
+
+      function drawBookshelf(x, y) {
+        px(x, y, 32, 24, "#6b4c32");
+        px(x + 2, y + 2, 28, 6, "#4d3522");
+        px(x + 2, y + 10, 28, 6, "#4d3522");
+        px(x + 2, y + 18, 28, 4, "#4d3522");
+        const cols = ["#2b6cb0", "#c53030", "#2f855a", "#d69e2e", "#6b46c1", "#3182ce", "#dd6b20"];
+        for (let b = 0; b < 7; b++) {
+          px(x + 3 + b * 4, y + 3, 3, 5, cols[b % cols.length]);
+          px(x + 3 + b * 4, y + 11, 3, 5, cols[(b + 3) % cols.length]);
+        }
+        px(x + 4, y + 19, 10, 3, "#f4efe2");
+        px(x + 17, y + 19, 11, 3, "#d6b88d");
+        px(x, y + 24, 32, 2, "rgba(62, 50, 38, 0.25)");
+      }
+
+      function drawCopier(x, y, tick) {
+        px(x, y, 34, 20, "#7b7870");
+        px(x + 1, y + 1, 32, 18, "#ccc8be");
+        px(x + 2, y + 1, 30, 4, "#e3dfd5");
+        px(x + 4, y - 2, 18, 2, "#9c988e");
+        px(x + 27, y + 3, 3, 2, Math.floor(tick / 15) % 2 === 0 ? "#16a34a" : "#86efac");
+        px(x + 4, y + 9, 26, 4, "#a6a298");
+        px(x + 4, y + 14, 26, 4, "#a6a298");
+        px(x + 34, y + 5, 4, 3, "#ffffff");
+        px(x, y + 20, 34, 2, "rgba(62, 50, 38, 0.25)");
+      }
+
+      function drawPaperBoxes(x, y) {
+        px(x, y + 7, 16, 14, "#a67c52");
+        px(x + 1, y + 8, 14, 12, "#cfa576");
+        px(x + 1, y + 8, 14, 3, "#e3bc8d");
+        px(x + 3, y + 13, 10, 4, "#1d3557");
+        px(x + 17, y + 10, 14, 11, "#966d46");
+        px(x + 18, y + 11, 12, 9, "#c49a6c");
+        px(x + 6, y, 14, 8, "#b58b5e");
+        px(x + 7, y + 1, 12, 6, "#d9b082");
+        px(x, y + 21, 31, 2, "rgba(62, 50, 38, 0.25)");
+      }
+
+      function drawReceptionCounter(x, y) {
+        px(x, y + 2, 76, 24, "rgba(62, 50, 38, 0.2)");
+        px(x, y, 74, 23, "#5c3d24");
+        px(x + 1, y + 1, 72, 8, "#bd8955");
+        px(x + 1, y + 1, 72, 2, "#d4a370");
+        px(x + 1, y + 9, 72, 13, "#8f6137");
+        px(x + 4, y + 11, 66, 9, "#7d532d");
+        drawPixelText("RECEPTION", x + 37, y + 12, "#f8efe0", "center");
+        // Phone, candy dish, tiny blue flower vase
+        px(x + 8, y + 2, 7, 4, "#374151");
+        px(x + 22, y + 2, 7, 4, "#f472b6");
+        px(x + 23, y + 1, 5, 2, "#fde047");
+        px(x + 59, y - 2, 5, 5, "#60a5fa");
+        px(x + 60, y - 5, 3, 3, "#f9a8d4");
+      }
+
+      /* ---------------- INTERACTIVE RECEPTION TV / LOG TERMINAL ---------------- */
+      function drawReceptionLogsTV(x, y, tick) {
+        const w = 48;
+        const h = 42;
+        const isHover = state.hoveredHit && state.hoveredHit.kind === "logs-tv";
+        state.hitBoxes.push({ kind: "logs-tv", x: x - 2, y: y - 2, w: w + 4, h: h + 4 });
+
+        // Soft animated screen glow cast onto carpet / counter
+        const glowAlpha = isHover ? 0.34 : 0.16 + 0.08 * Math.sin(tick * 0.18);
+        px(x - 3, y - 2, w + 6, h + 2, `rgba(56, 189, 248, ${glowAlpha.toFixed(2)})`);
+
+        if (isHover) {
+          px(x - 2, y - 2, w + 4, 1, "#b45309");
+          px(x - 2, y + h + 1, w + 4, 1, "#b45309");
+          px(x - 2, y - 2, 1, h + 4, "#b45309");
+          px(x + w + 1, y - 2, 1, h + 4, "#b45309");
         }
 
-        // Horizontal bottom wall (x = 6..94 and x = 118..130, leaving open doorway x = 94..118!)
-        px(6, 117, 88, 5, "#6b4c32");
-        px(8, 118, 84, 3, "#a9d4e8");
-        for (let wx = 10; wx < 90; wx += 4) {
-          px(wx, 118, 2, 1, "#f2ece0");
-        }
-        // Open doorway threshold on carpet (x = 94..118)
-        px(94, 119, 24, 3, "#9c7e5d");
-        // Door edge post & short right wall cap
-        px(118, 117, 13, 5, "#6b4c32");
-        px(120, 118, 9, 3, "#a9d4e8");
+        // Oak console stand underneath the TV/Monitor
+        px(x + 4, y + 36, w - 8, 4, "rgba(42, 33, 27, 0.28)");
+        px(x + 6, y + 27, w - 12, 11, "#5c3d24");
+        px(x + 7, y + 28, w - 14, 9, "#9a693d");
+        px(x + 17, y + 24, 14, 4, "#475569"); // TV pedestal
 
-        // Brass MANAGER plaque + YOU badge inside corner office
-        px(16, 48, 35, 9, "#5c3d24");
-        px(17, 49, 33, 7, "#b45309");
-        drawPixelText("MANAGER", 33, 50, "#fffbeb", "center");
+        // Retro Wall/Desk Monitor Bezel
+        px(x + 2, y + 1, w - 4, 24, "#1e293b");
+        px(x + 3, y + 2, w - 6, 22, "#334155");
+        px(x + 3, y + 2, w - 6, 1, "#64748b");
 
-        px(54, 48, 19, 9, "#78350f");
-        px(55, 49, 17, 7, "#fbbf24");
-        drawPixelText("YOU", 63, 50, "#3b2312", "center");
+        // Glowing CRT Log Screen
+        px(x + 5, y + 4, w - 10, 17, "#072c36");
+        const pulse = Math.floor(tick / 6) % 4;
+        // Animated scrolling log lines inside TV
+        px(x + 7, y + 6, 18 + (pulse % 2) * 4, 1, "#38bdf8");
+        px(x + 7, y + 9, 26 - pulse * 2, 1, "#34d399");
+        px(x + 7, y + 12, 14 + pulse * 3, 1, "#fde047");
+        px(x + 7, y + 15, 22 - (pulse % 3) * 3, 1, "#38bdf8");
+        px(x + 7, y + 18, 12 + (pulse % 2) * 6, 1, "#4ade80");
+        // Blinking live REC/HOOK LED on bezel
+        px(x + w - 8, y + 22, 2, 1, Math.floor(tick / 10) % 2 === 0 ? "#22c55e" : "#86efac");
+        px(x + 6, y + 22, 2, 1, Math.floor(tick / 16) % 2 === 0 ? "#ef4444" : "#7f1d1d");
+
+        // Crisp 5x7 "LOGS" badge on console front
+        px(x + 8, y + 29, 32, 9, "#1d3557");
+        drawPixelText("LOGS", x + 24, y + 30, "#faf5ea", "center");
       }
 
       /* ---------------- CHARACTER & DESK SPRITE DRAWING ---------------- */
@@ -1258,7 +1580,6 @@
       }
 
       function drawRetroMonitor(mx, my, status, tick) {
-        // Warm 2000s beige/putty CRT casing
         px(mx, my, 16, 12, "#877f70");
         px(mx + 1, my + 1, 14, 10, "#dcd5c5");
         px(mx + 1, my + 1, 14, 1, "#f0ebe0");
@@ -1271,9 +1592,7 @@
           px(mx + 3, my + 3, 5 + step, 1, "#38bdf8");
           px(mx + 3, my + 5, 9 - step, 1, "#4ade80");
           px(mx + 3, my + 7, 4 + ((step + 1) % 3), 1, "#fde047");
-          if (Math.floor(tick / 6) % 2 === 0) {
-            px(mx + 10, my + 7, 2, 1, "#ffffff");
-          }
+          if (Math.floor(tick / 6) % 2 === 0) px(mx + 10, my + 7, 2, 1, "#ffffff");
           px(mx + 13, my + 10, 1, 1, "#16a34a");
         } else if (status === "DONE") {
           px(mx + 2, my + 2, 12, 7, "#0d4a2b");
@@ -1295,7 +1614,7 @@
         switch (prop) {
           case "jello":
             px(x, y, 4, 4, "#a3e635");
-            px(x + 1, y + 2, 2, 1, "#1e293b"); // stapler in Jell-O!
+            px(x + 1, y + 2, 2, 1, "#1e293b");
             px(x, y, 4, 1, "#d9f99d");
             break;
           case "beet":
@@ -1340,7 +1659,6 @@
 
       function drawStatusBubble(x, y, status, tick) {
         if (status === "WORKING") {
-          // Animated 3-dot pixel speech bubble
           px(x, y, 13, 7, "#ffffff");
           px(x, y, 13, 1, "#0e7490");
           px(x, y + 6, 13, 1, "#0e7490");
@@ -1352,7 +1670,6 @@
           px(x + 6, y + 3 - (hop === 1 ? 1 : 0), 2, 2, "#059669");
           px(x + 9, y + 3 - (hop === 2 ? 1 : 0), 2, 2, "#d97706");
         } else if (status === "DONE") {
-          // Crisp floating emerald pixel checkmark
           const floatY = Math.floor(tick / 18) % 2;
           px(x + 1, y - floatY, 10, 9, "#065f46");
           px(x + 2, y + 1 - floatY, 8, 7, "#10b981");
@@ -1363,7 +1680,6 @@
           px(x + 7, y + 4 - floatY, 1, 2, "#ffffff");
           px(x + 8, y + 3 - floatY, 1, 2, "#ffffff");
         } else {
-          // Floating amber Zzz
           const drift = Math.floor(tick / 14) % 3;
           px(x + 1, y + 5 - drift, 3, 1, "#b45309");
           px(x + 2, y + 6 - drift, 1, 1, "#b45309");
@@ -1376,177 +1692,169 @@
         }
       }
 
-      /* ---------------- DRAW MICHAEL SCOTT IN HIS CORNER OFFICE ---------------- */
-      function drawMichaelExecutive(michael, room, tick) {
+      /* ---------------- MICHAEL'S EXECUTIVE DESK (SHARED FOR WIDE & NARROW) ---------------- */
+      function drawMichaelExecutive(michael, room, centerX, topY, tick) {
         const av = michael.avatar || {};
         const status = michael.status || "WORKING";
         const mode = state.bossAction || "manage";
         const matches = agentMatchesFilters(michael, room);
-        const isHover = state.hoveredAgentId === michael.id;
+        const isHover = state.hoveredHit && state.hoveredHit.kind === "agent" && state.hoveredHit.agent.id === michael.id;
         const isFlashing = (state.flashUntil.get(michael.id) || 0) > Date.now();
 
-        const hx = 18;
-        const hy = 58;
-        const hw = 98;
-        const hh = 56;
-        state.hitBoxes.push({ agent: michael, room, x: hx, y: hy, w: hw, h: hh });
+        const hx = centerX - 48;
+        const hy = topY;
+        const hw = 96;
+        const hh = 58;
+        state.hitBoxes.push({ kind: "agent", agent: michael, room, x: hx, y: hy, w: hw, h: hh });
 
         ctx.save();
         if (!matches) ctx.globalAlpha = 0.35;
 
         if (isHover || isFlashing) {
-          px(hx + 2, hy + 2, hw - 4, hh - 4, isFlashing ? "rgba(56, 189, 248, 0.25)" : "rgba(251, 191, 36, 0.2)");
-          // Crisp golden corner selection brackets
-          px(hx + 2, hy + 2, 6, 1, "#b45309");
-          px(hx + 2, hy + 2, 1, 6, "#b45309");
-          px(hx + hw - 8, hy + 2, 6, 1, "#b45309");
-          px(hx + hw - 3, hy + 2, 1, 6, "#b45309");
-          px(hx + 2, hy + hh - 3, 6, 1, "#b45309");
-          px(hx + 2, hy + hh - 8, 1, 6, "#b45309");
-          px(hx + hw - 8, hy + hh - 3, 6, 1, "#b45309");
-          px(hx + hw - 3, hy + hh - 8, 1, 6, "#b45309");
+          px(hx + 1, hy + 1, hw - 2, hh - 2, isFlashing ? "rgba(56, 189, 248, 0.25)" : "rgba(251, 191, 36, 0.22)");
+          px(hx + 1, hy + 1, 6, 1, "#b45309");
+          px(hx + 1, hy + 1, 1, 6, "#b45309");
+          px(hx + hw - 7, hy + 1, 6, 1, "#b45309");
+          px(hx + hw - 2, hy + 1, 1, 6, "#b45309");
+          px(hx + 1, hy + hh - 2, 6, 1, "#b45309");
+          px(hx + 1, hy + hh - 7, 1, 6, "#b45309");
+          px(hx + hw - 7, hy + hh - 2, 6, 1, "#b45309");
+          px(hx + hw - 2, hy + hh - 7, 1, 6, "#b45309");
         }
 
-        const cx = 67;
+        const cx = centerX;
         const bob = mode === "typing" || status === "WORKING" ? (Math.floor(tick / 14) % 2) : 0;
         const shake = mode === "shock" ? (Math.floor(tick / 3) % 2 === 0 ? -1 : 1) : 0;
-        const headY = 64 + bob;
+        const headY = topY + 6 + bob;
         const isRaised = mode === "celebrate" || mode === "shock" || mode === "meeting";
         const isCoffee = mode === "coffee";
         const faceStatus = mode === "celebrate" ? "DONE" : mode === "coffee" ? "IDLE" : status;
 
-        // Carpet shadow under mahogany desk
-        px(28, 96, 78, 5, "rgba(42, 33, 27, 0.3)");
+        px(cx - 39, topY + 38, 78, 5, "rgba(42, 33, 27, 0.3)");
 
-        // High-back dark leather executive chair
-        px(cx - 8, 60, 16, 18, "#29201b");
-        px(cx - 7, 61, 14, 16, "#45362e");
-        px(cx - 6, 61, 12, 2, "#5c4a3f");
+        // Leather chair
+        px(cx - 8, topY + 2, 16, 18, "#29201b");
+        px(cx - 7, topY + 3, 14, 16, "#45362e");
+        px(cx - 6, topY + 3, 12, 2, "#5c4a3f");
 
-        // Michael's suit, white shirt & sky-blue tie
-        px(cx - 7, 74, 14, 10, av.shirt || "#334155");
-        px(cx - 3, 74, 6, 8, "#f8fafc");
-        px(cx - 2, 74, 4, 2, av.skin || "#f2c19c");
-        px(cx - 1, 76, 2, 6, "#2563eb");
+        // Suit & tie
+        px(cx - 7, topY + 16, 14, 10, av.shirt || "#334155");
+        px(cx - 3, topY + 16, 6, 8, "#f8fafc");
+        px(cx - 2, topY + 16, 4, 2, av.skin || "#f2c19c");
+        px(cx - 1, topY + 18, 2, 6, "#2563eb");
 
         if (isRaised) {
           const cheerY = Math.floor(tick / 6) % 2;
-          px(cx - 10, 69 - cheerY, 3, 9, av.shirt || "#334155");
-          px(cx - 10, 67 - cheerY, 3, 2, av.skin || "#f2c19c");
-          px(cx + 7, 69 - cheerY, 3, 9, av.shirt || "#334155");
-          px(cx + 7, 67 - cheerY, 3, 2, av.skin || "#f2c19c");
-          if (mode === "meeting") {
-            px(cx + 10, 66 - cheerY, 4, 3, "#d97706");
-          }
+          px(cx - 10, topY + 11 - cheerY, 3, 9, av.shirt || "#334155");
+          px(cx - 10, topY + 9 - cheerY, 3, 2, av.skin || "#f2c19c");
+          px(cx + 7, topY + 11 - cheerY, 3, 9, av.shirt || "#334155");
+          px(cx + 7, topY + 9 - cheerY, 3, 2, av.skin || "#f2c19c");
+          if (mode === "meeting") px(cx + 10, topY + 8 - cheerY, 4, 3, "#d97706");
         } else {
-          px(cx - 8, 76, 2, 7, av.shirt || "#334155");
-          px(cx + 6, 76, 2, 7, av.shirt || "#334155");
+          px(cx - 8, topY + 18, 2, 7, av.shirt || "#334155");
+          px(cx + 6, topY + 18, 2, 7, av.shirt || "#334155");
         }
 
-        // Michael's head
+        // Head
         px(cx - 5 + shake, headY, 10, 10, av.skin || "#f2c19c");
         drawHair("slick", av.hair || "#1f1b18", cx + shake, headY);
         drawCharacterFace(av, faceStatus, cx + shake, headY, mode === "shock");
 
-        // Rich Mahogany Executive Desk
-        px(29, 82, 76, 15, "#3d2211");
-        px(30, 83, 74, 6, "#7c4522");
-        px(30, 83, 74, 1, "#9c5c32");
-        px(30, 89, 74, 7, "#592f16");
-        // Brass desk plaque
-        px(59, 91, 16, 3, "#b45309");
-        px(60, 92, 14, 1, "#fde68a");
+        // Mahogany Executive Desk
+        px(cx - 38, topY + 24, 76, 15, "#3d2211");
+        px(cx - 37, topY + 25, 74, 6, "#7c4522");
+        px(cx - 37, topY + 25, 74, 1, "#9c5c32");
+        px(cx - 37, topY + 31, 74, 7, "#592f16");
+        px(cx - 8, topY + 33, 16, 3, "#b45309");
+        px(cx - 7, topY + 34, 14, 1, "#fde68a");
 
-        // Executive beige CRT monitor on left of desk
-        drawRetroMonitor(33, 70, status, tick);
+        drawRetroMonitor(cx - 34, topY + 12, status, tick);
 
-        // Keyboard + typing hands
-        px(58, 84, 16, 3, "#475569");
-        px(59, 85, 14, 1, "#cbd5e1");
+        px(cx - 9, topY + 26, 16, 3, "#475569");
+        px(cx - 8, topY + 27, 14, 1, "#cbd5e1");
         if (!isRaised && !isCoffee) {
           const typeStep = status === "WORKING" || mode === "typing" ? (Math.floor(tick / 4) % 2) : 0;
-          px(60, 82 + typeStep, 3, 2, av.skin || "#f2c19c");
-          px(69, 82 + (1 - typeStep), 3, 2, av.skin || "#f2c19c");
+          px(cx - 7, topY + 24 + typeStep, 3, 2, av.skin || "#f2c19c");
+          px(cx + 2, topY + 24 + (1 - typeStep), 3, 2, av.skin || "#f2c19c");
         }
 
-        // World's Best Boss white mug (lifted when sipping!)
         if (isCoffee) {
           const sipY = Math.floor(tick / 14) % 2;
-          px(74, 75 - sipY, 3, 2, av.skin || "#f2c19c");
-          px(75, 72 - sipY, 5, 5, "#ffffff");
-          px(80, 73 - sipY, 1, 3, "#ffffff");
-          px(76, 74 - sipY, 3, 1, "#1e3a8a");
+          px(cx + 7, topY + 17 - sipY, 3, 2, av.skin || "#f2c19c");
+          px(cx + 8, topY + 14 - sipY, 5, 5, "#ffffff");
+          px(cx + 13, topY + 15 - sipY, 1, 3, "#ffffff");
+          px(cx + 9, topY + 16 - sipY, 3, 1, "#1e3a8a");
         } else {
-          px(82, 79, 5, 5, "#ffffff");
-          px(87, 80, 1, 3, "#ffffff");
-          px(83, 79, 3, 1, "#451a03");
-          px(83, 81, 3, 1, "#1e3a8a");
-          if (Math.floor(tick / 12) % 2 === 0) px(84, 76, 1, 2, "#f8fafc");
+          px(cx + 15, topY + 21, 5, 5, "#ffffff");
+          px(cx + 20, topY + 22, 1, 3, "#ffffff");
+          px(cx + 16, topY + 21, 3, 1, "#451a03");
+          px(cx + 16, topY + 23, 3, 1, "#1e3a8a");
+          if (Math.floor(tick / 12) % 2 === 0) px(cx + 17, topY + 18, 1, 2, "#f8fafc");
         }
 
-        // Shining Gold Dundie Trophy on right corner of desk!
-        px(92, 82, 6, 2, "#451a03");
-        px(94, 76, 2, 6, "#d97706");
-        px(93, 74, 4, 3, "#fbbf24");
-        px(94, 73, 2, 1, "#fef08a");
+        // Gold Dundie Trophy
+        px(cx + 25, topY + 24, 6, 2, "#451a03");
+        px(cx + 27, topY + 18, 2, 6, "#d97706");
+        px(cx + 26, topY + 16, 4, 3, "#fbbf24");
+        px(cx + 27, topY + 15, 2, 1, "#fef08a");
         if (mode === "celebrate" && Math.floor(tick / 5) % 2 === 0) {
-          px(97, 72, 2, 2, "#ffffff");
-          px(91, 73, 1, 1, "#fef08a");
+          px(cx + 30, topY + 14, 2, 2, "#ffffff");
         }
 
-        // Status indicator bubble
-        drawStatusBubble(98, 59, status, tick);
+        drawStatusBubble(cx + 31, topY + 2, status, tick);
 
-        // Crisp nameplate on executive rug under desk
+        // Crisp 5x7 MICHAEL nameplate on executive rug
         const dotColor = status === "WORKING" ? "#0891b2" : status === "DONE" ? "#059669" : "#d97706";
-        px(46, 102, 42, 9, "#f8f3e8");
-        px(46, 102, 42, 1, "#7a5c42");
-        px(46, 110, 42, 1, "#7a5c42");
-        px(48, 104, 4, 5, dotColor);
-        drawPixelText("MICHAEL", 55, 104, "#2a211b", "left");
+        const plateW = pixelTextWidth("MICHAEL") + 13;
+        const plateX = Math.floor(cx - plateW / 2);
+        const plateY = topY + 44;
+        px(plateX, plateY, plateW, 11, "#faf5ea");
+        px(plateX, plateY, plateW, 1, "#7a5c42");
+        px(plateX, plateY + 10, plateW, 1, "#7a5c42");
+        px(plateX + 3, plateY + 3, 5, 5, dotColor);
+        if (status === "DONE") px(plateX + 4, plateY + 4, 3, 3, "#ffffff");
+        drawPixelText("MICHAEL", plateX + 10, plateY + 2, "#241c17", "left");
 
         ctx.restore();
       }
 
-      /* ---------------- DRAW BULLPEN EMPLOYEE DESK (NO CARD BOX!) ---------------- */
+      /* ---------------- SHARED BULLPEN EMPLOYEE BAY (78x52) ---------------- */
       function drawEmployeeBay(agent, room, bx, by, tick) {
         const av = agent.avatar || {};
         const status = agent.status || "IDLE";
         const matches = agentMatchesFilters(agent, room);
-        const isHover = state.hoveredAgentId === agent.id;
+        const isHover = state.hoveredHit && state.hoveredHit.kind === "agent" && state.hoveredHit.agent.id === agent.id;
         const isFlashing = (state.flashUntil.get(agent.id) || 0) > Date.now();
 
-        state.hitBoxes.push({ agent, room, x: bx, y: by, w: 68, h: 46 });
+        state.hitBoxes.push({ kind: "agent", agent, room, x: bx, y: by, w: 78, h: 52 });
 
         ctx.save();
         if (!matches) ctx.globalAlpha = 0.24;
 
-        // Subtle warm highlight directly on the carpet when hovered or freshly updated by hook
         if (isHover || isFlashing) {
-          px(bx + 2, by + 1, 64, 44, isFlashing ? "rgba(56, 189, 248, 0.24)" : "rgba(255, 248, 214, 0.35)");
+          px(bx + 2, by + 1, 74, 50, isFlashing ? "rgba(56, 189, 248, 0.24)" : "rgba(255, 248, 214, 0.36)");
           const bc = isFlashing ? "#0284c7" : "#b45309";
-          px(bx + 2, by + 1, 5, 1, bc);
-          px(bx + 2, by + 1, 1, 5, bc);
-          px(bx + 61, by + 1, 5, 1, bc);
-          px(bx + 65, by + 1, 1, 5, bc);
-          px(bx + 2, by + 44, 5, 1, bc);
-          px(bx + 2, by + 40, 1, 5, bc);
-          px(bx + 61, by + 44, 5, 1, bc);
-          px(bx + 65, by + 40, 1, 5, bc);
+          px(bx + 2, by + 1, 6, 1, bc);
+          px(bx + 2, by + 1, 1, 6, bc);
+          px(bx + 70, by + 1, 6, 1, bc);
+          px(bx + 75, by + 1, 1, 6, bc);
+          px(bx + 2, by + 50, 6, 1, bc);
+          px(bx + 2, by + 45, 1, 6, bc);
+          px(bx + 70, by + 50, 6, 1, bc);
+          px(bx + 75, by + 45, 1, 6, bc);
         }
 
-        const cx = bx + 35;
+        const cx = bx + 40;
         const bob = status === "WORKING" ? (Math.floor(tick / 16) % 2) : 0;
         const headY = by + 6 + bob;
 
-        // Carpet shadow under wooden desk
-        px(bx + 6, by + 31, 56, 3, "rgba(55, 45, 34, 0.28)");
+        px(bx + 10, by + 32, 58, 3, "rgba(55, 45, 34, 0.28)");
 
-        // Office chair backrest
+        // Office chair
         px(cx - 7, by + 7, 14, 13, "#475569");
         px(cx - 6, by + 8, 12, 11, "#64748b");
 
-        // Employee shirt, collar & tie
+        // Torso & tie
         px(cx - 6, by + 15, 12, 8, av.shirt || "#3b82f6");
         px(cx - 2, by + 15, 4, 2, av.skin || "#f5c29b");
         if (av.tie && av.tie !== "none") {
@@ -1557,126 +1865,311 @@
         px(cx - 7, by + 17, 2, 5, av.shirt || "#3b82f6");
         px(cx + 5, by + 17, 2, 5, av.shirt || "#3b82f6");
 
-        // Employee head
+        // Head
         px(cx - 5, headY, 10, 10, av.skin || "#f5c29b");
         drawHair(av.hairStyle, av.hair, cx, headY);
         drawCharacterFace(av, status, cx, headY, false);
 
-        // Warm Honey-Oak Wood-Grain Desk
-        px(bx + 6, by + 21, 56, 11, "#59381d");
-        px(bx + 7, by + 22, 54, 5, "#bd8752");
-        px(bx + 7, by + 22, 54, 1, "#d6a46f"); // top wood highlight
-        px(bx + 7, by + 27, 54, 4, "#8c5c32"); // front apron
-        px(bx + 9, by + 31, 3, 2, "#4a3320"); // desk legs
-        px(bx + 56, by + 31, 3, 2, "#4a3320");
+        // Warm honey-oak wooden desk
+        px(bx + 10, by + 22, 58, 11, "#59381d");
+        px(bx + 11, by + 23, 56, 5, "#bd8752");
+        px(bx + 11, by + 23, 56, 1, "#d6a46f");
+        px(bx + 11, by + 28, 56, 4, "#8c5c32");
+        px(bx + 13, by + 32, 3, 2, "#4a3320");
+        px(bx + 62, by + 32, 3, 2, "#4a3320");
 
-        // Retro Beige CRT Monitor
-        drawRetroMonitor(bx + 8, by + 10, status, tick);
+        drawRetroMonitor(bx + 12, by + 11, status, tick);
 
-        // Keyboard + animated typing hands
-        px(bx + 27, by + 23, 14, 3, "#64748b");
-        px(bx + 28, by + 24, 12, 1, "#e2e8f0");
+        // Keyboard + typing hands
+        px(bx + 32, by + 24, 14, 3, "#64748b");
+        px(bx + 33, by + 25, 12, 1, "#e2e8f0");
         const tStep = status === "WORKING" ? (Math.floor(tick / 4) % 2) : 0;
-        px(bx + 28, by + 21 + tStep, 3, 2, av.skin || "#f5c29b");
-        px(bx + 37, by + 21 + (1 - tStep), 3, 2, av.skin || "#f5c29b");
+        px(bx + 33, by + 22 + tStep, 3, 2, av.skin || "#f5c29b");
+        px(bx + 42, by + 22 + (1 - tStep), 3, 2, av.skin || "#f5c29b");
 
-        // Coffee mug + steam + signature prop
-        px(bx + 47, by + 19, 4, 4, av.mug || "#f97316");
-        px(bx + 51, by + 20, 1, 2, av.mug || "#f97316");
-        if (Math.floor(tick / 14) % 2 === 0) {
-          px(bx + 48, by + 16, 1, 2, "#f8fafc");
-        }
-        drawDeskProp(av.deskProp, bx + 54, by + 19);
+        // Mug + prop
+        px(bx + 52, by + 20, 4, 4, av.mug || "#f97316");
+        px(bx + 56, by + 21, 1, 2, av.mug || "#f97316");
+        if (Math.floor(tick / 14) % 2 === 0) px(bx + 53, by + 17, 1, 2, "#f8fafc");
+        drawDeskProp(av.deskProp, bx + 59, by + 20);
 
-        // Status indicator (typing speech bubble / green check / Zzz)
-        drawStatusBubble(bx + 50, by + 2, status, tick);
+        drawStatusBubble(bx + 55, by + 2, status, tick);
 
-        // Tiny crisp pixel nameplate directly under desk on carpet
+        // Crisp 5x7 pixel nameplate directly under desk on carpet
         const firstName = (agent.name || "").split(" ")[0];
-        const labelW = pixelTextWidth(firstName) + 10;
-        const plateX = Math.floor(bx + 34 - labelW / 2);
-        const plateY = by + 36;
+        const labelW = pixelTextWidth(firstName) + 12;
+        const plateX = Math.floor(bx + 39 - labelW / 2);
+        const plateY = by + 38;
         const dotColor = status === "WORKING" ? "#0891b2" : status === "DONE" ? "#059669" : "#d97706";
-        px(plateX, plateY, labelW, 8, "rgba(248, 243, 232, 0.92)");
-        px(plateX, plateY + 7, labelW, 1, "rgba(122, 92, 66, 0.6)");
-        px(plateX + 2, plateY + 2, 4, 4, dotColor);
-        if (status === "DONE") {
-          px(plateX + 3, plateY + 3, 2, 2, "#ffffff");
-        }
-        drawPixelText(firstName, plateX + 8, plateY + 1, "#2a211b", "left");
+        px(plateX, plateY, labelW, 11, "rgba(250, 245, 234, 0.95)");
+        px(plateX, plateY + 10, labelW, 1, "rgba(122, 92, 66, 0.7)");
+        px(plateX + 2, plateY + 3, 5, 5, dotColor);
+        if (status === "DONE") px(plateX + 3, plateY + 4, 3, 3, "#ffffff");
+        drawPixelText(firstName, plateX + 9, plateY + 2, "#241c17", "left");
 
         ctx.restore();
       }
 
-      /* ---------------- DRAW 4 OPEN BULLPEN DESK ISLANDS ---------------- */
-      function drawBullpenIslands(tick) {
-        const rooms = getBullpenRooms();
-        const islandPositions = [
-          { x: 10, y: 138, shortTitle: "01 SALES", tagColor: "#2563eb" },
-          { x: 168, y: 138, shortTitle: "02 QA", tagColor: "#c26d0a" },
-          { x: 10, y: 256, shortTitle: "03 PIXEL ART", tagColor: "#7c3aed" },
-          { x: 168, y: 256, shortTitle: "04 BUILD & REL", tagColor: "#059669" }
+      /* ---------------- SHARED 160x122 DESK ISLAND RENDERER ---------------- */
+      function drawDeskIsland(room, ix, iy, shortTitle, tagColor, tick) {
+        // Crisp 5x7 department partition tab
+        const tagW = pixelTextWidth(shortTitle) + 10;
+        px(ix + 2, iy, tagW, 11, "#4b382a");
+        px(ix + 3, iy + 1, tagW - 2, 9, tagColor);
+        drawPixelText(shortTitle, ix + 7, iy + 2, "#ffffff", "left");
+
+        // Low beige fabric cubicle partition walls ("+" divider, open walkways around sides!)
+        px(ix, iy + 12, 160, 3, "#8f7f67");
+        px(ix, iy + 12, 160, 1, "#bdb099");
+        px(ix + 2, iy + 67, 156, 3, "#8f7f67");
+        px(ix + 2, iy + 67, 156, 1, "#bdb099");
+        px(ix + 79, iy + 12, 3, 110, "#8f7f67");
+        px(ix + 80, iy + 12, 1, 110, "#bdb099");
+        px(ix, iy + 12, 2, 3, "#64748b");
+        px(ix + 158, iy + 12, 2, 3, "#64748b");
+        px(ix + 79, iy + 67, 3, 3, "#64748b");
+        px(ix + 79, iy + 120, 3, 2, "#64748b");
+
+        const bays = [
+          { x: ix + 1, y: iy + 15 },
+          { x: ix + 82, y: iy + 15 },
+          { x: ix + 1, y: iy + 70 },
+          { x: ix + 82, y: iy + 70 }
         ];
-
-        // Tiny hallway potted plant at the center cross-aisle intersection
-        drawPottedPlant(156, 244, false);
-
-        for (let idx = 0; idx < Math.min(rooms.length, 4); idx++) {
-          const room = rooms[idx];
-          const pos = islandPositions[idx];
-          const ix = pos.x;
-          const iy = pos.y;
-
-          // Compact color-coded partition label tab
-          const tagW = pixelTextWidth(pos.shortTitle) + 8;
-          px(ix + 2, iy, tagW, 9, "#4b382a");
-          px(ix + 3, iy + 1, tagW - 2, 7, pos.tagColor);
-          drawPixelText(pos.shortTitle, ix + 6, iy + 2, "#ffffff", "left");
-
-          // Low Beige Fabric Cubicle Partition Walls ("+" divider, open walkways around sides!)
-          // Top fabric wall
-          px(ix, iy + 10, 142, 3, "#8f7f67");
-          px(ix, iy + 10, 142, 1, "#bdb099");
-          // Center horizontal fabric partition between top & bottom rows
-          px(ix + 2, iy + 58, 138, 3, "#8f7f67");
-          px(ix + 2, iy + 58, 138, 1, "#bdb099");
-          // Center vertical fabric partition between left & right desks
-          px(ix + 70, iy + 10, 3, 95, "#8f7f67");
-          px(ix + 71, iy + 10, 1, 95, "#bdb099");
-          // Metal partition end caps
-          px(ix, iy + 10, 2, 3, "#64748b");
-          px(ix + 140, iy + 10, 2, 3, "#64748b");
-          px(ix + 70, iy + 58, 3, 3, "#64748b");
-          px(ix + 70, iy + 103, 3, 2, "#64748b");
-
-          const bays = [
-            { x: ix + 1, y: iy + 13 },
-            { x: ix + 73, y: iy + 13 },
-            { x: ix + 1, y: iy + 61 },
-            { x: ix + 73, y: iy + 61 }
-          ];
-
-          const agents = room.agents || [];
-          for (let a = 0; a < Math.min(agents.length, 4); a++) {
-            drawEmployeeBay(agents[a], room, bays[a].x, bays[a].y, tick);
-          }
+        const agents = room.agents || [];
+        for (let a = 0; a < Math.min(agents.length, 4); a++) {
+          drawEmployeeBay(agents[a], room, bays[a].x, bays[a].y, tick);
         }
       }
 
-      /* ---------------- MAIN CANVAS RENDER LOOP ---------------- */
-      function renderScene() {
-        ctx.imageSmoothingEnabled = false;
-        state.hitBoxes = [];
+      /* ---------------- CARPET & WALL BASE ---------------- */
+      function drawSharedCarpetAndOuterWalls(w, h) {
+        // Warm lived-in Scranton commercial carpet
+        px(0, 44, w, h - 44, "#cbc0ab");
+        ctx.fillStyle = "#c1b59e";
+        for (let cy = 48; cy < h - 6; cy += 4) {
+          for (let cx = 8 + ((cy / 4) % 2) * 3; cx < w - 8; cx += 6) {
+            ctx.fillRect(cx, cy, 2, 1);
+          }
+        }
+        ctx.fillStyle = "#d4cab6";
+        for (let cy = 50; cy < h - 6; cy += 6) {
+          for (let cx = 11; cx < w - 8; cx += 8) {
+            ctx.fillRect(cx, cy, 1, 1);
+          }
+        }
 
-        drawRoomBackground(state.tick);
+        // Top drywall back wall
+        px(0, 0, w, 46, "#e5dbc7");
+        px(0, 0, w, 4, "#5c4632");
+        px(0, 4, w, 2, "#8c6e4f");
+        px(0, 33, w, 10, "#dad0ba");
+        px(0, 43, w, 3, "#8a6b4d");
+        px(0, 46, w, 3, "rgba(62, 50, 38, 0.22)");
+
+        // Perimeter interior side & bottom walls
+        px(0, 0, 6, h, "#6b543e");
+        px(4, 45, 2, h - 50, "#9c7e5d");
+        px(w - 6, 0, 6, h, "#6b543e");
+        px(w - 6, 45, 2, h - 50, "#9c7e5d");
+        px(0, h - 6, w, 6, "#5c4632");
+        px(6, h - 6, w - 12, 2, "#8c6e4f");
+      }
+
+      /* ---------------- WIDE MODE SCENE (352x412) ---------------- */
+      function renderWideScene(tick) {
+        drawSharedCarpetAndOuterWalls(WIDE_W, WIDE_H);
+
+        // Soft daylight pools under back windows
+        px(12, 49, 58, 18, "rgba(255, 249, 224, 0.22)");
+        px(288, 49, 52, 18, "rgba(255, 249, 224, 0.2)");
+
+        // Back wall windows & decor
+        drawWindow(11, 8, 56, 26, tick);
+        drawWindow(288, 8, 52, 26, tick);
+
+        // Framed Certificate & photo in Michael's office
+        px(75, 11, 17, 14, "#6b4c32");
+        px(76, 12, 15, 12, "#faf4e6");
+        px(78, 14, 11, 1, "#2b4a70");
+        px(78, 16, 9, 1, "#8c7f6e");
+        px(87, 19, 2, 2, "#c2410c");
+
+        px(98, 12, 16, 12, "#5c4632");
+        px(99, 13, 14, 10, "#a3c9e0");
+        px(99, 19, 14, 4, "#5d8c52");
+
+        // Crisp 5x7 DUNDER MIFFLIN wall plaque (98px wide)
+        px(137, 8, 98, 18, "#4a392a");
+        px(138, 9, 96, 16, "#1d3557");
+        px(139, 10, 94, 14, "#24436b");
+        px(140, 11, 1, 1, "#eab308");
+        px(231, 11, 1, 1, "#eab308");
+        px(140, 22, 1, 1, "#eab308");
+        px(231, 22, 1, 1, "#eab308");
+        drawPixelText("DUNDER MIFFLIN", 186, 13, "#faf5ea", "center");
+
+        drawWallClock(241, 9);
+
+        // Pam's framed watercolor
+        px(263, 10, 18, 15, "#7c5c3f");
+        px(264, 11, 16, 13, "#f7f2e7");
+        px(265, 12, 14, 6, "#a4d4ec");
+        px(265, 18, 14, 5, "#87b575");
+        px(268, 14, 8, 6, "#d9ccb8");
+
+        // Michael's Executive Area Rug
+        px(12, 51, 122, 73, "#9c7f62");
+        px(14, 53, 118, 69, "#b89c7c");
+        px(16, 55, 114, 65, "#c4aa8b");
+
+        drawPottedPlant(8, 37, true);
+        drawPottedPlant(144, 37, false);
+
+        // Upper-Right Props along Back Wall
+        drawFilingCabinet(157, 41);
+        drawWaterCooler(181, 41, tick);
+        drawBookshelf(197, 39);
+        drawCopier(234, 43, tick);
+        drawPaperBoxes(275, 42);
+        drawPottedPlant(314, 48, false);
+        drawPottedPlant(332, 92, true);
+
+        // Reception Desk + Interactive Logs TV + Visitor Chair
+        drawReceptionCounter(152, 88);
+        drawReceptionLogsTV(238, 76, tick);
+
+        // Visitor waiting chair & small brochure table
+        px(296, 86, 16, 15, "#5c4a3a");
+        px(297, 87, 14, 13, "#6c8a8c");
+        px(298, 87, 12, 4, "#83a3a6");
+        px(314, 90, 14, 11, "#6b4c32");
+        px(315, 91, 12, 9, "#a87a4e");
+        px(317, 93, 6, 4, "#f8fafc");
+
+        // Michael Scott
+        const mgrRoom = getManagerRoom();
+        if (mgrRoom && mgrRoom.agents && mgrRoom.agents[0]) {
+          drawMichaelExecutive(mgrRoom.agents[0], mgrRoom, 73, 64, tick);
+        }
+
+        // Michael's wood-framed glass walls with blinds & doorway
+        px(137, 46, 5, 84, "#6b4c32");
+        px(138, 48, 3, 80, "#a9d4e8");
+        for (let wy = 49; wy < 126; wy += 3) px(138, wy, 3, 1, "#e8e0cf");
+
+        px(6, 126, 98, 5, "#6b4c32");
+        px(8, 127, 94, 3, "#a9d4e8");
+        for (let wx = 10; wx < 100; wx += 4) px(wx, 127, 2, 1, "#f2ece0");
+        px(104, 128, 24, 3, "#9c7e5d"); // doorway threshold
+        px(128, 126, 14, 5, "#6b4c32");
+        px(130, 127, 10, 3, "#a9d4e8");
+
+        // Crisp 5x7 MANAGER + YOU plaques
+        px(14, 49, 50, 11, "#5c3d24");
+        px(15, 50, 48, 9, "#b45309");
+        drawPixelText("MANAGER", 39, 51, "#fffbeb", "center");
+        px(68, 49, 25, 11, "#78350f");
+        px(69, 50, 23, 9, "#fbbf24");
+        drawPixelText("YOU", 80, 51, "#3b2312", "center");
+
+        // 4 Open Bullpen Desk Islands (2x2)
+        const rooms = getBullpenRooms();
+        const specs = [
+          { x: 10, y: 144, title: "01 SALES", color: "#2563eb" },
+          { x: 182, y: 144, title: "02 QA", color: "#c26d0a" },
+          { x: 10, y: 276, title: "03 PIXEL ART", color: "#7c3aed" },
+          { x: 182, y: 276, title: "04 BUILD & REL", color: "#059669" }
+        ];
+        drawPottedPlant(172, 260, false);
+        for (let i = 0; i < Math.min(rooms.length, 4); i++) {
+          drawDeskIsland(rooms[i], specs[i].x, specs[i].y, specs[i].title, specs[i].color, tick);
+        }
+      }
+
+      /* ---------------- NARROW SIDEBAR MODE SCENE (186x742) ---------------- */
+      function renderNarrowScene(tick) {
+        drawSharedCarpetAndOuterWalls(NARROW_W, NARROW_H);
+
+        // Daylight pool under top window
+        px(10, 49, 48, 16, "rgba(255, 249, 224, 0.22)");
+
+        // Back wall: Scranton window + DUNDER MIFFLIN plaque + Wall clock
+        drawWindow(10, 8, 48, 25, tick);
+
+        px(63, 8, 96, 18, "#4a392a");
+        px(64, 9, 94, 16, "#1d3557");
+        px(65, 10, 92, 14, "#24436b");
+        drawPixelText("DUNDER MIFFLIN", 111, 13, "#faf5ea", "center");
+
+        drawWallClock(163, 9);
+
+        // Michael's Full-Width Corner Office at top (y = 46..130)
+        px(12, 51, 162, 72, "#9c7f62");
+        px(14, 53, 158, 68, "#b89c7c");
+        px(16, 55, 154, 64, "#c4aa8b");
+        drawPottedPlant(9, 37, true);
+        drawPottedPlant(168, 37, false);
 
         const mgrRoom = getManagerRoom();
         if (mgrRoom && mgrRoom.agents && mgrRoom.agents[0]) {
-          drawMichaelExecutive(mgrRoom.agents[0], mgrRoom, state.tick);
+          drawMichaelExecutive(mgrRoom.agents[0], mgrRoom, 93, 63, tick);
         }
-        drawMichaelGlassWalls();
 
-        drawBullpenIslands(state.tick);
+        // Glass blinds divider separating Michael's office from Reception corridor below
+        px(6, 125, 122, 5, "#6b4c32");
+        px(8, 126, 118, 3, "#a9d4e8");
+        for (let wx = 10; wx < 124; wx += 4) px(wx, 126, 2, 1, "#f2ece0");
+        px(128, 127, 28, 3, "#9c7e5d"); // doorway into bullpen corridor
+        px(156, 125, 24, 5, "#6b4c32");
+        px(158, 126, 20, 3, "#a9d4e8");
+
+        // MANAGER + YOU plaques
+        px(18, 49, 50, 11, "#5c3d24");
+        px(19, 50, 48, 9, "#b45309");
+        drawPixelText("MANAGER", 43, 51, "#fffbeb", "center");
+        px(72, 49, 25, 11, "#78350f");
+        px(73, 50, 23, 9, "#fbbf24");
+        drawPixelText("YOU", 84, 51, "#3b2312", "center");
+
+        // Reception & Scranton Props Corridor (y = 132..208)
+        drawWaterCooler(10, 134, tick);
+        drawFilingCabinet(26, 135);
+        drawCopier(50, 136, tick);
+        drawPaperBoxes(88, 136);
+
+        drawReceptionCounter(12, 173);
+        drawReceptionLogsTV(124, 152, tick);
+
+        // 4 Stacked Department Desk Islands down ONE continuous carpeted hallway
+        const rooms = getBullpenRooms();
+        const specs = [
+          { y: 214, title: "01 SALES", color: "#2563eb" },
+          { y: 344, title: "02 QA", color: "#c26d0a" },
+          { y: 474, title: "03 PIXEL ART", color: "#7c3aed" },
+          { y: 604, title: "04 BUILD & REL", color: "#059669" }
+        ];
+
+        // Tucked hallway props along the carpet margins between departments
+        drawPottedPlant(168, 204, false);
+        drawPottedPlant(9, 336, false);
+        drawPottedPlant(168, 466, false);
+        drawPottedPlant(9, 596, false);
+
+        for (let i = 0; i < Math.min(rooms.length, 4); i++) {
+          drawDeskIsland(rooms[i], 13, specs[i].y, specs[i].title, specs[i].color, tick);
+        }
+      }
+
+      /* ---------------- MAIN RENDER LOOP ---------------- */
+      function renderScene() {
+        ctx.imageSmoothingEnabled = false;
+        state.hitBoxes = [];
+        if (state.layoutMode === "narrow") {
+          renderNarrowScene(state.tick);
+        } else {
+          renderWideScene(state.tick);
+        }
       }
 
       function frameLoop(ts) {
@@ -1690,13 +2183,13 @@
         window.requestAnimationFrame(frameLoop);
       }
 
-      /* ---------------- CANVAS HIT-TESTING & FLOATING TOOLTIP ---------------- */
+      /* ---------------- HIT-TESTING & FLOATING TOOLTIP ---------------- */
       function clientToCanvasCoords(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return { x: -1, y: -1 };
         return {
-          x: ((clientX - rect.left) / rect.width) * CANVAS_W,
-          y: ((clientY - rect.top) / rect.height) * CANVAS_H
+          x: ((clientX - rect.left) / rect.width) * state.canvasW,
+          y: ((clientY - rect.top) / rect.height) * state.canvasH
         };
       }
 
@@ -1710,29 +2203,52 @@
         return null;
       }
 
+      function hitsEqual(a, b) {
+        if (!a && !b) return true;
+        if (!a || !b) return false;
+        if (a.kind !== b.kind) return false;
+        if (a.kind === "logs-tv") return true;
+        return a.agent && b.agent && a.agent.id === b.agent.id;
+      }
+
       function updateTooltip(hit, clientX, clientY) {
-        if (!hit) {
+        if (!hit || state.logsModalOpen) {
           els.tooltip.classList.remove("visible");
           canvas.style.cursor = "default";
           return;
         }
-        const { agent, room } = hit;
-        const nextStatus = CYCLE_ORDER[agent.status] || "WORKING";
+
         canvas.style.cursor = "pointer";
-        els.tooltip.innerHTML = `
-          <div class="tt-head">
-            <span class="tt-name">${escapeHtml(agent.name)}</span>
-            <span class="tt-badge st-${escapeHtml(agent.status)}">${escapeHtml(agent.status)}</span>
-          </div>
-          <div class="tt-role">${escapeHtml(room.name)} · ${escapeHtml(agent.role)}</div>
-          <div class="tt-task">${escapeHtml(agent.task || "Standing by")}</div>
-          <div class="tt-hint">Click desk to override &rarr; ${nextStatus}</div>
-        `;
+
+        if (hit.kind === "logs-tv") {
+          const count = state.liveEvents.length;
+          els.tooltip.innerHTML = `
+            <div class="tt-head">
+              <span class="tt-name">Reception Log Monitor</span>
+              <span class="tt-badge st-LOGS">${count} LOGS</span>
+            </div>
+            <div class="tt-task">Click to view Office Activity Logs</div>
+            <div class="tt-hint">Full timestamped history &amp; character filter</div>
+          `;
+        } else {
+          const { agent, room } = hit;
+          const nextStatus = CYCLE_ORDER[agent.status] || "WORKING";
+          els.tooltip.innerHTML = `
+            <div class="tt-head">
+              <span class="tt-name">${escapeHtml(agent.name)}</span>
+              <span class="tt-badge st-${escapeHtml(agent.status)}">${escapeHtml(agent.status)}</span>
+            </div>
+            <div class="tt-role">${escapeHtml(room.name)} · ${escapeHtml(agent.role)}</div>
+            <div class="tt-task">${escapeHtml(agent.task || "Standing by")}</div>
+            <div class="tt-hint">Click desk to override &rarr; ${nextStatus}</div>
+          `;
+        }
+
         els.tooltip.classList.add("visible");
 
         const pad = 12;
-        const tw = els.tooltip.offsetWidth || 210;
-        const th = els.tooltip.offsetHeight || 86;
+        const tw = els.tooltip.offsetWidth || 220;
+        const th = els.tooltip.offsetHeight || 88;
         let left = clientX + 14;
         let top = clientY + 14;
         if (left + tw > window.innerWidth - pad) left = clientX - tw - 12;
@@ -1790,16 +2306,16 @@
             }
           }
 
-          els.syncState.textContent = "HOOKS 1.5s";
+          els.syncState.textContent = "· 1.5s";
           updateCountersAndBars();
           renderScene();
 
-          if (state.hoveredAgentId) {
-            const found = findAgentById(state.hoveredAgentId);
-            if (found) updateTooltip(found, state.pointerClientX, state.pointerClientY);
+          if (state.hoveredHit && state.hoveredHit.kind === "agent") {
+            const found = findAgentById(state.hoveredHit.agent.id);
+            if (found) updateTooltip({ kind: "agent", ...found }, state.pointerClientX, state.pointerClientY);
           }
-        } catch (err) {
-          els.syncState.textContent = "OFFLINE";
+        } catch {
+          els.syncState.textContent = "· OFFLINE";
         }
       }
 
@@ -1808,7 +2324,7 @@
         const found = findAgentById(agentId);
         if (!found) return;
 
-        const { agent } = found;
+        const { agent, room } = found;
         const prevStatus = agent.status;
         const nextStatus = CYCLE_ORDER[prevStatus] || "WORKING";
 
@@ -1819,7 +2335,6 @@
         if (agent.isPlayer) {
           const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "coffee" : "typing";
           triggerBossReaction(mode, `Manual override: Michael → ${nextStatus}!`, `You → ${nextStatus}`);
-          pushLocalWire("Michael", `manual → ${nextStatus}`);
         } else {
           const custom = COWORKER_QUOTES[agent.id] && COWORKER_QUOTES[agent.id][nextStatus];
           const mode =
@@ -1835,12 +2350,20 @@
             custom || `${agent.name} → ${nextStatus}`,
             `Override: ${agent.name.split(" ")[0]} → ${nextStatus}`
           );
-          pushLocalWire(agent.name.split(" ")[0], `${prevStatus} → ${nextStatus}`);
         }
 
+        pushLocalEvent(agent.name.split(" ")[0], `Manual status override: ${prevStatus} -> ${nextStatus}`, {
+          character: agent.name,
+          agent_id: agent.id,
+          department: room.name,
+          status: nextStatus,
+          tool: "manual_override",
+          event: "StatusOverride"
+        });
+
         renderScene();
-        if (state.hoveredAgentId === agentId) {
-          updateTooltip(found, state.pointerClientX, state.pointerClientY);
+        if (state.hoveredHit && state.hoveredHit.kind === "agent" && state.hoveredHit.agent.id === agentId) {
+          updateTooltip({ kind: "agent", ...found }, state.pointerClientX, state.pointerClientY);
         }
 
         try {
@@ -1853,17 +2376,14 @@
           if (!res.ok || !payload.ok) throw new Error(payload.error || `HTTP ${res.status}`);
           if (payload.agent && payload.agent.status) agent.status = payload.agent.status;
           if (typeof payload.revision === "number") state.revision = payload.revision;
-          els.syncState.textContent = "SAVED";
-        } catch (err) {
+          els.syncState.textContent = "· SAVED";
+        } catch {
           agent.status = prevStatus;
-          els.syncState.textContent = "SAVE ERR";
+          els.syncState.textContent = "· ERR";
         } finally {
           state.inFlightIds.delete(agentId);
           updateCountersAndBars();
           renderScene();
-          if (state.hoveredAgentId === agentId) {
-            updateTooltip(found, state.pointerClientX, state.pointerClientY);
-          }
         }
       }
 
@@ -1875,7 +2395,7 @@
         els.pauseIcon.innerHTML = state.paused ? "&#9654;" : "&#10074;&#10074;";
         els.pauseLabel.textContent = state.paused ? "Resume" : "Pause";
         els.livePillText.textContent = state.paused ? "PAUSED" : "LIVE";
-        els.syncState.textContent = state.paused ? "PAUSED" : "HOOKS 1.5s";
+        els.syncState.textContent = state.paused ? "· PAUSED" : "· 1.5s";
 
         if (state.paused) {
           state.bossAction = "meeting";
@@ -1903,17 +2423,16 @@
         state.pointerClientY = e.clientY;
         const pt = clientToCanvasCoords(e.clientX, e.clientY);
         const hit = findHitAt(pt.x, pt.y);
-        const nextId = hit ? hit.agent.id : null;
-        if (nextId !== state.hoveredAgentId) {
-          state.hoveredAgentId = nextId;
+        if (!hitsEqual(hit, state.hoveredHit)) {
+          state.hoveredHit = hit;
           renderScene();
         }
         updateTooltip(hit, e.clientX, e.clientY);
       });
 
       canvas.addEventListener("pointerleave", () => {
-        if (state.hoveredAgentId !== null) {
-          state.hoveredAgentId = null;
+        if (state.hoveredHit !== null) {
+          state.hoveredHit = null;
           renderScene();
         }
         updateTooltip(null, 0, 0);
@@ -1922,7 +2441,12 @@
       canvas.addEventListener("click", (e) => {
         const pt = clientToCanvasCoords(e.clientX, e.clientY);
         const hit = findHitAt(pt.x, pt.y);
-        if (hit && hit.agent && hit.agent.id) {
+        if (!hit) return;
+        if (hit.kind === "logs-tv") {
+          openLogsModal();
+          return;
+        }
+        if (hit.kind === "agent" && hit.agent && hit.agent.id) {
           cycleAgentStatus(hit.agent.id);
         }
       });
@@ -1933,15 +2457,25 @@
         const emote = btn.dataset.bossEmote;
         if (emote === "coffee") {
           triggerBossReaction("coffee", "Nothing beats coffee in a World's Best Boss mug.", "Emote · Sip Mug", 5000);
-          pushLocalWire("Michael", "sipped World's Best Boss mug");
+          pushLocalEvent("Michael", "Sipped from World's Best Boss mug", { character: "Michael Scott", department: "Manager", status: "IDLE", event: "Emote" });
         } else if (emote === "celebrate") {
           triggerBossReaction("celebrate", "Dundie Award for the whole Scranton branch!", "Emote · Dundie", 5000);
-          pushLocalWire("Michael", "raised a gleaming Dundie!");
+          pushLocalEvent("Michael", "Raised a gleaming Dundie trophy!", { character: "Michael Scott", department: "Manager", status: "DONE", event: "Emote" });
         } else if (emote === "meeting") {
           triggerBossReaction("meeting", "CONFERENCE ROOM, FIVE MINUTES!", "Emote · Meeting", 5000);
-          pushLocalWire("Michael", "called a Conference Room meeting");
+          pushLocalEvent("Michael", "Called a Conference Room meeting!", { character: "Michael Scott", department: "Manager", status: "WORKING", event: "Emote" });
         }
         renderScene();
+      });
+
+      els.openLogsHintBtn.addEventListener("click", openLogsModal);
+      els.closeLogsBtn.addEventListener("click", closeLogsModal);
+      els.logsModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.logsModalBackdrop) closeLogsModal();
+      });
+      els.logCharFilter.addEventListener("change", () => {
+        state.logFilterChar = els.logCharFilter.value || "ALL";
+        renderLogsModal();
       });
 
       els.searchInput.addEventListener("input", () => {
@@ -1979,15 +2513,38 @@
 
       document.addEventListener("keydown", (e) => {
         resetUserIdleTimer();
+        if (e.key === "Escape" && state.logsModalOpen) {
+          e.preventDefault();
+          closeLogsModal();
+          return;
+        }
         const tag = document.activeElement && document.activeElement.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
         if (e.key === "p" || e.key === "P") {
           e.preventDefault();
           togglePause();
         }
       });
 
-      // Start!
+      // Responsive ResizeObserver watching the scrollable stage width (rAF-debounced)
+      if (typeof ResizeObserver !== "undefined") {
+        let resizeRaf = 0;
+        const ro = new ResizeObserver((entries) => {
+          const entry = entries[entries.length - 1];
+          const width = entry && entry.contentRect ? entry.contentRect.width : window.innerWidth;
+          if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+          resizeRaf = window.requestAnimationFrame(() => {
+            resizeRaf = 0;
+            applyResponsiveMode(width);
+          });
+        });
+        ro.observe(els.stageScroll);
+      } else {
+        window.addEventListener("resize", () => applyResponsiveMode(els.stageScroll.clientWidth || window.innerWidth));
+      }
+
+      // Initialize layout immediately
+      applyResponsiveMode(els.stageScroll.clientWidth || window.innerWidth);
       resetUserIdleTimer();
       fetchAgents({ isPoll: false });
       window.setInterval(() => fetchAgents({ isPoll: true }), POLL_MS);
