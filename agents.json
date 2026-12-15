@@ -2,54 +2,54 @@
   "schema": "the-office-v2",
   "studio": "The Office",
   "branch": "Dunder Mifflin \u2014 Scranton Branch",
-  "revision": 12,
-  "updated_at": "2026-12-15T11:19:14+00:00",
+  "revision": 45,
+  "updated_at": "2026-12-15T11:35:17+00:00",
   "boss_state": {
     "action": "celebrate",
     "quote": "Turn complete! Dundies for the whole Scranton branch!",
     "event_label": "Stop \u00b7 Turn complete",
-    "updated_at": "2026-12-15T11:16:15+00:00"
+    "updated_at": "2026-12-15T11:33:35+00:00"
   },
   "live_events": [
     {
-      "time": "2026-12-15T11:19:14+00:00",
-      "speaker": "Erin",
-      "text": "WORKING -> DONE"
-    },
-    {
-      "time": "2026-12-15T11:19:13+00:00",
-      "speaker": "Erin",
+      "time": "2026-12-15T11:35:17+00:00",
+      "speaker": "Michael",
       "text": "IDLE -> WORKING"
     },
     {
-      "time": "2026-12-15T11:19:09+00:00",
-      "speaker": "Erin",
+      "time": "2026-12-15T11:35:15+00:00",
+      "speaker": "Michael",
       "text": "DONE -> IDLE"
     },
     {
-      "time": "2026-12-15T11:16:38+00:00",
-      "speaker": "Dwight",
+      "time": "2026-12-15T11:33:58+00:00",
+      "speaker": "Michael",
       "text": "WORKING -> DONE"
     },
     {
-      "time": "2026-12-15T11:16:37+00:00",
+      "time": "2026-12-15T11:33:56+00:00",
+      "speaker": "Michael",
+      "text": "IDLE -> WORKING"
+    },
+    {
+      "time": "2026-12-15T11:33:55+00:00",
+      "speaker": "Michael",
+      "text": "DONE -> IDLE"
+    },
+    {
+      "time": "2026-12-15T11:33:50+00:00",
       "speaker": "Dwight",
       "text": "IDLE -> WORKING"
     },
     {
-      "time": "2026-12-15T11:16:33+00:00",
+      "time": "2026-12-15T11:33:46+00:00",
       "speaker": "Dwight",
       "text": "DONE -> IDLE"
     },
     {
-      "time": "2026-12-15T11:16:15+00:00",
+      "time": "2026-12-15T11:33:35+00:00",
       "speaker": "Antigravity",
       "text": "Turn completed"
-    },
-    {
-      "time": "2026-12-15T11:16:00+00:00",
-      "speaker": "Meredith",
-      "text": "DONE: Finished update_steps"
     }
   ],
   "rooms": [
@@ -67,7 +67,7 @@
           "name": "Michael Scott",
           "role": "Regional Manager",
           "task": "Turn completed",
-          "status": "DONE",
+          "status": "WORKING",
           "isPlayer": true,
           "avatar": {
             "skin": "#f2c19c",
@@ -114,7 +114,7 @@
           "name": "Dwight Schrute",
           "role": "Asst. (to the) RM",
           "task": "Auditing beet yields & top sales",
-          "status": "DONE",
+          "status": "WORKING",
           "avatar": {
             "skin": "#f4c7a1",
             "hair": "#6b4423",
@@ -131,7 +131,7 @@
           "id": "agt-pam",
           "name": "Pam Beesly",
           "role": "Sales & Reception",
-          "task": "Read agents.json",
+          "task": "Read final_step_44.png",
           "status": "DONE",
           "avatar": {
             "skin": "#fae0cc",
@@ -145,7 +145,7 @@
             "deskProp": "sketch"
           },
           "last_tool": "read_file",
-          "last_event_at": "2026-12-15T11:15:50+00:00"
+          "last_event_at": "2026-12-15T11:33:21+00:00"
         },
         {
           "id": "agt-ryan",
@@ -297,7 +297,7 @@
           "id": "agt-oscar",
           "name": "Oscar Martinez",
           "role": "Shader Architect",
-          "task": "Actually, tuned the CSS grid",
+          "task": "Wrote index.html",
           "status": "DONE",
           "avatar": {
             "skin": "#c98f65",
@@ -309,7 +309,9 @@
             "facialHair": "none",
             "mug": "#38bdf8",
             "deskProp": "note"
-          }
+          },
+          "last_tool": "write_file",
+          "last_event_at": "2026-12-15T11:31:45+00:00"
         },
         {
           "id": "agt-toby",
@@ -375,7 +377,7 @@
             "deskProp": "note"
           },
           "last_tool": "update_steps",
-          "last_event_at": "2026-12-15T11:16:00+00:00"
+          "last_event_at": "2026-12-15T11:33:21+00:00"
         },
         {
           "id": "agt-darryl",
@@ -399,7 +401,7 @@
           "id": "agt-kelly",
           "name": "Kelly Kapoor",
           "role": "Release Comms",
-          "task": "Writing dramatic patch notes",
+          "task": "send message 5b43e7a4-ca38-4805-b4d5-78f86d\u2026",
           "status": "DONE",
           "avatar": {
             "skin": "#b87a52",
@@ -411,7 +413,9 @@
             "facialHair": "none",
             "mug": "#f472b6",
             "deskProp": "phone"
-          }
+          },
+          "last_tool": "send_message",
+          "last_event_at": "2026-12-15T11:33:10+00:00"
         }
       ]
     }
