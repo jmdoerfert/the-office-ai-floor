@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Office — Dunder Mifflin Scranton Live Floor</title>
+  <style>
+    :root {
+      --bg-void: #070a11;
+      --carpet-a: #111827;
+      --carpet-b: #141d2f;
+      --wall-outer: #2b3854;
+      --wall-outer-hi: #41537a;
+      --wall-dark: #05070d;
+      --partition: #475569;
+      --partition-hi: #7c8ea8;
+      --partition-shadow: rgba(5, 7, 13, 0.7);
+      --wood-wall: #7c4d27;
+      --wood-hi: #a96d3b;
+      --text-main: #edf2fb;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+
+      --working: #22d3ee;
+      --working-bg: rgba(34, 211, 238, 0.16);
+      --working-border: #0e7490;
+
+      --done: #34d399;
+      --done-bg: rgba(52, 211, 153, 0.16);
+      --done-border: #047857;
+
+      --idle: #f59e0b;
+      --idle-bg: rgba(245, 158, 11, 0.15);
+      --idle-border: #92400e;
+
+      --boss: #fbbf24;
+      --boss-bg: rgba(251, 191, 36, 0.15);
+
+      --font-mono: 'Cascadia Mono', 'Consolas', 'Courier New', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      image-rendering: pixelated;
+      -webkit-font-smoothing: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.05), transparent 40%),
+        radial-gradient(circle at 80% 100%, rgba(56, 189, 248, 0.05), transparent 42%);
+    }
+
+    /* Subtle CRT scanline texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.07) 0px,
+        rgba(0, 0, 0, 0.07) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.35;
+    }
+
+    body.is-paused .office-room *,
+    body.is-paused .office-room *::before,
+    body.is-paused .office-room *::after {
+      animation-play-state: paused !important;
+    }
+
+    /* ---------------- COMPACT TOP BAR ---------------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0b101c;
+      border-bottom: 2px solid var(--wall-outer);
+      box-shadow: 0 3px 0 var(--wall-dark);
+      padding: 6px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      background: #162036;
+      border: 2px solid #475a80;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      line-height: 1;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 5px;
+      border: 1px solid var(--done-border);
+      background: var(--done-bg);
+      color: var(--done);
+      text-transform: uppercase;
+    }
+
+    .live-pill .led {
+      width: 5px;
+      height: 5px;
+      background: var(--done);
+      animation: led-blink 1.2s steps(2, end) infinite;
+    }
+
+    body.is-paused .live-pill {
+      border-color: var(--idle-border);
+      background: var(--idle-bg);
+      color: var(--idle);
+    }
+
+    body.is-paused .live-pill .led {
+      background: var(--idle);
+      animation: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 130px;
+      max-width: 220px;
+      min-width: 110px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 7px;
+      pointer-events: none;
+      width: 11px;
+      height: 11px;
+      opacity: 0.8;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #070b13;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 22px 4px 23px;
+      border: 2px solid var(--wall-outer);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--working);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      background: #070b13;
+      border: 2px solid var(--wall-outer);
+      padding: 1px;
+      gap: 1px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover {
+      background: #172036;
+      color: #fff;
+    }
+
+    .filter-btn .count {
+      font-size: 9px;
+      opacity: 0.85;
+    }
+
+    .filter-btn .dot {
+      width: 5px;
+      height: 5px;
+      display: inline-block;
+    }
+    .filter-btn[data-filter="WORKING"] .dot { background: var(--working); }
+    .filter-btn[data-filter="DONE"] .dot { background: var(--done); }
+    .filter-btn[data-filter="IDLE"] .dot { background: var(--idle); }
+
+    .filter-btn.active {
+      background: #1e2a45;
+      border-color: var(--wall-outer-hi);
+      color: #fff;
+    }
+    .filter-btn.active[data-filter="WORKING"] {
+      background: var(--working-bg);
+      border-color: var(--working);
+      color: var(--working);
+    }
+    .filter-btn.active[data-filter="DONE"] {
+      background: var(--done-bg);
+      border-color: var(--done);
+      color: var(--done);
+    }
+    .filter-btn.active[data-filter="IDLE"] {
+      background: var(--idle-bg);
+      border-color: var(--idle);
+      color: var(--idle);
+    }
+
+    .pause-btn {
+      appearance: none;
+      background: #182238;
+      color: #f8fafc;
+      border: 2px solid var(--wall-outer-hi);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 78px;
+      justify-content: center;
+    }
+
+    .pause-btn:hover {
+      border-color: #60a5fa;
+      background: #22304f;
+    }
+
+    .pause-btn.paused {
+      background: var(--idle-bg);
+      border-color: var(--idle);
+      color: #fde68a;
+    }
+
+    /* ---------------- SINGLE-ROOM CONTINUOUS OFFICE FLOOR ---------------- */
+    .main-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 10px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .office-room {
+      border: 3px solid var(--wall-outer);
+      box-shadow: 0 0 0 2px var(--wall-dark), 0 6px 0 var(--wall-dark);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* ONE CONTINUOUS SCRANTON CARPET ACROSS THE ENTIRE OFFICE */
+      background-color: var(--carpet-a);
+      background-image:
+        linear-gradient(45deg, var(--carpet-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--carpet-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--carpet-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--carpet-b) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    /* Thin North Architectural Wall */
+    .north-wall {
+      background: linear-gradient(180deg, #1b2439 0%, #131b2c 100%);
+      border-bottom: 3px solid var(--wall-outer);
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      position: relative;
+    }
+
+    .north-wall::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #38bdf8 0px,
+        #38bdf8 26px,
+        #1e293b 26px,
+        #1e293b 38px
+      );
+      opacity: 0.35;
+    }
+
+    .dm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .dm-plaque {
+      background: #0c172b;
+      border: 1px solid #60a5fa;
+      color: #f8fafc;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 1px 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .dm-sub {
+      color: var(--text-dim);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poll-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      color: #93c5fd;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .poll-badge .p-dot {
+      width: 5px;
+      height: 5px;
+      background: #38bdf8;
+      animation: led-blink 1.5s steps(2, end) infinite;
+    }
+
+    /* ---------------- COMPACT TOP ZONE: MANAGER CORNER OFFICE + BREAK/FEED ---------------- */
+    .top-floor-zone {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(175px, 0.85fr);
+      border-bottom: 3px solid var(--partition);
+      position: relative;
+    }
+
+    @media (max-width: 540px) {
+      .top-floor-zone {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Compact Wood-Trimmed Corner Office on the same carpet */
+    .manager-corner {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(124, 77, 39, 0.1) 0px,
+          rgba(124, 77, 39, 0.1) 14px,
+          rgba(59, 35, 18, 0.12) 14px,
+          rgba(59, 35, 18, 0.12) 16px
+        );
+      border-right: 3px solid var(--wood-wall);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Venetian blinds glass partition strip */
+    .manager-corner::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 20px;
+      right: -3px;
+      width: 3px;
+      background: repeating-linear-gradient(
+        0deg,
+        #93c5fd 0px,
+        #93c5fd 2px,
+        #1e293b 2px,
+        #1e293b 4px
+      );
+      opacity: 0.8;
+    }
+
+    @media (max-width: 540px) {
+      .manager-corner {
+        border-right: none;
+        border-bottom: 3px solid var(--wood-wall);
+      }
+      .manager-corner::after {
+        display: none;
+      }
+    }
+
+    /* Transparent clickable executive desk directly on office floor */
+    .manager-desk-spot {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      width: 148px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .manager-desk-spot:hover {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .manager-desk-spot.dimmed {
+      opacity: 0.55;
+    }
+
+    .manager-desk-spot svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .manager-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .manager-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .manager-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mgr-plaque {
+      background: #b45309;
+      border: 1px solid #fde68a;
+      color: #fffbeb;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 1px 5px;
+      text-transform: uppercase;
+    }
+
+    .you-tag {
+      font-size: 9px;
+      font-weight: 800;
+      color: #fde68a;
+      background: var(--boss-bg);
+      border: 1px solid var(--boss);
+      padding: 1px 4px;
+    }
+
+    .michael-quote {
+      font-size: 10px;
+      line-height: 1.3;
+      color: #e2e8f0;
+      background: rgba(8, 12, 20, 0.55);
+      border-left: 2px solid var(--boss);
+      padding: 3px 6px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .manager-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .boss-sync-text {
+      font-size: 9px;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    .boss-mini-btns {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .boss-mini-btn {
+      appearance: none;
+      background: rgba(24, 34, 56, 0.85);
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+
+    .boss-mini-btn:hover {
+      border-color: var(--boss);
+      color: #fef08a;
+    }
+
+    /* Compact Break Nook & Live Hook Feed (right of Manager's office) */
+    .break-feed-zone {
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      background: rgba(10, 15, 26, 0.35);
+      min-width: 0;
+    }
+
+    .break-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .break-title {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .mini-furniture-svg {
+      height: 18px;
+      width: auto;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .wire-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 9px;
+      color: #9fb0cc;
+    }
+
+    .wire-list li {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wire-list li strong {
+      color: #fde68a;
+    }
+
+    /* ---------------- OPEN BULLPEN CARPET WITH THIN CUBICLE PARTITIONS ---------------- */
+    .open-bullpen {
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+      position: relative;
+    }
+
+    /* Subtle carpeted vertical center aisle runner */
+    .open-bullpen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(148, 163, 184, 0.14) 0px,
+        rgba(148, 163, 184, 0.14) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      pointer-events: none;
+    }
+
+    @media (max-width: 440px) {
+      .open-bullpen {
+        grid-template-columns: 1fr;
+      }
+      .open-bullpen::before {
+        display: none;
+      }
+    }
+
+    /* Team Zone: NO heavy outer box! Just thin low cubicle partition walls on shared carpet */
+    .dept-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dept-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .dept-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .dept-code {
+      font-size: 9px;
+      font-weight: 800;
+      color: #070b14;
+      background: var(--room-accent, #38bdf8);
+      padding: 1px 4px;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .dept-name {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dept-mini-counts {
+      font-size: 9px;
+      font-weight: 700;
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mc-w { color: var(--working); }
+    .mc-d { color: var(--done); }
+    .mc-i { color: var(--idle); }
+
+    /* Thin 2px Cubicle Partition Wall "+" dividing 4 desks on the SAME carpet */
+    .cubicle-quad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      position: relative;
+      border-top: 2px solid var(--partition);
+      border-left: 2px solid var(--partition);
+      border-right: 2px solid var(--partition);
+      border-bottom: 2px dashed rgba(71, 85, 105, 0.45);
+      /* Transparent so the single shared Scranton carpet shows straight through! */
+      background: transparent;
+    }
+
+    /* Tiny aluminum cubicle corner posts */
+    .cubicle-quad::before,
+    .cubicle-quad::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 5px;
+      height: 5px;
+      background: var(--partition-hi);
+      pointer-events: none;
+    }
+    .cubicle-quad::before { left: -3px; }
+    .cubicle-quad::after { right: -3px; }
+
+    /* Individual Worker Desk Spot — NO dark card box, directly on carpet! */
+    .desk-spot {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-right: 2px solid rgba(71, 85, 105, 0.65);
+      border-bottom: 2px solid rgba(71, 85, 105, 0.65);
+      padding: 4px 4px 5px;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: background 0.1s ease;
+    }
+
+    /* Remove trailing partition edges on right & bottom cells */
+    .desk-spot:nth-child(2n) {
+      border-right: none;
+    }
+    .desk-spot:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .desk-spot:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .desk-spot:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    .desk-spot.is-working {
+      background: radial-gradient(circle at 50% 34%, rgba(34, 211, 238, 0.11), transparent 72%);
+    }
+
+    .desk-spot.is-done {
+      background: radial-gradient(circle at 50% 34%, rgba(52, 211, 153, 0.08), transparent 72%);
+    }
+
+    .desk-spot.is-saving {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .desk-spot.flash-update {
+      animation: spot-flash 0.55s steps(3, end);
+    }
+
+    .sprite-wrap {
+      width: 100%;
+      max-width: 122px;
+      aspect-ratio: 64 / 36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .pixel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    /* Compact Nameplate + Tiny Status Badge directly under desk */
+    .nameplate-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .worker-name {
+      font-size: 10px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 1px 1px 0 #05070d;
+    }
+
+    .tiny-badge {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0px 4px;
+      line-height: 1.35;
+      border: 1px solid;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tiny-badge.st-WORKING {
+      color: var(--working);
+      background: var(--working-bg);
+      border-color: var(--working-border);
+    }
+    .tiny-badge.st-DONE {
+      color: var(--done);
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+    .tiny-badge.st-IDLE {
+      color: var(--idle);
+      background: var(--idle-bg);
+      border-color: var(--idle-border);
+    }
+
+    .worker-task {
+      font-size: 9px;
+      color: #93a6c4;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+      padding: 0 2px;
+    }
+
+    .desk-spot.is-working .worker-task {
+      color: #bae6fd;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 24px 14px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+
+    .reset-btn {
+      margin-top: 8px;
+      background: #1d2a45;
+      color: #fff;
+      border: 2px solid var(--working);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    /* ---------------- COMPACT FOOTER BAR ---------------- */
+    .statusbar {
+      border-top: 2px solid var(--wall-outer);
+      background: #090d17;
+      padding: 5px 10px;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .statusbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .status-log {
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-log .prompt {
+      color: var(--boss);
+      font-weight: 700;
+    }
+
+    .status-log.error {
+      color: #fca5a5;
+    }
+
+    .clock-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 9px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .clock-meta strong {
+      color: var(--text-dim);
+    }
+
+    /* ---------------- PIXEL ANIMATIONS ---------------- */
+    @keyframes led-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+    @keyframes type-left {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(1px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes type-right {
+      0% { transform: translateY(1px); }
+      50% { transform: translateY(0px); }
+      100% { transform: translateY(1px); }
+    }
+    @keyframes head-bob {
+      0%, 75% { transform: translateY(0px); }
+      76%, 100% { transform: translateY(1px); }
+    }
+    @keyframes code-pulse-a {
+      0% { opacity: 1; }
+      33% { opacity: 0.35; }
+      66% { opacity: 0.9; }
+      100% { opacity: 1; }
+    }
+    @keyframes code-pulse-b {
+      0% { opacity: 0.4; }
+      40% { opacity: 1; }
+      80% { opacity: 0.5; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes dot-hop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1px); }
+    }
+    @keyframes done-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1px); }
+    }
+    @keyframes zzz-drift {
+      0% { opacity: 0; transform: translate(0px, 1px); }
+      40% { opacity: 0.95; transform: translate(1px, 0px); }
+      100% { opacity: 0; transform: translate(3px, -2px); }
+    }
+    @keyframes steam-rise {
+      0% { opacity: 0.2; transform: translateY(1px); }
+      50% { opacity: 0.7; transform: translateY(0px); }
+      100% { opacity: 0.1; transform: translateY(-2px); }
+    }
+    @keyframes boss-cheer {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes boss-sip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes boss-shake {
+      0% { transform: translateX(0px); }
+      25% { transform: translateX(-1px); }
+      50% { transform: translateX(1px); }
+      75% { transform: translateX(-1px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes spot-flash {
+      0% { background: rgba(34, 211, 238, 0.28); }
+      100% { background: transparent; }
+    }
+
+    .is-working .hand-left { animation: type-left 0.24s steps(2, end) infinite; }
+    .is-working .hand-right { animation: type-right 0.24s steps(2, end) infinite; }
+    .is-working .worker-head { animation: head-bob 1.1s steps(2, end) infinite; }
+    .is-working .code-line-1 { animation: code-pulse-a 0.9s steps(3, end) infinite; }
+    .is-working .code-line-2 { animation: code-pulse-b 0.75s steps(3, end) infinite; }
+    .is-working .code-line-3 { animation: code-pulse-a 1.1s steps(3, end) infinite; }
+    .is-working .code-cursor { animation: cursor-blink 0.55s steps(2, end) infinite; }
+    .is-working .typing-dot-1 { animation: dot-hop 0.7s steps(2, end) infinite; }
+    .is-working .typing-dot-2 { animation: dot-hop 0.7s steps(2, end) 0.18s infinite; }
+    .is-working .typing-dot-3 { animation: dot-hop 0.7s steps(2, end) 0.36s infinite; }
+    .is-done .done-badge { animation: done-float 1.6s steps(2, end) infinite; }
+    .is-idle .zzz-1 { animation: zzz-drift 2.4s steps(4, end) infinite; }
+    .is-idle .zzz-2 { animation: zzz-drift 2.4s steps(4, end) 1.2s infinite; }
+    .is-idle .idle-led { animation: led-blink 1.8s steps(2, end) infinite; }
+    .steam-1 { animation: steam-rise 2.2s steps(3, end) infinite; }
+
+    .boss-mode-typing .boss-hand-l { animation: type-left 0.18s steps(2, end) infinite; }
+    .boss-mode-typing .boss-hand-r { animation: type-right 0.18s steps(2, end) infinite; }
+    .boss-mode-typing .boss-head { animation: head-bob 0.6s steps(2, end) infinite; }
+    .boss-mode-celebrate .boss-arms-up { animation: boss-cheer 0.38s steps(2, end) infinite; }
+    .boss-mode-celebrate .dundie-sparkle { animation: led-blink 0.4s steps(2, end) infinite; }
+    .boss-mode-coffee .boss-mug-hand { animation: boss-sip 1.3s steps(2, end) infinite; }
+    .boss-mode-shock .boss-head { animation: boss-shake 0.25s steps(2, end) infinite; }
+    .boss-mode-shock .boss-arms-up { animation: boss-cheer 0.25s steps(2, end) infinite; }
+    .boss-mode-meeting .boss-arms-up { animation: boss-cheer 0.65s steps(2, end) infinite; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="8" height="11" fill="#e2e8f0" />
+            <rect x="3" y="4" width="6" height="1" fill="#1e3a8a" />
+            <rect x="3" y="6" width="5" height="1" fill="#38bdf8" />
+            <rect x="3" y="8" width="6" height="1" fill="#64748b" />
+            <rect x="10" y="7" width="4" height="6" fill="#fbbf24" />
+            <rect x="14" y="8" width="1" height="3" fill="#fbbf24" />
+          </svg>
+        </div>
+        <h1>The Office</h1>
+        <span class="live-pill" id="livePill">
+          <span class="led"></span>
+          <span id="livePillText">LIVE</span>
+        </span>
+      </div>
+
+      <div class="controls">
+        <label class="search-wrap" aria-label="Search characters and tasks">
+          <svg class="search-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="2" width="5" height="2" fill="#64748b" />
+            <rect x="2" y="4" width="2" height="5" fill="#64748b" />
+            <rect x="9" y="4" width="2" height="5" fill="#64748b" />
+            <rect x="4" y="9" width="5" height="2" fill="#64748b" />
+            <rect x="10" y="10" width="2" height="2" fill="#94a3b8" />
+            <rect x="12" y="12" width="2" height="2" fill="#94a3b8" />
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search floor..." autocomplete="off" />
+          <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </label>
+
+        <div class="filter-group" role="group" aria-label="Filter agents by status">
+          <button class="filter-btn active" type="button" data-filter="ALL">All <span class="count" id="countAll">0</span></button>
+          <button class="filter-btn" type="button" data-filter="WORKING"><span class="dot"></span>W <span class="count" id="countWorking">0</span></button>
+          <button class="filter-btn" type="button" data-filter="DONE"><span class="dot"></span>D <span class="count" id="countDone">0</span></button>
+          <button class="filter-btn" type="button" data-filter="IDLE"><span class="dot"></span>I <span class="count" id="countIdle">0</span></button>
+        </div>
+
+        <button id="pauseBtn" class="pause-btn" type="button" aria-pressed="false" title="Pause or resume animations & polling (P)">
+          <span id="pauseIcon" aria-hidden="true">&#10074;&#10074;</span>
+          <span id="pauseLabel">Pause</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ONE SINGLE CONTINUOUS SCRANTON OFFICE ROOM -->
+    <div class="office-room" id="officeRoom">
+      <div class="north-wall">
+        <div class="dm-brand">
+          <span class="dm-plaque">Dunder Mifflin</span>
+          <span class="dm-sub">SCRANTON SUITE 200 · CLICK ANY DESK TO OVERRIDE</span>
+        </div>
+        <span class="poll-badge" title="Auto-polling /api/agents every 1.5 seconds for live Antigravity hooks">
+          <span class="p-dot"></span>
+          <span id="pollStatusText">HOOKS 1.5s</span>
+        </span>
+      </div>
+
+      <!-- COMPACT MANAGER CORNER OFFICE + BREAK/LIVE FEED ON SAME FLOOR -->
+      <section class="top-floor-zone" aria-label="Manager Corner Office and Live Activity Feed">
+        <div id="managerMount"></div>
+
+        <aside class="break-feed-zone" aria-label="Scranton Break Nook and Live Hook Feed">
+          <div class="break-top">
+            <span class="break-title">Live Hook Wire</span>
+            <!-- Tiny pixel Water Cooler + Copier + Paper Stack -->
+            <svg class="mini-furniture-svg" viewBox="0 0 64 18" shape-rendering="crispEdges" aria-hidden="true">
+              <!-- Potted Plant -->
+              <rect x="2" y="12" width="4" height="5" fill="#92400e"/>
+              <rect x="1" y="8" width="6" height="4" fill="#22c55e"/>
+              <rect x="3" y="6" width="2" height="2" fill="#4ade80"/>
+              <!-- Water Cooler -->
+              <rect x="12" y="9" width="7" height="8" fill="#cbd5e1"/>
+              <rect x="13" y="3" width="5" height="6" fill="#38bdf8"/>
+              <rect x="14" y="4" width="1" height="3" fill="#bae6fd"/>
+              <rect x="13" y="11" width="1" height="1" fill="#38bdf8"/>
+              <rect x="17" y="11" width="1" height="1" fill="#ef4444"/>
+              <!-- Paper Boxes -->
+              <rect x="24" y="11" width="10" height="6" fill="#d6b88d"/>
+              <rect x="26" y="13" width="6" height="2" fill="#1e3a8a"/>
+              <!-- Copier -->
+              <rect x="38" y="7" width="16" height="10" fill="#475569"/>
+              <rect x="39" y="8" width="14" height="3" fill="#64748b"/>
+              <rect x="50" y="9" width="2" height="1" fill="#34d399"/>
+              <rect x="54" y="10" width="4" height="2" fill="#f8fafc"/>
+              <!-- Dundie -->
+              <rect x="60" y="10" width="3" height="7" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <ul class="wire-list" id="wireList">
+            <li><strong>Michael:</strong> Waiting for live Antigravity hooks...</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ONE SHARED CARPET BULLPEN WITH 4 THIN-WALLED CUBICLE CLUSTERS -->
+      <section id="bullpenMount" class="open-bullpen" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <div class="statusbar-inner">
+      <div id="statusLog" class="status-log">
+        <span class="prompt">&gt;</span>
+        <span id="statusLogText">Connecting to The Office live floor...</span>
+      </div>
+      <div class="clock-meta">
+        <span>SYNC: <strong id="syncState">agents.json</strong></span>
+        <span>TIME: <strong id="floorClock">--:--:--</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const POLL_MS = 1500;
+      const CYCLE_ORDER = {
+        WORKING: "DONE",
+        DONE: "IDLE",
+        IDLE: "WORKING"
+      };
+
+      const COWORKER_QUOTES = {
+        "agt-jim": { WORKING: "Jimbo's closing deals!", DONE: "Big Tuna nailed it!", IDLE: "Jim, stop looking at the camera!" },
+        "agt-dwight": { WORKING: "Good hustle, Dwight!", DONE: "Bears. Beets. Done!", IDLE: "Dwight's checking his beet farm." },
+        "agt-pam": { WORKING: "Pam-a-lama-ding-dong!", DONE: "Pam crushed it!", IDLE: "Pam's taking a teapot break." },
+        "agt-ryan": { WORKING: "Wunderkind is coding!", DONE: "Ryan finished—no fire!", IDLE: "Ryan's pitching WUPHF..." },
+        "agt-stanley": { WORKING: "Must be Pretzel Day!", DONE: "Stanley finished early!", IDLE: "Stanley's on his crossword." },
+        "agt-toby": { WORKING: "NO! Toby's doing HR!", DONE: "NO! GOD! PLEASE NO!", IDLE: "Toby's quiet in the Annex." },
+        "agt-kevin": { WORKING: "Kevin's crunching JS!", DONE: "Don't drop the chili!", IDLE: "Kevin's dreaming of M&Ms." },
+        "agt-angela": { WORKING: "Strict 16-bit palette audit!", DONE: "Even Bandit approves!", IDLE: "Angela's checking cat pics." },
+        "agt-oscar": { WORKING: "Oscar's in 'Actually...' mode.", DONE: "Smartest guy in Scranton!", IDLE: "Oscar's on a coffee break." },
+        "agt-andy": { WORKING: "Rit-dit-dit-do-doo QA!", DONE: "Cornell would be proud!", IDLE: "Andy's humming acapella." },
+        "agt-erin": { WORKING: "Erin's checking every pixel!", DONE: "Gold star for Erin!", IDLE: "Erin's taking five." },
+        "agt-phyllis": { WORKING: "Phyllis is on QA duty!", DONE: "Bob Vance would be proud!", IDLE: "Phyllis is knitting." },
+        "agt-creed": { WORKING: "Quabity Assuance live!", DONE: "Creed shipped a mystery!", IDLE: "Creed's sprouting mung beans." },
+        "agt-meredith": { WORKING: "Meredith's running ops!", DONE: "Outback gift card earned!", IDLE: "Meredith's playing solitaire." },
+        "agt-darryl": { WORKING: "Darryl's shipping clean!", DONE: "Dinkin flicka—shipped!", IDLE: "Darryl's on a synth break." },
+        "agt-kelly": { WORKING: "Kelly's typing 200 WPM!", DONE: "First of all, she's DONE!", IDLE: "Kelly's reading gossip." }
+      };
+
+      const state = {
+        rooms: [],
+        revision: -1,
+        updatedAt: null,
+        search: "",
+        statusFilter: "ALL",
+        paused: false,
+        inFlightIds: new Set(),
+        flashingIds: new Set(),
+        bossAction: "manage",
+        bossQuote: "Connected to Antigravity hooks & your clicks!",
+        bossEventLabel: "Watching bullpen",
+        bossResetTimer: null,
+        idleTimer: null,
+        lastMoveSync: 0,
+        lastLocalOverrideAt: 0,
+        liveEvents: []
+      };
+
+      const els = {
+        managerMount: document.getElementById("managerMount"),
+        bullpenMount: document.getElementById("bullpenMount"),
+        wireList: document.getElementById("wireList"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        filterButtons: Array.from(document.querySelectorAll(".filter-btn")),
+        pauseBtn: document.getElementById("pauseBtn"),
+        pauseIcon: document.getElementById("pauseIcon"),
+        pauseLabel: document.getElementById("pauseLabel"),
+        livePillText: document.getElementById("livePillText"),
+        pollStatusText: document.getElementById("pollStatusText"),
+        countAll: document.getElementById("countAll"),
+        countWorking: document.getElementById("countWorking"),
+        countDone: document.getElementById("countDone"),
+        countIdle: document.getElementById("countIdle"),
+        statusLog: document.getElementById("statusLog"),
+        statusLogText: document.getElementById("statusLogText"),
+        syncState: document.getElementById("syncState"),
+        floorClock: document.getElementById("floorClock")
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function setLog(message, isError = false) {
+        els.statusLogText.textContent = message;
+        els.statusLog.classList.toggle("error", isError);
+      }
+
+      function formatClock(date = new Date()) {
+        return date.toTimeString().slice(0, 8);
+      }
+
+      function updateClock() {
+        if (!state.paused) {
+          els.floorClock.textContent = formatClock();
+        }
+      }
+
+      function getAllAgents() {
+        const list = [];
+        for (const room of state.rooms) {
+          for (const agent of room.agents || []) list.push(agent);
+        }
+        return list;
+      }
+
+      function getManagerRoom() {
+        return state.rooms.find((r) => r.isManagerOffice || r.id === "room-manager") || null;
+      }
+
+      function getBullpenRooms() {
+        return state.rooms.filter((r) => !r.isManagerOffice && r.id !== "room-manager");
+      }
+
+      function findAgentById(agentId) {
+        for (const room of state.rooms) {
+          for (const agent of room.agents || []) {
+            if (agent.id === agentId) return agent;
+          }
+        }
+        return null;
+      }
+
+      function updateCounters() {
+        const agents = getAllAgents();
+        let w = 0, d = 0, i = 0;
+        for (const a of agents) {
+          if (a.status === "WORKING") w += 1;
+          else if (a.status === "DONE") d += 1;
+          else if (a.status === "IDLE") i += 1;
+        }
+        els.countAll.textContent = String(agents.length);
+        els.countWorking.textContent = String(w);
+        els.countDone.textContent = String(d);
+        els.countIdle.textContent = String(i);
+      }
+
+      function renderWire() {
+        const items = state.liveEvents.slice(0, 3);
+        if (!items.length) {
+          els.wireList.innerHTML = `<li><strong>Michael:</strong> Waiting for live Antigravity hooks...</li>`;
+          return;
+        }
+        els.wireList.innerHTML = items
+          .map((ev) => {
+            const spk = escapeHtml(ev.speaker || "Floor");
+            const txt = escapeHtml(ev.text || "");
+            return `<li title="${spk}: ${txt}"><strong>${spk}:</strong> ${txt}</li>`;
+          })
+          .join("");
+      }
+
+      function pushLocalWire(speaker, text) {
+        state.liveEvents.unshift({ speaker, text });
+        if (state.liveEvents.length > 6) state.liveEvents.length = 6;
+        renderWire();
+      }
+
+      /* ---------------- MICHAEL SCOTT LIVE REACTIONS ---------------- */
+      function resetUserIdleTimer() {
+        if (state.idleTimer) window.clearTimeout(state.idleTimer);
+        state.idleTimer = window.setTimeout(() => {
+          if (state.paused) return;
+          state.bossAction = "coffee";
+          state.bossEventLabel = "Sipping Boss Mug";
+          state.bossQuote = "Quiet on the floor... sipping from my World's Best Boss mug.";
+          renderManagerOffice();
+        }, 16000);
+      }
+
+      function triggerBossReaction(actionMode, quote, eventLabel, holdMs = 4200, isLocal = true) {
+        state.bossAction = actionMode;
+        state.bossQuote = quote;
+        state.bossEventLabel = eventLabel;
+        if (isLocal) state.lastLocalOverrideAt = Date.now();
+        renderManagerOffice();
+        resetUserIdleTimer();
+
+        if (state.bossResetTimer) window.clearTimeout(state.bossResetTimer);
+        if (holdMs > 0) {
+          state.bossResetTimer = window.setTimeout(() => {
+            if (state.paused) return;
+            const mgrRoom = getManagerRoom();
+            const michael = mgrRoom && mgrRoom.agents && mgrRoom.agents[0];
+            if (michael && michael.status === "IDLE") state.bossAction = "coffee";
+            else if (michael && michael.status === "DONE") state.bossAction = "celebrate";
+            else state.bossAction = "manage";
+            renderManagerOffice();
+          }, holdMs);
+        }
+      }
+
+      /* ---------------- CRISP PIXEL ART (TRANSPARENT ON CARPET) ---------------- */
+      function renderHairPixels(style, hairColor, ox = 0, oy = 0) {
+        const c = escapeHtml(hairColor || "#1f2937");
+        const r = (x, y, w, h, fill = c) =>
+          `<rect x="${x + ox}" y="${y + oy}" width="${w}" height="${h}" fill="${fill}"/>`;
+        switch (style) {
+          case "slick":
+            return r(27, 4, 10, 3) + r(26, 5, 2, 3) + r(36, 5, 2, 2);
+          case "shaggy":
+            return r(26, 4, 12, 3) + r(26, 7, 2, 3) + r(36, 7, 2, 3) + r(28, 7, 2, 1) + r(32, 7, 3, 1) + r(28, 3, 7, 2);
+          case "middlepart":
+            return r(27, 4, 10, 3) + r(26, 5, 2, 5) + r(36, 5, 2, 5) + r(28, 6, 3, 2) + r(33, 6, 3, 2);
+          case "wavy":
+            return r(27, 4, 10, 3) + r(25, 6, 3, 10) + r(36, 6, 3, 10) + r(26, 15, 2, 2) + r(36, 15, 2, 2);
+          case "preppy":
+            return r(27, 3, 10, 4) + r(26, 5, 2, 3) + r(36, 5, 2, 3);
+          case "bob":
+            return r(27, 4, 10, 3) + r(26, 5, 2, 8) + r(36, 5, 2, 8) + r(28, 6, 8, 2);
+          case "curly":
+            return r(26, 3, 12, 4) + r(25, 5, 3, 8) + r(36, 5, 3, 8) + r(27, 2, 10, 2);
+          case "receding":
+            return r(26, 6, 2, 3) + r(36, 6, 2, 3) + r(29, 4, 6, 2);
+          case "baldside":
+            return r(26, 7, 2, 3) + r(36, 7, 2, 3);
+          case "bun":
+            return r(30, 2, 4, 3) + r(27, 4, 10, 3) + r(26, 5, 2, 5) + r(36, 5, 2, 5);
+          case "messy":
+            return r(26, 4, 12, 3) + r(25, 6, 3, 8) + r(36, 6, 3, 8) + r(28, 3, 4, 2) + r(33, 3, 4, 2);
+          case "fade":
+            return r(28, 3, 8, 3) + r(27, 5, 10, 2);
+          case "long":
+            return r(27, 4, 10, 3) + r(25, 5, 3, 12) + r(36, 5, 3, 12) + r(28, 6, 3, 1);
+          default:
+            return r(27, 4, 10, 3) + r(26, 6, 2, 2) + r(36, 6, 2, 2);
+        }
+      }
+
+      function renderAccessoryPixels(accessory, ox = 0, oy = 0) {
+        if (accessory === "glasses") {
+          return `
+            <rect x="${28 + ox}" y="${9 + oy}" width="3" height="3" fill="#0f172a"/>
+            <rect x="${33 + ox}" y="${9 + oy}" width="3" height="3" fill="#0f172a"/>
+            <rect x="${31 + ox}" y="${10 + oy}" width="2" height="1" fill="#0f172a"/>
+            <rect x="${29 + ox}" y="${10 + oy}" width="1" height="1" fill="#93c5fd"/>
+            <rect x="${34 + ox}" y="${10 + oy}" width="1" height="1" fill="#93c5fd"/>
+          `;
+        }
+        return "";
+      }
+
+      function renderFacialHairPixels(facialHair, ox = 0, oy = 0) {
+        if (facialHair === "mustache") {
+          return `<rect x="${29 + ox}" y="${12 + oy}" width="6" height="2" fill="#1c1917"/>`;
+        }
+        if (facialHair === "goatee") {
+          return `
+            <rect x="${30 + ox}" y="${12 + oy}" width="4" height="1" fill="#111827"/>
+            <rect x="${30 + ox}" y="${14 + oy}" width="4" height="2" fill="#111827"/>
+          `;
+        }
+        if (facialHair === "stubble") {
+          return `<rect x="${29 + ox}" y="${14 + oy}" width="6" height="1" fill="#1f2937" opacity="0.45"/>`;
+        }
+        return "";
+      }
+
+      function renderTiePixels(tieColor, ox = 0, oy = 0) {
+        if (!tieColor || tieColor === "none") return "";
+        const t = escapeHtml(tieColor);
+        return `
+          <rect x="${31 + ox}" y="${17 + oy}" width="2" height="5" fill="${t}"/>
+          <rect x="${30 + ox}" y="${16 + oy}" width="1" height="2" fill="#f8fafc" opacity="0.8"/>
+          <rect x="${33 + ox}" y="${16 + oy}" width="1" height="2" fill="#f8fafc" opacity="0.8"/>
+        `;
+      }
+
+      function renderFacePixels(status, accessory, facialHair, ox = 0, oy = 0, shock = false) {
+        const hasMustache = facialHair === "mustache";
+        if (shock) {
+          return `
+            <rect x="${29 + ox}" y="${9 + oy}" width="2" height="2" fill="#ffffff"/>
+            <rect x="${30 + ox}" y="${10 + oy}" width="1" height="1" fill="#0f172a"/>
+            <rect x="${33 + ox}" y="${9 + oy}" width="2" height="2" fill="#ffffff"/>
+            <rect x="${34 + ox}" y="${10 + oy}" width="1" height="1" fill="#0f172a"/>
+            <rect x="${31 + ox}" y="${12 + oy}" width="2" height="3" fill="#7f1d1d"/>
+          `;
+        }
+        if (status === "IDLE") {
+          return `
+            <rect x="${29 + ox}" y="${10 + oy}" width="2" height="1" fill="#1e293b"/>
+            <rect x="${33 + ox}" y="${10 + oy}" width="2" height="1" fill="#1e293b"/>
+            ${hasMustache ? "" : `<rect x="${31 + ox}" y="${13 + oy}" width="2" height="1" fill="#7c2d12" opacity="0.65"/>`}
+          `;
+        }
+        if (status === "DONE") {
+          return `
+            ${accessory === "glasses" ? "" : `
+              <rect x="${29 + ox}" y="${10 + oy}" width="1" height="1" fill="#0f172a"/>
+              <rect x="${30 + ox}" y="${9 + oy}" width="1" height="1" fill="#0f172a"/>
+              <rect x="${33 + ox}" y="${9 + oy}" width="1" height="1" fill="#0f172a"/>
+              <rect x="${34 + ox}" y="${10 + oy}" width="1" height="1" fill="#0f172a"/>
+            `}
+            ${hasMustache ? "" : `
+              <rect x="${30 + ox}" y="${12 + oy}" width="1" height="1" fill="#7c2d12"/>
+              <rect x="${31 + ox}" y="${13 + oy}" width="2" height="1" fill="#7c2d12"/>
+              <rect x="${33 + ox}" y="${12 + oy}" width="1" height="1" fill="#7c2d12"/>
+            `}
+          `;
+        }
+        return `
+          ${accessory === "glasses" ? "" : `
+            <rect x="${29 + ox}" y="${10 + oy}" width="1" height="2" fill="#0f172a"/>
+            <rect x="${34 + ox}" y="${10 + oy}" width="1" height="2" fill="#0f172a"/>
+          `}
+          ${hasMustache ? "" : `<rect x="${31 + ox}" y="${13 + oy}" width="2" height="1" fill="#7c2d12" opacity="0.7"/>`}
+        `;
+      }
+
+      function renderDeskPropPixels(prop) {
+        switch (prop) {
+          case "jello":
+            return `<rect x="53" y="20" width="4" height="4" fill="#bef264" opacity="0.9"/><rect x="54" y="22" width="2" height="1" fill="#1e293b"/>`;
+          case "beet":
+            return `<rect x="54" y="19" width="2" height="2" fill="#22c55e"/><rect x="53" y="21" width="4" height="3" fill="#9f1239"/>`;
+          case "sketch":
+            return `<rect x="52" y="21" width="5" height="3" fill="#f8fafc"/><rect x="53" y="22" width="2" height="1" fill="#38bdf8"/>`;
+          case "pretzel":
+            return `<rect x="53" y="21" width="4" height="3" fill="#b45309"/><rect x="54" y="22" width="2" height="1" fill="#fde68a"/>`;
+          case "cat":
+            return `<rect x="53" y="19" width="1" height="1" fill="#f8fafc"/><rect x="55" y="19" width="1" height="1" fill="#f8fafc"/><rect x="53" y="20" width="3" height="4" fill="#f1f5f9"/>`;
+          case "chili":
+            return `<rect x="52" y="20" width="5" height="4" fill="#334155"/><rect x="53" y="19" width="3" height="2" fill="#ea580c"/>`;
+          case "synth":
+            return `<rect x="52" y="22" width="5" height="2" fill="#1e293b"/><rect x="53" y="22" width="1" height="1" fill="#f8fafc"/><rect x="55" y="22" width="1" height="1" fill="#f8fafc"/>`;
+          case "phone":
+            return `<rect x="54" y="20" width="2" height="4" fill="#ec4899"/><rect x="54" y="21" width="2" height="2" fill="#fbcfe8"/>`;
+          case "note":
+            return `<rect x="53" y="21" width="4" height="3" fill="#facc15"/><rect x="54" y="22" width="2" height="1" fill="#854d0e"/>`;
+          default:
+            return `<rect x="53" y="22" width="3" height="2" fill="#b45309"/><rect x="53" y="20" width="3" height="2" fill="#22c55e"/>`;
+        }
+      }
+
+      function renderMonitorScreenPixels(status, ox = 0, oy = 0) {
+        if (status === "WORKING") {
+          return `
+            <rect x="${9 + ox}" y="${12 + oy}" width="12" height="7" fill="#06282e"/>
+            <rect class="code-line-1" x="${10 + ox}" y="${13 + oy}" width="6" height="1" fill="#22d3ee"/>
+            <rect class="code-line-2" x="${10 + ox}" y="${15 + oy}" width="9" height="1" fill="#34d399"/>
+            <rect class="code-line-3" x="${10 + ox}" y="${17 + oy}" width="5" height="1" fill="#facc15"/>
+            <rect class="code-cursor" x="${16 + ox}" y="${17 + oy}" width="2" height="1" fill="#f8fafc"/>
+            <rect x="${19 + ox}" y="${20 + oy}" width="1" height="1" fill="#34d399"/>
+          `;
+        }
+        if (status === "DONE") {
+          return `
+            <rect x="${9 + ox}" y="${12 + oy}" width="12" height="7" fill="#052e16"/>
+            <rect x="${12 + ox}" y="${15 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${13 + ox}" y="${16 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${14 + ox}" y="${17 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${15 + ox}" y="${16 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${16 + ox}" y="${15 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${17 + ox}" y="${14 + oy}" width="1" height="1" fill="#34d399"/>
+            <rect x="${19 + ox}" y="${20 + oy}" width="1" height="1" fill="#34d399"/>
+          `;
+        }
+        return `
+          <rect x="${9 + ox}" y="${12 + oy}" width="12" height="7" fill="#0f172a"/>
+          <rect x="${11 + ox}" y="${15 + oy}" width="8" height="1" fill="#1e293b"/>
+          <rect class="idle-led" x="${19 + ox}" y="${20 + oy}" width="1" height="1" fill="#f59e0b"/>
+        `;
+      }
+
+      function renderStatusOverlayPixels(status, ox = 0, oy = 0) {
+        if (status === "WORKING") {
+          return `
+            <g>
+              <rect x="${46 + ox}" y="${2 + oy}" width="13" height="7" fill="#06282e"/>
+              <rect x="${46 + ox}" y="${2 + oy}" width="13" height="1" fill="#22d3ee"/>
+              <rect x="${46 + ox}" y="${8 + oy}" width="13" height="1" fill="#22d3ee"/>
+              <rect x="${46 + ox}" y="${2 + oy}" width="1" height="7" fill="#22d3ee"/>
+              <rect x="${58 + ox}" y="${2 + oy}" width="1" height="7" fill="#22d3ee"/>
+              <rect class="typing-dot-1" x="${49 + ox}" y="${5 + oy}" width="2" height="2" fill="#22d3ee"/>
+              <rect class="typing-dot-2" x="${52 + ox}" y="${5 + oy}" width="2" height="2" fill="#34d399"/>
+              <rect class="typing-dot-3" x="${55 + ox}" y="${5 + oy}" width="2" height="2" fill="#facc15"/>
+            </g>
+          `;
+        }
+        if (status === "DONE") {
+          return `
+            <g class="done-badge">
+              <rect x="${47 + ox}" y="${2 + oy}" width="11" height="10" fill="#047857"/>
+              <rect x="${48 + ox}" y="${3 + oy}" width="9" height="8" fill="#10b981"/>
+              <rect x="${49 + ox}" y="${7 + oy}" width="1" height="2" fill="#ffffff"/>
+              <rect x="${50 + ox}" y="${8 + oy}" width="1" height="2" fill="#ffffff"/>
+              <rect x="${51 + ox}" y="${9 + oy}" width="1" height="1" fill="#ffffff"/>
+              <rect x="${52 + ox}" y="${8 + oy}" width="1" height="2" fill="#ffffff"/>
+              <rect x="${53 + ox}" y="${7 + oy}" width="1" height="2" fill="#ffffff"/>
+              <rect x="${54 + ox}" y="${6 + oy}" width="1" height="2" fill="#ffffff"/>
+              <rect x="${55 + ox}" y="${5 + oy}" width="1" height="2" fill="#ffffff"/>
+            </g>
+          `;
+        }
+        return `
+          <g>
+            <g class="zzz-1" fill="#f59e0b">
+              <rect x="${47 + ox}" y="${7 + oy}" width="3" height="1"/>
+              <rect x="${48 + ox}" y="${8 + oy}" width="1" height="1"/>
+              <rect x="${47 + ox}" y="${9 + oy}" width="3" height="1"/>
+            </g>
+            <g class="zzz-2" fill="#fbbf24">
+              <rect x="${52 + ox}" y="${3 + oy}" width="4" height="1"/>
+              <rect x="${54 + ox}" y="${4 + oy}" width="1" height="1"/>
+              <rect x="${53 + ox}" y="${5 + oy}" width="1" height="1"/>
+              <rect x="${52 + ox}" y="${6 + oy}" width="4" height="1"/>
+            </g>
+          </g>
+        `;
+      }
+
+      /* Compact transparent pixel sprite placed directly on the office carpet */
+      function renderDeskSvg(agent) {
+        const av = agent.avatar || {};
+        const skin = escapeHtml(av.skin || "#f5c29b");
+        const shirt = escapeHtml(av.shirt || "#3b82f6");
+        const mug = escapeHtml(av.mug || "#f97316");
+        const status = agent.status || "IDLE";
+
+        return `
+          <svg class="pixel-svg" viewBox="0 0 64 36" shape-rendering="crispEdges" role="img" aria-label="${escapeHtml(agent.name)} (${escapeHtml(status)})">
+            <!-- Soft carpet contact shadow (no box background!) -->
+            <rect x="6" y="32" width="52" height="3" fill="#05070d" opacity="0.45"/>
+
+            <!-- Office Chair Backrest -->
+            <rect x="25" y="8" width="14" height="14" fill="#1e293b"/>
+            <rect x="26" y="9" width="12" height="12" fill="#334155"/>
+
+            <!-- Worker Torso & Tie -->
+            <rect x="26" y="16" width="12" height="8" fill="${shirt}"/>
+            <rect x="30" y="16" width="4" height="2" fill="${skin}"/>
+            ${renderTiePixels(av.tie)}
+            <rect x="25" y="18" width="2" height="5" fill="${shirt}"/>
+            <rect x="37" y="18" width="2" height="5" fill="${shirt}"/>
+
+            <!-- Worker Head -->
+            <g class="worker-head">
+              <rect x="27" y="6" width="10" height="10" fill="${skin}"/>
+              ${renderHairPixels(av.hairStyle, av.hair)}
+              ${renderFacePixels(status, av.accessory, av.facialHair)}
+              ${renderFacialHairPixels(av.facialHair)}
+              ${renderAccessoryPixels(av.accessory)}
+            </g>
+
+            <!-- Cubicle Desk -->
+            <rect x="5" y="22" width="54" height="10" fill="#090c14"/>
+            <rect x="6" y="23" width="52" height="5" fill="#5c4230"/>
+            <rect x="6" y="23" width="52" height="1" fill="#7c5b43"/>
+            <rect x="6" y="28" width="52" height="3" fill="#3b2a1e"/>
+            <rect x="8" y="31" width="3" height="3" fill="#1e293b"/>
+            <rect x="53" y="31" width="3" height="3" fill="#1e293b"/>
+
+            <!-- CRT Monitor -->
+            <rect x="7" y="10" width="16" height="12" fill="#1e293b"/>
+            <rect x="8" y="11" width="14" height="10" fill="#334155"/>
+            <rect x="12" y="22" width="6" height="2" fill="#1e293b"/>
+            ${renderMonitorScreenPixels(status)}
+
+            <!-- Keyboard & Hands -->
+            <rect x="25" y="24" width="14" height="3" fill="#1e293b"/>
+            <rect x="26" y="25" width="12" height="1" fill="#64748b"/>
+            <g class="hand-left"><rect x="26" y="22" width="3" height="2" fill="${skin}"/></g>
+            <g class="hand-right"><rect x="35" y="22" width="3" height="2" fill="${skin}"/></g>
+
+            <!-- Mug & Signature Prop -->
+            <rect x="46" y="20" width="4" height="4" fill="${mug}"/>
+            <rect x="50" y="21" width="1" height="2" fill="${mug}"/>
+            <rect class="steam-1" x="47" y="17" width="1" height="2" fill="#cbd5e1" opacity="0.5"/>
+            ${renderDeskPropPixels(av.deskProp)}
+            ${renderStatusOverlayPixels(status)}
+          </svg>
+        `;
+      }
+
+      /* Compact Michael Scott Executive Desk Sprite (transparent on corner office floor) */
+      function renderMichaelSvg(michael) {
+        const av = michael.avatar || {};
+        const skin = escapeHtml(av.skin || "#f2c19c");
+        const shirt = escapeHtml(av.shirt || "#334155");
+        const status = michael.status || "WORKING";
+        const mode = state.bossAction || "manage";
+        const ox = 8;
+        const oy = 2;
+
+        const isRaisedArms = mode === "celebrate" || mode === "shock" || mode === "meeting";
+        const isCoffee = mode === "coffee";
+        const isShock = mode === "shock";
+        const faceStatus = mode === "celebrate" ? "DONE" : mode === "coffee" ? "IDLE" : status;
+
+        return `
+          <svg class="pixel-svg boss-mode-${escapeHtml(mode)}" viewBox="0 0 80 38" shape-rendering="crispEdges" role="img" aria-label="Michael Scott (You) at Manager Desk">
+            <!-- Soft floor shadow -->
+            <rect x="6" y="34" width="68" height="3" fill="#05070d" opacity="0.5"/>
+
+            <!-- Mini Venetian blinds hint behind Michael -->
+            <rect x="4" y="2" width="16" height="13" fill="#172554" opacity="0.8"/>
+            <rect x="4" y="4" width="16" height="1" fill="#64748b"/>
+            <rect x="4" y="7" width="16" height="1" fill="#64748b"/>
+            <rect x="4" y="10" width="16" height="1" fill="#64748b"/>
+            <rect x="4" y="13" width="16" height="1" fill="#64748b"/>
+
+            <!-- High-back Leather Boss Chair -->
+            <rect x="${24 + ox}" y="${5 + oy}" width="16" height="17" fill="#1c1917"/>
+            <rect x="${25 + ox}" y="${6 + oy}" width="14" height="15" fill="#292524"/>
+
+            <!-- Suit & Tie -->
+            <rect x="${25 + ox}" y="${16 + oy}" width="14" height="8" fill="${shirt}"/>
+            <rect x="${29 + ox}" y="${16 + oy}" width="6" height="6" fill="#f8fafc"/>
+            <rect x="${30 + ox}" y="${16 + oy}" width="4" height="2" fill="${skin}"/>
+            <rect x="${31 + ox}" y="${18 + oy}" width="2" height="5" fill="#38bdf8"/>
+
+            ${isRaisedArms ? `
+              <g class="boss-arms-up">
+                <rect x="${22 + ox}" y="${12 + oy}" width="3" height="8" fill="${shirt}"/>
+                <rect x="${22 + ox}" y="${10 + oy}" width="3" height="2" fill="${skin}"/>
+                <rect x="${39 + ox}" y="${12 + oy}" width="3" height="8" fill="${shirt}"/>
+                <rect x="${39 + ox}" y="${10 + oy}" width="3" height="2" fill="${skin}"/>
+              </g>
+            ` : `
+              <rect x="${24 + ox}" y="${18 + oy}" width="2" height="5" fill="${shirt}"/>
+              <rect x="${38 + ox}" y="${18 + oy}" width="2" height="5" fill="${shirt}"/>
+            `}
+
+            <!-- Michael Head -->
+            <g class="boss-head">
+              <rect x="${27 + ox}" y="${6 + oy}" width="10" height="10" fill="${skin}"/>
+              ${renderHairPixels("slick", av.hair, ox, oy)}
+              ${renderFacePixels(faceStatus, "none", "none", ox, oy, isShock)}
+            </g>
+
+            <!-- Mahogany Boss Desk -->
+            <rect x="8" y="24" width="64" height="11" fill="#090c14"/>
+            <rect x="9" y="25" width="62" height="5" fill="#7c4a26"/>
+            <rect x="9" y="25" width="62" height="1" fill="#a86838"/>
+            <rect x="9" y="30" width="62" height="4" fill="#4a2b14"/>
+            <rect x="33" y="31" width="14" height="2" fill="#b45309"/>
+            <rect x="34" y="31" width="12" height="1" fill="#fde68a"/>
+
+            <!-- Boss Monitor -->
+            <rect x="12" y="12" width="16" height="12" fill="#1e293b"/>
+            <rect x="13" y="13" width="14" height="10" fill="#334155"/>
+            ${renderMonitorScreenPixels(status, 5, 2)}
+
+            <!-- Keyboard -->
+            <rect x="33" y="26" width="14" height="3" fill="#1e293b"/>
+            <rect x="34" y="27" width="12" height="1" fill="#64748b"/>
+
+            ${!isRaisedArms && !isCoffee ? `
+              <g class="hand-left boss-hand-l"><rect x="34" y="24" width="3" height="2" fill="${skin}"/></g>
+              <g class="hand-right boss-hand-r"><rect x="43" y="24" width="3" height="2" fill="${skin}"/></g>
+            ` : ""}
+
+            ${isCoffee ? `
+              <g class="boss-mug-hand">
+                <rect x="45" y="18" width="3" height="2" fill="${skin}"/>
+                <rect x="46" y="16" width="4" height="4" fill="#f8fafc"/>
+                <rect x="47" y="17" width="2" height="1" fill="#1e3a8a"/>
+              </g>
+            ` : `
+              <rect x="54" y="21" width="4" height="4" fill="#f8fafc"/>
+              <rect x="58" y="22" width="1" height="2" fill="#f8fafc"/>
+              <rect x="55" y="23" width="2" height="1" fill="#1e3a8a"/>
+            `}
+
+            <!-- Gold Dundie Trophy -->
+            <rect x="62" y="24" width="5" height="2" fill="#78350f"/>
+            <rect x="64" y="19" width="2" height="5" fill="#f59e0b"/>
+            <rect x="63" y="17" width="4" height="3" fill="#fbbf24"/>
+            <rect class="dundie-sparkle" x="67" y="15" width="1" height="1" fill="#fef08a" opacity="${mode === "celebrate" ? "1" : "0.5"}"/>
+
+            ${renderStatusOverlayPixels(status, 18, 0)}
+          </svg>
+        `;
+      }
+
+      /* ---------------- RENDERING ---------------- */
+      function agentMatchesFilters(agent, room) {
+        if (state.statusFilter !== "ALL" && agent.status !== state.statusFilter) return false;
+        const q = state.search.trim().toLowerCase();
+        if (!q) return true;
+        return [agent.name, agent.role, agent.task, agent.status, room.code, room.name]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      }
+
+      function shortStatusLabel(status) {
+        if (status === "WORKING") return "WORK";
+        return status;
+      }
+
+      function renderManagerOffice() {
+        const room = getManagerRoom();
+        if (!room || !room.agents || !room.agents.length) {
+          els.managerMount.innerHTML = "";
+          return;
+        }
+        const michael = room.agents[0];
+        const statusLower = (michael.status || "WORKING").toLowerCase();
+        const nextStatus = CYCLE_ORDER[michael.status] || "WORKING";
+        const matches = agentMatchesFilters(michael, room);
+        const badgePrefix = michael.status === "DONE" ? "&#10003;" : "";
+
+        els.managerMount.innerHTML = `
+          <div class="manager-corner">
+            <button
+              type="button"
+              class="manager-desk-spot is-${statusLower}${matches ? "" : " dimmed"}"
+              data-agent-id="${escapeHtml(michael.id)}"
+              title="Michael Scott (You) — ${escapeHtml(michael.task)} | Click desk to cycle to ${nextStatus}"
+            >
+              ${renderMichaelSvg(michael)}
+              <div class="nameplate-row">
+                <span class="worker-name">Michael Scott</span>
+              </div>
+            </button>
+
+            <div class="manager-info">
+              <div class="manager-head-row">
+                <div class="manager-tags">
+                  <span class="mgr-plaque">${escapeHtml(room.name)}</span>
+                  <span class="you-tag">YOU</span>
+                </div>
+                <span class="tiny-badge st-${escapeHtml(michael.status)}">${badgePrefix}${shortStatusLabel(michael.status)}</span>
+              </div>
+
+              <div class="michael-quote" title="${escapeHtml(state.bossQuote)}">&ldquo;${escapeHtml(state.bossQuote)}&rdquo;</div>
+
+              <div class="manager-controls-row">
+                <span class="boss-sync-text" title="${escapeHtml(state.bossEventLabel)}">${escapeHtml(state.bossEventLabel)}</span>
+                <div class="boss-mini-btns">
+                  <button type="button" class="boss-mini-btn" data-boss-emote="coffee" title="Sip World's Best Boss mug">&#9749;</button>
+                  <button type="button" class="boss-mini-btn" data-boss-emote="celebrate" title="Raise Dundie">&#127942;</button>
+                  <button type="button" class="boss-mini-btn" data-boss-emote="meeting" title="Call Conference Room meeting">&#128226;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBullpen() {
+        const bullpenRooms = getBullpenRooms();
+        const htmlParts = [];
+        let visibleCount = 0;
+
+        for (const room of bullpenRooms) {
+          const allAgents = room.agents || [];
+          const filtered = allAgents.filter((a) => agentMatchesFilters(a, room));
+          if (!filtered.length) continue;
+          visibleCount += filtered.length;
+
+          const w = allAgents.filter((a) => a.status === "WORKING").length;
+          const d = allAgents.filter((a) => a.status === "DONE").length;
+          const i = allAgents.filter((a) => a.status === "IDLE").length;
+
+          const spotsHtml = filtered
+            .map((agent) => {
+              const statusLower = (agent.status || "IDLE").toLowerCase();
+              const nextStatus = CYCLE_ORDER[agent.status] || "WORKING";
+              const isSaving = state.inFlightIds.has(agent.id);
+              const isFlash = state.flashingIds.has(agent.id);
+              const firstName = (agent.name || "").split(" ")[0];
+              const badgePrefix = agent.status === "DONE" ? "&#10003;" : "";
+
+              return `
+                <button
+                  type="button"
+                  class="desk-spot is-${statusLower}${isSaving ? " is-saving" : ""}${isFlash ? " flash-update" : ""}"
+                  data-agent-id="${escapeHtml(agent.id)}"
+                  title="${escapeHtml(agent.name)} (${escapeHtml(agent.role)})&#10;Task: ${escapeHtml(agent.task)}&#10;Status: ${escapeHtml(agent.status)} (Click to override → ${nextStatus})"
+                >
+                  <div class="sprite-wrap">
+                    ${renderDeskSvg(agent)}
+                  </div>
+                  <div class="nameplate-row">
+                    <span class="worker-name" title="${escapeHtml(agent.name)}">${escapeHtml(firstName)}</span>
+                    <span class="tiny-badge st-${escapeHtml(agent.status)}">${badgePrefix}${shortStatusLabel(agent.status)}</span>
+                  </div>
+                  <div class="worker-task" title="${escapeHtml(agent.task)}">${escapeHtml(agent.task)}</div>
+                </button>
+              `;
+            })
+            .join("");
+
+          htmlParts.push(`
+            <div class="dept-zone" style="--room-accent: ${escapeHtml(room.accent || "#38bdf8")}">
+              <div class="dept-label-bar">
+                <div class="dept-label-left">
+                  <span class="dept-code">${escapeHtml(room.code)}</span>
+                  <h2 class="dept-name">${escapeHtml(room.name)}</h2>
+                </div>
+                <div class="dept-mini-counts">
+                  <span class="mc-w">${w}W</span>
+                  <span class="mc-d">${d}D</span>
+                  <span class="mc-i">${i}I</span>
+                </div>
+              </div>
+              <div class="cubicle-quad">
+                ${spotsHtml}
+              </div>
+            </div>
+          `);
+        }
+
+        if (visibleCount === 0) {
+          els.bullpenMount.innerHTML = `
+            <div class="empty-state">
+              <div>No bullpen desks match current search/filter.</div>
+              <button type="button" class="reset-btn" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.search = "";
+              state.statusFilter = "ALL";
+              els.searchInput.value = "";
+              els.searchClear.classList.remove("visible");
+              syncFilterButtons();
+              renderAll();
+            });
+          }
+          return;
+        }
+
+        els.bullpenMount.innerHTML = htmlParts.join("");
+      }
+
+      function renderAll() {
+        updateCounters();
+        renderManagerOffice();
+        renderBullpen();
+        renderWire();
+      }
+
+      function syncFilterButtons() {
+        for (const btn of els.filterButtons) {
+          btn.classList.toggle("active", btn.dataset.filter === state.statusFilter);
+        }
+      }
+
+      /* ---------------- DATA SYNC & 1.5s AUTO-POLLING ---------------- */
+      function snapshotAgentState(rooms) {
+        const map = new Map();
+        for (const r of rooms || []) {
+          for (const a of r.agents || []) {
+            map.set(a.id, `${a.status}|${a.task}`);
+          }
+        }
+        return map;
+      }
+
+      async function fetchAgents({ isPoll = false } = {}) {
+        if (isPoll && (state.paused || state.inFlightIds.size > 0)) return;
+        try {
+          const res = await fetch("/api/agents", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+
+          const incomingRev = typeof data.revision === "number" ? data.revision : -1;
+          if (isPoll && incomingRev !== -1 && incomingRev === state.revision) {
+            return; // Nothing changed — zero DOM churn!
+          }
+
+          const prevSnap = snapshotAgentState(state.rooms);
+          const nextRooms = Array.isArray(data.rooms) ? data.rooms : [];
+          const nextSnap = snapshotAgentState(nextRooms);
+
+          const changedIds = [];
+          if (isPoll && prevSnap.size > 0) {
+            for (const [id, sig] of nextSnap.entries()) {
+              if (prevSnap.get(id) !== sig) {
+                changedIds.push(id);
+                state.flashingIds.add(id);
+              }
+            }
+          }
+
+          state.rooms = nextRooms;
+          state.revision = incomingRev;
+          state.updatedAt = data.updated_at || null;
+          if (Array.isArray(data.live_events)) {
+            state.liveEvents = data.live_events;
+          }
+
+          // Sync live Michael Scott boss_state from Antigravity hook events
+          if (data.boss_state && typeof data.boss_state === "object") {
+            const recentlyOverriddenLocally = Date.now() - state.lastLocalOverrideAt < 2500;
+            if (!recentlyOverriddenLocally || changedIds.length > 0) {
+              state.bossAction = data.boss_state.action || state.bossAction;
+              state.bossQuote = data.boss_state.quote || state.bossQuote;
+              state.bossEventLabel = data.boss_state.event_label || state.bossEventLabel;
+            }
+          }
+
+          renderAll();
+          els.syncState.textContent = "agents.json (live)";
+
+          if (changedIds.length > 0) {
+            const firstChanged = findAgentById(changedIds[0]);
+            if (firstChanged) {
+              setLog(`Live hook: ${firstChanged.name} → ${firstChanged.status} (${firstChanged.task})`);
+            }
+            window.setTimeout(() => {
+              for (const id of changedIds) state.flashingIds.delete(id);
+              renderBullpen();
+            }, 600);
+          } else if (!isPoll) {
+            setLog(`The Office live — polling /api/agents every 1.5s (${getAllAgents().length} staff).`);
+          }
+        } catch (err) {
+          if (!isPoll) {
+            setLog(`Failed to load /api/agents: ${err.message}`, true);
+          }
+          els.syncState.textContent = "offline";
+        }
+      }
+
+      async function cycleAgentStatus(agentId) {
+        if (state.inFlightIds.has(agentId)) return;
+        const agent = findAgentById(agentId);
+        if (!agent) return;
+
+        const prevStatus = agent.status;
+        const nextStatus = CYCLE_ORDER[prevStatus] || "WORKING";
+
+        agent.status = nextStatus;
+        state.inFlightIds.add(agentId);
+        state.flashingIds.add(agentId);
+        renderAll();
+        els.syncState.textContent = "saving...";
+
+        if (agent.isPlayer) {
+          const mode = nextStatus === "DONE" ? "celebrate" : nextStatus === "IDLE" ? "coffee" : "typing";
+          triggerBossReaction(mode, `Manual override: Michael → ${nextStatus}!`, `You → ${nextStatus}`);
+          pushLocalWire("Michael", `manual → ${nextStatus}`);
+        } else {
+          const custom = COWORKER_QUOTES[agent.id] && COWORKER_QUOTES[agent.id][nextStatus];
+          const mode =
+            agent.id === "agt-toby"
+              ? "shock"
+              : nextStatus === "DONE"
+                ? "celebrate"
+                : nextStatus === "IDLE"
+                  ? "coffee"
+                  : "typing";
+          triggerBossReaction(mode, custom || `${agent.name} → ${nextStatus}`, `Manual: ${agent.name.split(" ")[0]} → ${nextStatus}`);
+          pushLocalWire(agent.name.split(" ")[0], `${prevStatus} → ${nextStatus}`);
+        }
+
+        try {
+          const res = await fetch("/api/agents/status", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: agentId, status: nextStatus })
+          });
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok || !payload.ok) throw new Error(payload.error || `HTTP ${res.status}`);
+          if (payload.agent && payload.agent.status) agent.status = payload.agent.status;
+          if (typeof payload.revision === "number") state.revision = payload.revision;
+          els.syncState.textContent = "agents.json (saved)";
+          setLog(`Manual override: ${agent.name} ${prevStatus} → ${agent.status} (saved).`);
+        } catch (err) {
+          agent.status = prevStatus;
+          els.syncState.textContent = "save failed";
+          setLog(`Update failed for ${agent.name}: ${err.message}`, true);
+        } finally {
+          state.inFlightIds.delete(agentId);
+          renderAll();
+          window.setTimeout(() => {
+            state.flashingIds.delete(agentId);
+          }, 550);
+        }
+      }
+
+      function togglePause() {
+        state.paused = !state.paused;
+        document.body.classList.toggle("is-paused", state.paused);
+        els.pauseBtn.classList.toggle("paused", state.paused);
+        els.pauseBtn.setAttribute("aria-pressed", String(state.paused));
+        els.pauseIcon.innerHTML = state.paused ? "&#9654;" : "&#10074;&#10074;";
+        els.pauseLabel.textContent = state.paused ? "Resume" : "Pause";
+        els.livePillText.textContent = state.paused ? "PAUSED" : "LIVE";
+        els.pollStatusText.textContent = state.paused ? "PAUSED" : "HOOKS 1.5s";
+
+        if (state.paused) {
+          state.bossAction = "meeting";
+          state.bossEventLabel = "Floor paused";
+          state.bossQuote = "FREEZE! Animations & hook polling paused.";
+          renderManagerOffice();
+          setLog("The Office paused — animations & 1.5s polling paused.");
+        } else {
+          triggerBossReaction("manage", "Back live! Polling Antigravity hooks.", "Resumed live");
+          fetchAgents({ isPoll: false });
+        }
+      }
+
+      /* ---------------- EVENTS ---------------- */
+      document.getElementById("officeRoom").addEventListener("click", (event) => {
+        const emoteBtn = event.target.closest(".boss-mini-btn");
+        if (emoteBtn) {
+          const emote = emoteBtn.dataset.bossEmote;
+          if (emote === "coffee") {
+            triggerBossReaction("coffee", "Sipping from my World's Best Boss mug.", "Emote · Sip Mug", 5000);
+            pushLocalWire("Michael", "sipped World's Best Boss mug");
+          } else if (emote === "celebrate") {
+            triggerBossReaction("celebrate", "Dundie Award for the entire Scranton branch!", "Emote · Dundie", 5000);
+            pushLocalWire("Michael", "raised a gleaming Dundie!");
+          } else if (emote === "meeting") {
+            triggerBossReaction("meeting", "CONFERENCE ROOM, FIVE MINUTES!", "Emote · Meeting", 5000);
+            pushLocalWire("Michael", "called a Conference Room meeting");
+          }
+          return;
+        }
+
+        const deskBtn = event.target.closest("[data-agent-id]");
+        if (deskBtn) {
+          cycleAgentStatus(deskBtn.dataset.agentId);
+        }
+      });
+
+      els.searchInput.addEventListener("input", () => {
+        state.search = els.searchInput.value;
+        els.searchClear.classList.toggle("visible", state.search.length > 0);
+        renderAll();
+        if (state.search.trim()) {
+          triggerBossReaction("typing", `Searching floor for "${state.search.trim()}"...`, `Search: ${state.search.trim()}`, 3200);
+        }
+      });
+
+      els.searchClear.addEventListener("click", () => {
+        state.search = "";
+        els.searchInput.value = "";
+        els.searchClear.classList.remove("visible");
+        els.searchInput.focus();
+        renderAll();
+      });
+
+      for (const btn of els.filterButtons) {
+        btn.addEventListener("click", () => {
+          state.statusFilter = btn.dataset.filter || "ALL";
+          syncFilterButtons();
+          renderAll();
+          triggerBossReaction(
+            state.statusFilter === "DONE" ? "celebrate" : "manage",
+            `Filtering Scranton floor: ${state.statusFilter}`,
+            `Filter: ${state.statusFilter}`,
+            3000
+          );
+        });
+      }
+
+      els.pauseBtn.addEventListener("click", togglePause);
+
+      document.addEventListener("keydown", (event) => {
+        resetUserIdleTimer();
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (event.key === "p" || event.key === "P") {
+          event.preventDefault();
+          togglePause();
+        }
+      });
+
+      document.addEventListener("pointermove", () => {
+        resetUserIdleTimer();
+      });
+
+      // Init + 1.5s live auto-polling
+      updateClock();
+      window.setInterval(updateClock, 1000);
+      window.setInterval(() => fetchAgents({ isPoll: true }), POLL_MS);
+      resetUserIdleTimer();
+      fetchAgents({ isPoll: false });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "the-office-live-floor": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe ..\\antigravity_hook.py",
+        "timeout": 3
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe ..\\antigravity_hook.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe ..\\antigravity_hook.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe ..\\antigravity_hook.py",
+        "timeout": 3
+      }
+    ]
+  }
+}

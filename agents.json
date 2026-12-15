@@ -1,0 +1,419 @@
+{
+  "schema": "the-office-v2",
+  "studio": "The Office",
+  "branch": "Dunder Mifflin \u2014 Scranton Branch",
+  "revision": 12,
+  "updated_at": "2026-12-15T11:19:14+00:00",
+  "boss_state": {
+    "action": "celebrate",
+    "quote": "Turn complete! Dundies for the whole Scranton branch!",
+    "event_label": "Stop \u00b7 Turn complete",
+    "updated_at": "2026-12-15T11:16:15+00:00"
+  },
+  "live_events": [
+    {
+      "time": "2026-12-15T11:19:14+00:00",
+      "speaker": "Erin",
+      "text": "WORKING -> DONE"
+    },
+    {
+      "time": "2026-12-15T11:19:13+00:00",
+      "speaker": "Erin",
+      "text": "IDLE -> WORKING"
+    },
+    {
+      "time": "2026-12-15T11:19:09+00:00",
+      "speaker": "Erin",
+      "text": "DONE -> IDLE"
+    },
+    {
+      "time": "2026-12-15T11:16:38+00:00",
+      "speaker": "Dwight",
+      "text": "WORKING -> DONE"
+    },
+    {
+      "time": "2026-12-15T11:16:37+00:00",
+      "speaker": "Dwight",
+      "text": "IDLE -> WORKING"
+    },
+    {
+      "time": "2026-12-15T11:16:33+00:00",
+      "speaker": "Dwight",
+      "text": "DONE -> IDLE"
+    },
+    {
+      "time": "2026-12-15T11:16:15+00:00",
+      "speaker": "Antigravity",
+      "text": "Turn completed"
+    },
+    {
+      "time": "2026-12-15T11:16:00+00:00",
+      "speaker": "Meredith",
+      "text": "DONE: Finished update_steps"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-manager",
+      "code": "MGR",
+      "name": "Manager",
+      "subtitle": "Corner Office \u00b7 Live Sync",
+      "accent": "#fbbf24",
+      "isManagerOffice": true,
+      "decor": "dundie",
+      "agents": [
+        {
+          "id": "agt-michael",
+          "name": "Michael Scott",
+          "role": "Regional Manager",
+          "task": "Turn completed",
+          "status": "DONE",
+          "isPlayer": true,
+          "avatar": {
+            "skin": "#f2c19c",
+            "hair": "#1f1b18",
+            "hairStyle": "slick",
+            "shirt": "#334155",
+            "tie": "#38bdf8",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#f8fafc",
+            "deskProp": "dundie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-01",
+      "code": "01",
+      "name": "Sales",
+      "subtitle": "Backend & File Edits",
+      "accent": "#38bdf8",
+      "decor": "paper",
+      "agents": [
+        {
+          "id": "agt-jim",
+          "name": "Jim Halpert",
+          "role": "Sales Rep",
+          "task": "Closing Blue Cross paper renewal",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f5c6a5",
+            "hair": "#5c3a21",
+            "hairStyle": "shaggy",
+            "shirt": "#93c5fd",
+            "tie": "#1e3a8a",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#e2e8f0",
+            "deskProp": "jello"
+          }
+        },
+        {
+          "id": "agt-dwight",
+          "name": "Dwight Schrute",
+          "role": "Asst. (to the) RM",
+          "task": "Auditing beet yields & top sales",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f4c7a1",
+            "hair": "#6b4423",
+            "hairStyle": "middlepart",
+            "shirt": "#eab308",
+            "tie": "#713f12",
+            "accessory": "glasses",
+            "facialHair": "none",
+            "mug": "#991b1b",
+            "deskProp": "beet"
+          }
+        },
+        {
+          "id": "agt-pam",
+          "name": "Pam Beesly",
+          "role": "Sales & Reception",
+          "task": "Read agents.json",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#fae0cc",
+            "hair": "#b4653c",
+            "hairStyle": "wavy",
+            "shirt": "#f472b6",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#38bdf8",
+            "deskProp": "sketch"
+          },
+          "last_tool": "read_file",
+          "last_event_at": "2026-12-15T11:15:50+00:00"
+        },
+        {
+          "id": "agt-ryan",
+          "name": "Ryan Howard",
+          "role": "Temp / WUPHF",
+          "task": "Pitching WUPHF.com from closet",
+          "status": "IDLE",
+          "avatar": {
+            "skin": "#ecc19c",
+            "hair": "#18181b",
+            "hairStyle": "slick",
+            "shirt": "#1f2937",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "stubble",
+            "mug": "#0f172a",
+            "deskProp": "note"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-02",
+      "code": "02",
+      "name": "Quality Assurance",
+      "subtitle": "Commands, Tests & Browser",
+      "accent": "#f59e0b",
+      "decor": "cooler",
+      "agents": [
+        {
+          "id": "agt-andy",
+          "name": "Andy Bernard",
+          "role": "QA Lead \u00b7 Cornell",
+          "task": "Running acapella regression suite",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f4c5a3",
+            "hair": "#8c5a2b",
+            "hairStyle": "preppy",
+            "shirt": "#fde047",
+            "tie": "#ec4899",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#dc2626",
+            "deskProp": "note"
+          }
+        },
+        {
+          "id": "agt-erin",
+          "name": "Erin Hannon",
+          "role": "QA Coordinator",
+          "task": "Verified browser checks cleanly",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f9d6be",
+            "hair": "#a34828",
+            "hairStyle": "bob",
+            "shirt": "#14b8a6",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#fb7185",
+            "deskProp": "plant"
+          }
+        },
+        {
+          "id": "agt-phyllis",
+          "name": "Phyllis Vance",
+          "role": "QA Specialist",
+          "task": "Checking Vance Refrigeration logs",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f3c7aa",
+            "hair": "#7c4a32",
+            "hairStyle": "curly",
+            "shirt": "#a855f7",
+            "tie": "none",
+            "accessory": "glasses",
+            "facialHair": "none",
+            "mug": "#e879f9",
+            "deskProp": "plant"
+          }
+        },
+        {
+          "id": "agt-stanley",
+          "name": "Stanley Hudson",
+          "role": "Senior QA",
+          "task": "Crossword puzzle \u00b7 waiting for 5 PM",
+          "status": "IDLE",
+          "avatar": {
+            "skin": "#7c4b2b",
+            "hair": "#1c1917",
+            "hairStyle": "receding",
+            "shirt": "#e2e8f0",
+            "tie": "#475569",
+            "accessory": "none",
+            "facialHair": "mustache",
+            "mug": "#f59e0b",
+            "deskProp": "pretzel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-03",
+      "code": "03",
+      "name": "Pixel Art & Synth",
+      "subtitle": "Frontend HTML / CSS / JS",
+      "accent": "#c084fc",
+      "decor": "easel",
+      "agents": [
+        {
+          "id": "agt-angela",
+          "name": "Angela Martin",
+          "role": "Sprite Auditor",
+          "task": "Enforcing strict 16x16 palette",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#fbe1cd",
+            "hair": "#eab308",
+            "hairStyle": "bun",
+            "shirt": "#94a3b8",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#f8fafc",
+            "deskProp": "cat"
+          }
+        },
+        {
+          "id": "agt-kevin",
+          "name": "Kevin Malone",
+          "role": "Chiptune & Chili",
+          "task": "Simmered chili & exported BGM",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f1be9c",
+            "hair": "#44403c",
+            "hairStyle": "baldside",
+            "shirt": "#475569",
+            "tie": "#94a3b8",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#dc2626",
+            "deskProp": "chili"
+          }
+        },
+        {
+          "id": "agt-oscar",
+          "name": "Oscar Martinez",
+          "role": "Shader Architect",
+          "task": "Actually, tuned the CSS grid",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#c98f65",
+            "hair": "#18181b",
+            "hairStyle": "short",
+            "shirt": "#3b82f6",
+            "tie": "#1e293b",
+            "accessory": "glasses",
+            "facialHair": "none",
+            "mug": "#38bdf8",
+            "deskProp": "note"
+          }
+        },
+        {
+          "id": "agt-toby",
+          "name": "Toby Flenderson",
+          "role": "Annex HR & Docs",
+          "task": "Quietly drafting Radon memo",
+          "status": "IDLE",
+          "avatar": {
+            "skin": "#ecc4a8",
+            "hair": "#9a7b56",
+            "hairStyle": "receding",
+            "shirt": "#d6c7a9",
+            "tie": "#78716c",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#a8a29e",
+            "deskProp": "note"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-04",
+      "code": "04",
+      "name": "Build & Release",
+      "subtitle": "Subagents, Git & Ops",
+      "accent": "#34d399",
+      "decor": "copier",
+      "agents": [
+        {
+          "id": "agt-creed",
+          "name": "Creed Bratton",
+          "role": "Quabity Release",
+          "task": "Deploying mystery build cleanly",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#e8bf9e",
+            "hair": "#cbd5e1",
+            "hairStyle": "receding",
+            "shirt": "#64748b",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#84cc16",
+            "deskProp": "plant"
+          }
+        },
+        {
+          "id": "agt-meredith",
+          "name": "Meredith Palmer",
+          "role": "Supplier Ops",
+          "task": "Finished update_steps",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#f5cbb0",
+            "hair": "#dc2626",
+            "hairStyle": "messy",
+            "shirt": "#7c3aed",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#f97316",
+            "deskProp": "note"
+          },
+          "last_tool": "update_steps",
+          "last_event_at": "2026-12-15T11:16:00+00:00"
+        },
+        {
+          "id": "agt-darryl",
+          "name": "Darryl Philbin",
+          "role": "Warehouse Foreman",
+          "task": "Shipped v1.0 pallet & release",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#6f4124",
+            "hair": "#111827",
+            "hairStyle": "fade",
+            "shirt": "#1d4ed8",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "goatee",
+            "mug": "#34d399",
+            "deskProp": "synth"
+          }
+        },
+        {
+          "id": "agt-kelly",
+          "name": "Kelly Kapoor",
+          "role": "Release Comms",
+          "task": "Writing dramatic patch notes",
+          "status": "DONE",
+          "avatar": {
+            "skin": "#b87a52",
+            "hair": "#111827",
+            "hairStyle": "long",
+            "shirt": "#ec4899",
+            "tie": "none",
+            "accessory": "none",
+            "facialHair": "none",
+            "mug": "#f472b6",
+            "deskProp": "phone"
+          }
+        }
+      ]
+    }
+  ]
+}
