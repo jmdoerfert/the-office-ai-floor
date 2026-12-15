@@ -44,3 +44,6 @@ A 16-bit Dunder Mifflin Scranton dashboard that visualizes live AI coding agent 
 * `antigravity_hook.py` — Hook bridge that parses `[Character: Name]` tags, `.agents/dispatch.json` overrides, and tool events into live dashboard updates.
 * `AGENTS.md` — Workspace orchestration rules mapping natural-language character and department names to parallel sub-agents.
 * `agents.json` — Persistent character metadata, department assignments, and signature desk prop definitions.
+
+## Attribution
+This is an unofficial, non-commercial fan project built for educational and portfolio purposes. *The Office*, Dunder Mifflin, and all related character names and references are trademarks and copyrights of NBCUniversal.

@@ -2,13 +2,13 @@
   "schema": "the-office-v2",
   "studio": "The Office",
   "branch": "Dunder Mifflin \u2014 Scranton Branch",
-  "revision": 659,
-  "updated_at": "2026-12-15T14:11:46+00:00",
+  "revision": 668,
+  "updated_at": "2026-12-15T14:18:09+00:00",
   "boss_state": {
     "action": "typing",
-    "quote": "My mind is going a mile an hour right now!",
+    "quote": "I'm an early bird and a night owl. So I'm wise, and I have worms\u2014and I'm getting work done!",
     "event_label": "Working \u00b7 VS Code",
-    "updated_at": "2026-12-15T14:11:46+00:00"
+    "updated_at": "2026-12-15T14:18:09+00:00"
   },
   "live_events": [
     {
@@ -2065,7 +2065,7 @@
     }
   ],
   "pc_activity": {
-    "idle_seconds": 0.1,
+    "idle_seconds": 0.2,
     "app": "VS Code",
     "mode": "working"
   }
